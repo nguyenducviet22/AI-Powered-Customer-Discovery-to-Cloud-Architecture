@@ -2,6 +2,36 @@ __pycache__/
 *.py[cod]
 *$py.class
 .env
+.env.*
 .venv/
 venv/
 .DS_Store
+
+# Heavy video files (PoC 2)
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.webm
+*.wmv
+*.flv
+*.m4v
+
+# Heavy audio files (PoC 2)
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.opus
+*.wma
+
+# Temporary audio processing directories
+data/tmp_audio/
+tmp_audio/
+
+# Keep lightweight scenario metadata & checklists tracked
+!data/media_scenarios/*.json
+!data/media_scenarios/*.txt
+!data/media_scenarios/*.md
