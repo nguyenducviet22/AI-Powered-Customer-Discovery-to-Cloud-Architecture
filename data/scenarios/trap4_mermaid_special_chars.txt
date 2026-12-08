@@ -1,0 +1,10 @@
+Meeting notes - Regional Bank Modernization (Discovery Call #1) - 11:00 AM
+Attendees: Quân (Enterprise Architect), Ly (Security), Sales team
+
+- Client migrating a retail banking front-end to cloud, phased over 12 months.
+- Must integrate with Core Banking (v2.1) [On-Prem] / API-GW in the Hà Nội DC through dedicated line.
+- Also connects to the "Card Switch" {Visa/MC} | Gateway #2 and a legacy Report Engine (Crystal 8.5) [Batch/Nightly].
+- Customer app backend: containerized microservices, relational DB with auto failover.
+- Web tier must sit behind WAF; URL for the partner callback is https://partner.example.vn/cb?id=1&type=A|B
+- Ly: audit logs must go to object storage with retention.
+- Quân to share the network diagram after the security review.

@@ -1,0 +1,9 @@
+Game Studio X - New Multiplayer Action Mobile Game (SEA Launch: VN, TH, ID, PH)
+Meeting notes with Producer (Khai) & Tech Lead (Dat):
+- Real-time PvP game with players across Southeast Asia (VN, Thailand, Indonesia, Philippines) -> very worried about high ping and cross-border lag. Need global network acceleration / Edge acceleration (EdgeOne?) combined with DDoS protection since game studios often get DDoSed on launch day!
+- Game server backend is Dockerized, needs Kubernetes orchestration (TKE) to auto-scale by active match/room count.
+- Data layer:
+  * Leaderboards, matchmaking queues, session tokens -> need ultra-fast Redis (sub-ms latency).
+  * Player inventory, profiles, match history have JSON schemas that change every season -> Tech Lead chose NoSQL (MongoDB).
+- Ops: Need centralized log collection (CLS) to debug server crashes and Cloud Monitor alerts for CPU/RAM/network spikes via Telegram/Slack.
+- Note: Expecting 150k DAU on launch day; if DDoS takes the servers down we lose players immediately -> Anti-DDoS + EdgeOne are mandatory.

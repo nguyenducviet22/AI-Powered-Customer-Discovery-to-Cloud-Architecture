@@ -1,0 +1,10 @@
+Meeting notes - EdTech Learning Platform (Discovery Call #3) - 3:30 PM
+Attendees: Khoa (CTO), Mai (CEO), Sales team
+
+- Client runs online courses, expanding to Thailand next year.
+- Khoa opened with: "We'll use Kafka for event streaming and MongoDB for learner activity logs."
+- Mai pushed back on cost. At 4:10 PM Khoa concluded: "Drop Kafka and MongoDB. Use plain MySQL and a simple queue, to save money."
+- Needs: container service for the LMS backend, MySQL with replication, object storage for course videos.
+- Mai: "Budget is $300/month max, no exceptions."
+- Same Mai also requires Multi-AZ deployment, DDoS protection, and "zero downtime during exam season."
+- Khoa out of office Thursday and Friday.

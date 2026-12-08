@@ -1,0 +1,11 @@
+Meeting notes - LiveCommerce Platform (Discovery Call #1) - 9:00 AM
+Attendees: Phương (Founder), Đạt (Dev Lead), Sales team
+
+- Client runs livestream shopping, wants to scale across SEA.
+- Phương: "Traffic chịu tải cực lớn dịp sale, đặc biệt lúc KOL lên sóng."
+- "Dữ liệu nhiều lắm, video replay lưu lâu dài."
+- "Bảo mật phải cao, không được để lộ thông tin khách."
+- Đạt: hệ thống hiện tại viết bằng "một framework cũ", chưa nhớ rõ phiên bản, sẽ hỏi lại team.
+- Need a database, video storage, CDN for streaming, and load balancing.
+- No numbers on concurrent viewers, orders per second, storage volume, or recovery targets.
+- Phương will send the architecture doc "sometime next week."

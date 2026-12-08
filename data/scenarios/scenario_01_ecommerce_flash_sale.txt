@@ -1,0 +1,9 @@
+Meeting note - ShopVN (Nov 14) - attendees: Hung (CTO), Lan (Ops), Minh (PM)
+- Currently running on 1 bare-metal server + MySQL DB on the same box; every 11.11 / 12.12 flash sale the site crashes and checkout freezes completely.
+- Normal traffic ~5k CCU, but during 00:00 flash sale spikes to 80k-100k CCU within 15 minutes.
+- Hung wants to migrate to microservices on Kubernetes (Dockerfiles are already ready, does not want to self-manage the K8s control plane).
+- Lan is most worried about negative inventory (overselling) and MySQL write bottlenecks during concurrent checkouts -> need in-memory cache first (Redis?) and a message queue to buffer orders (Kafka or equivalent) instead of writing straight to DB.
+- Huge product image library (~12TB of images + banners), currently loading slowly in Central/Northern regions -> need object storage + CDN to offload the origin servers.
+- Previously hit by price-scraping bots and SQL injection -> must have WAF in front of the load balancer.
+- Budget: optimize cost on normal days, only scale aggressively during campaigns. Timeline: go-live before Lunar New Year (6 weeks).
+- Side note: remember to double-check if they need Multi-AZ for the DB, they are very worried about losing orders.

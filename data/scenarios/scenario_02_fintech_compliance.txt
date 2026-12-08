@@ -1,0 +1,12 @@
+Call note - PayFast Fintech (E-wallet & micro-lending) - Nov 20
+Participants: Tuan (CISO), Linh (Head of Eng), external compliance auditor.
+- Must comply with PCI-DSS and central bank data residency rules in VN / Singapore region (prefer closest region, DB must NEVER be exposed to the public internet).
+- Tuan (CISO) is very strict:
+  * Must have a private network (VPC) isolating DMZ / App / DB subnets.
+  * Need DDoS protection + WAF for all payment APIs.
+  * Sensitive data (national ID, card numbers) must be encrypted with KMS (customer-managed keys, periodic key rotation).
+  * Ops engineers must only have least-privilege access (IAM/RBAC, mandatory MFA).
+  * All access logs and system changes must be centrally retained for at least 1 year for audit (SIEM/Log service).
+- Linh (Eng): services written in Go + Java running in containers (K8s). Core ledger needs a high-throughput relational DB with strong consistency and financial-grade HA (zero transaction data loss - RPO=0), may need distributed MySQL for horizontal scale.
+- Frequently targeted by brute-force attacks on login/OTP APIs -> need rate limiting at API gateway/WAF.
+- Bottom line: Security & Compliance is priority #1, cost is #2 though clear pricing breakdown is still required.

@@ -1,0 +1,214 @@
+{
+  "vendor": "Tencent Cloud",
+  "version": "2026.1",
+  "products": [
+    {
+      "id": "cvm",
+      "name": "Cloud Virtual Machine (CVM)",
+      "category": "Compute",
+      "description": "Scalable virtual servers with flexible CPU/memory/GPU configurations and Auto Scaling support.",
+      "use_cases": ["web servers", "legacy monolith lift-and-shift", "application hosting", "batch jobs"],
+      "keywords": ["vm", "ec2", "virtual machine", "server", "lift and shift", "legacy", "monolith", "auto scaling", "cvm"]
+    },
+    {
+      "id": "tke",
+      "name": "Tencent Kubernetes Engine (TKE)",
+      "category": "Compute / Containers",
+      "description": "Managed Kubernetes service supporting microservices, autoscaling, multi-AZ clusters, and serverless pods.",
+      "use_cases": ["microservices", "containerized apps", "high concurrency autoscaling", "game servers", "CI/CD workloads"],
+      "keywords": ["kubernetes", "k8s", "container", "docker", "microservices", "tke", "autoscale", "pod"]
+    },
+    {
+      "id": "scf",
+      "name": "Serverless Cloud Function (SCF)",
+      "category": "Compute / Serverless",
+      "description": "Event-driven serverless compute that runs code without provisioning servers, billed per execution.",
+      "use_cases": ["event-driven triggers", "webhooks", "lightweight APIs", "image/file processing", "cron tasks"],
+      "keywords": ["serverless", "lambda", "function", "event-driven", "webhook", "scf", "faas"]
+    },
+    {
+      "id": "apigw",
+      "name": "API Gateway",
+      "category": "Networking / API",
+      "description": "Managed API management service for routing, rate limiting, authentication, and throttling.",
+      "use_cases": ["API management", "rate limiting", "microservices gateway", "partner integration"],
+      "keywords": ["api gateway", "rate limit", "throttling", "rest api", "graphql", "gateway"]
+    },
+    {
+      "id": "vpc",
+      "name": "Virtual Private Cloud (VPC)",
+      "category": "Networking",
+      "description": "Isolated private virtual network with subnets, route tables, NAT Gateway, and VPN/Direct Connect.",
+      "use_cases": ["network isolation", "private subnets", "hybrid cloud", "compliance segmentation"],
+      "keywords": ["vpc", "private network", "subnet", "isolation", "vpn", "hybrid", "nat"]
+    },
+    {
+      "id": "clb",
+      "name": "Cloud Load Balancer (CLB)",
+      "category": "Networking",
+      "description": "High-availability Layer 4/Layer 7 load balancer distributing traffic across CVM/TKE instances.",
+      "use_cases": ["traffic distribution", "SSL termination", "high availability", "flash sale traffic"],
+      "keywords": ["load balancer", "clb", "alb", "nlb", "traffic", "high availability", "ssl"]
+    },
+    {
+      "id": "cdn",
+      "name": "Content Delivery Network (CDN)",
+      "category": "Networking / Edge",
+      "description": "Global edge caching network accelerating static assets, downloads, and video-on-demand delivery.",
+      "use_cases": ["static asset caching", "e-commerce product images", "VOD delivery", "bandwidth offloading"],
+      "keywords": ["cdn", "cache", "static", "images", "assets", "edge caching", "latency"]
+    },
+    {
+      "id": "edgeone",
+      "name": "Tencent Cloud EdgeOne",
+      "category": "Edge / Security & Acceleration",
+      "description": "Unified edge security and acceleration platform combining global anycast acceleration, WAF, and DDoS mitigation.",
+      "use_cases": ["global acceleration", "cross-border gaming/web", "integrated edge WAF + DDoS", "bot management"],
+      "keywords": ["edgeone", "global acceleration", "anycast", "sea", "cross-border", "bot", "edge security"]
+    },
+    {
+      "id": "cos",
+      "name": "Cloud Object Storage (COS)",
+      "category": "Storage",
+      "description": "Highly durable, scalable object storage for unstructured data, media, backups, and data lakes.",
+      "use_cases": ["product images", "video recordings", "document lake", "backups", "static website"],
+      "keywords": ["object storage", "s3", "cos", "bucket", "images", "pdf", "documents", "recordings", "backup", "media"]
+    },
+    {
+      "id": "cbs",
+      "name": "Cloud Block Storage (CBS)",
+      "category": "Storage",
+      "description": "Persistent, low-latency SSD/NVMe block storage attached to CVM and TKE nodes.",
+      "use_cases": ["OS disks", "database volumes", "high IOPS local storage", "snapshots"],
+      "keywords": ["block storage", "ebs", "disk", "ssd", "iops", "cbs", "volume"]
+    },
+    {
+      "id": "mysql",
+      "name": "TencentDB for MySQL",
+      "category": "Database",
+      "description": "Managed relational MySQL database with Multi-AZ HA, automated backups, and read replicas.",
+      "use_cases": ["OLTP transactions", "e-commerce orders", "user accounts", "read/write splitting"],
+      "keywords": ["mysql", "rdbms", "relational", "oltp", "orders", "read replica", "multi-az", "sql"]
+    },
+    {
+      "id": "postgresql",
+      "name": "TencentDB for PostgreSQL",
+      "category": "Database",
+      "description": "Managed PostgreSQL supporting ACID transactions, JSONB, geospatial (PostGIS), and pgvector.",
+      "use_cases": ["fintech ledger", "complex queries", "pgvector RAG embeddings", "geospatial apps"],
+      "keywords": ["postgres", "postgresql", "pgvector", "vector", "acid", "ledger", "jsonb"]
+    },
+    {
+      "id": "tdsql",
+      "name": "TDSQL (Distributed MySQL)",
+      "category": "Database",
+      "description": "Enterprise distributed relational database with strong consistency, horizontal sharding, and financial-grade HA.",
+      "use_cases": ["core banking", "fintech payment ledger", "high-throughput transactions", "strict consistency"],
+      "keywords": ["tdsql", "distributed database", "financial", "strong consistency", "sharding", "core banking", "pci"]
+    },
+    {
+      "id": "redis",
+      "name": "TencentDB for Redis",
+      "category": "Database / Cache",
+      "description": "In-memory key-value cache and data store for sub-millisecond reads, session state, and leaderboards.",
+      "use_cases": ["flash sale inventory cache", "session management", "game leaderboards", "rate limit counters"],
+      "keywords": ["redis", "cache", "in-memory", "flash sale", "session", "leaderboard", "low latency", "inventory"]
+    },
+    {
+      "id": "mongodb",
+      "name": "TencentDB for MongoDB",
+      "category": "Database / NoSQL",
+      "description": "Managed document NoSQL database with replica sets and sharding for flexible schemas.",
+      "use_cases": ["product catalog", "player profiles", "content metadata", "JSON documents"],
+      "keywords": ["mongodb", "nosql", "document db", "flexible schema", "player profile", "catalog"]
+    },
+    {
+      "id": "ckafka",
+      "name": "Cloud Kafka (CKafka)",
+      "category": "Messaging / Streaming",
+      "description": "Managed distributed Apache Kafka for high-throughput event streaming, order queues, and log pipelines.",
+      "use_cases": ["flash sale order buffering", "event-driven microservices", "clickstream ingestion", "async decoupling"],
+      "keywords": ["kafka", "ckafka", "message queue", "streaming", "buffer", "async", "event", "decouple", "spike"]
+    },
+    {
+      "id": "waf",
+      "name": "Web Application Firewall (WAF)",
+      "category": "Security",
+      "description": "Protects web apps and APIs against OWASP Top 10, SQL injection, XSS, and credential stuffing.",
+      "use_cases": ["OWASP protection", "API security", "PCI-DSS compliance", "bot/scraping defense"],
+      "keywords": ["waf", "owasp", "sql injection", "xss", "firewall", "web security", "pci-dss", "compliance"]
+    },
+    {
+      "id": "antiddos",
+      "name": "Anti-DDoS Pro / Advanced",
+      "category": "Security",
+      "description": "High-capacity DDoS scrubbing and protection against volumetric, SYN flood, and CC attacks.",
+      "use_cases": ["gaming DDoS defense", "fintech availability", "e-commerce launch protection"],
+      "keywords": ["ddos", "anti-ddos", "scrubbing", "flood", "attack", "protection"]
+    },
+    {
+      "id": "kms",
+      "name": "Key Management Service (KMS)",
+      "category": "Security",
+      "description": "Managed cryptographic key lifecycle service for envelope encryption, BYOK, and compliance.",
+      "use_cases": ["PII encryption", "PCI-DSS key rotation", "database TDE encryption", "secrets protection"],
+      "keywords": ["kms", "encryption", "key management", "byok", "pii", "encrypt", "pci-dss", "compliance"]
+    },
+    {
+      "id": "cam",
+      "name": "Cloud Access Management (CAM)",
+      "category": "Security / Governance",
+      "description": "Identity and access management (IAM) for fine-grained RBAC, MFA, and least-privilege policies.",
+      "use_cases": ["RBAC", "SSO/MFA", "audit compliance", "least privilege access"],
+      "keywords": ["cam", "iam", "rbac", "access control", "permission", "mfa", "sso", "least privilege"]
+    },
+    {
+      "id": "cls",
+      "name": "Cloud Log Service (CLS)",
+      "category": "Observability",
+      "description": "Centralized log collection, indexing, real-time search, and audit trail retention.",
+      "use_cases": ["security audit logs", "application debugging", "compliance retention", "traffic analytics"],
+      "keywords": ["cls", "logging", "audit log", "centralized log", "retention", "siem", "elk"]
+    },
+    {
+      "id": "monitor",
+      "name": "Cloud Monitor",
+      "category": "Observability",
+      "description": "Real-time metrics, dashboards, and alerting for infrastructure, databases, and applications.",
+      "use_cases": ["CPU/memory alerts", "SLA monitoring", "autoscaling triggers", "incident response"],
+      "keywords": ["monitor", "monitoring", "alert", "metrics", "dashboard", "sla", "observability"]
+    },
+    {
+      "id": "trtc",
+      "name": "Tencent Real-Time Communication (TRTC)",
+      "category": "Media & RTC",
+      "description": "Ultra-low-latency (<300ms) audio/video real-time communication SDK and global network.",
+      "use_cases": ["interactive online classrooms", "1-on-1 tutoring", "video conferencing", "co-hosting"],
+      "keywords": ["trtc", "webrtc", "real-time video", "interactive classroom", "low latency audio", "video call", "tutoring"]
+    },
+    {
+      "id": "css",
+      "name": "Cloud Streaming Services (CSS)",
+      "category": "Media & RTC",
+      "description": "Live video ingestion, transcoding, and low-latency broadcast delivery to massive audiences.",
+      "use_cases": ["live broadcast", "one-to-many livestreaming", "live commerce", "large webinars"],
+      "keywords": ["css", "livestream", "live streaming", "rtmp", "hls", "broadcast", "transcoding"]
+    },
+    {
+      "id": "vod",
+      "name": "Video on Demand (VOD)",
+      "category": "Media & RTC",
+      "description": "End-to-end video upload, transcoding, DRM encryption, and playback acceleration.",
+      "use_cases": ["recorded lectures", "course replay", "video library", "DRM content protection"],
+      "keywords": ["vod", "video on demand", "replay", "recording", "drm", "lecture video"]
+    },
+    {
+      "id": "tione",
+      "name": "TI-ONE (AI Platform)",
+      "category": "AI & Machine Learning",
+      "description": "Managed AI/ML platform for model training, fine-tuning, and GPU-accelerated inference.",
+      "use_cases": ["LLM fine-tuning", "RAG embedding & inference", "GPU model serving", "enterprise AI"],
+      "keywords": ["ti-one", "ai", "llm", "rag", "gpu", "inference", "training", "embedding", "machine learning"]
+    }
+  ]
+}

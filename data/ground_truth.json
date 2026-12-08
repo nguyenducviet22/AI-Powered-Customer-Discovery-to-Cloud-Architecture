@@ -1,0 +1,44 @@
+{
+  "scenarios": [
+    {
+      "id": "scenario_01_ecommerce_flash_sale",
+      "file": "data/scenarios/scenario_01_ecommerce_flash_sale.txt",
+      "title": "E-Commerce Platform Migration & Flash Sale Spike",
+      "required_products": ["clb", "tke", "redis", "mysql", "cos", "cdn", "waf", "ckafka"],
+      "optional_products": ["vpc", "monitor", "cls", "cam", "antiddos"],
+      "key_constraints": ["flash sale", "cache", "autoscal", "cdn", "waf", "mysql", "kafka", "cos"]
+    },
+    {
+      "id": "scenario_02_fintech_compliance",
+      "file": "data/scenarios/scenario_02_fintech_compliance.txt",
+      "title": "Fintech E-Wallet & PCI-DSS Compliant Core",
+      "required_products": ["vpc", "waf", "antiddos", "kms", "cam", "cls", "tdsql", "tke"],
+      "optional_products": ["clb", "apigw", "redis", "monitor", "postgresql"],
+      "key_constraints": ["pci", "encrypt", "kms", "audit", "vpc", "waf", "ddos", "ha"]
+    },
+    {
+      "id": "scenario_03_livestream_edtech",
+      "file": "data/scenarios/scenario_03_livestream_edtech.txt",
+      "title": "EdTech Interactive Live Classroom & Replay Platform",
+      "required_products": ["trtc", "css", "vod", "cdn", "cos", "tke", "mysql"],
+      "optional_products": ["redis", "clb", "waf", "vpc", "monitor"],
+      "key_constraints": ["real-time", "trtc", "livestream", "vod", "replay", "cdn", "cos"]
+    },
+    {
+      "id": "scenario_04_gaming_global",
+      "file": "data/scenarios/scenario_04_gaming_global.txt",
+      "title": "SEA Multiplayer Mobile Game Backend",
+      "required_products": ["edgeone", "antiddos", "tke", "redis", "mongodb", "cls", "monitor"],
+      "optional_products": ["vpc", "clb", "cos", "mysql", "ckafka"],
+      "key_constraints": ["ddos", "latency", "edgeone", "leaderboard", "redis", "kubernetes", "nosql"]
+    },
+    {
+      "id": "scenario_05_ai_rag_enterprise",
+      "file": "data/scenarios/scenario_05_ai_rag_enterprise.txt",
+      "title": "Enterprise Internal AI Assistant & RAG Knowledge Base",
+      "required_products": ["tione", "postgresql", "cos", "apigw", "vpc", "cam", "kms"],
+      "optional_products": ["tke", "scf", "cls", "monitor", "waf"],
+      "key_constraints": ["rag", "llm", "vector", "vpc", "private", "kms", "cam", "cos"]
+    }
+  ]
+}

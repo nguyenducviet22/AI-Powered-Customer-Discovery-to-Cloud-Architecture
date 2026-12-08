@@ -1,0 +1,12 @@
+Meeting notes - InsurTech Claims Platform (Discovery Call #2) - 2:00 PM
+Attendees: Hùng (Head of Engineering), Trâm (Business Analyst), Sales team
+
+- Client digitizing motor insurance claims, go-live Q4, Vietnam only.
+- Dev team currently prototypes on AWS Lambda + API Gateway and wants "something equivalent" on our side.
+- Analytics team uses BigQuery today. Hùng wants to keep the same workflow for claim fraud reports.
+- Need VMs for the claims web app and object storage for accident photos and PDF policies.
+- Legal wants every policy certificate anchored on a blockchain for tamper-proof audit.
+- Also asked about a quantum-safe key exchange service "for future-proofing."
+- Hùng wants us to rack 2 on-premise servers in their Đà Nẵng office for the document scanner workflow.
+- Trâm asked if we offer a ready-made SaaS ERP for finance and HR.
+- Sales to send proposal by next Wednesday.

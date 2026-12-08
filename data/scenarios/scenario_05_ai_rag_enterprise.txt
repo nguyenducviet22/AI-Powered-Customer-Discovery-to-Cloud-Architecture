@@ -1,0 +1,11 @@
+Meeting with Enterprise Group B (Internal AI Assistant / RAG Knowledge Base) - Dec 02
+Attendees: IT Director (Binh), Data Lead (Trang)
+- Use case: Build an internal AI assistant for 3,000 employees to search HR policies, engineering docs, and contracts (PDF, DOCX, Excel ~50,000 documents).
+- STRICT security requirement: Internal data must NEVER leak to the public internet; the entire system must live inside a private VPC, connected from offices via VPN/Direct Connect.
+- Target architecture:
+  * Raw document lake (PDF/DOCX) stored in Object Storage (COS), encrypted with KMS.
+  * Need an AI/GPU platform (TI-ONE) to run embedding models and fine-tune / serve internal LLMs (open-weight models).
+  * Vector database: Trang wants PostgreSQL with pgvector to unify metadata + vector embeddings for simpler operations.
+  * API layer for internal apps (Teams/Slack bot, intranet portal): through API Gateway for quota management, rate limiting, and auth.
+  * Strict cloud resource access control using IAM/CAM.
+- Unclear yet: LLM model size (7B vs 70B) and peak GPU count needed -> follow up with Data team.

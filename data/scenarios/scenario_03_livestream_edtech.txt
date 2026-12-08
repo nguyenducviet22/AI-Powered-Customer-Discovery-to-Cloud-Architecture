@@ -1,0 +1,9 @@
+Discovery call - EduLive (K-12 online learning platform) - Quick notes:
+- Client runs 2 classroom models:
+  1) Small group classes (1-on-1 or 1-on-6): teacher & students turn on cam/mic for live interaction, requires ultra-low latency (<300ms), no jitter even in rural provinces -> need real-time audio/video solution (TRTC / WebRTC).
+  2) Mass lecture classes (livestream 1 teacher - 5,000+ students watching, with Q&A chat): need livestreaming service with multi-bitrate transcoding (360p/720p/1080p) and CDN delivery to reduce lag & save bandwidth.
+- After each session, video must auto-save as a recording for student replay (Video on Demand - VOD), with DRM to prevent unauthorized course downloads.
+- Lecture PDFs, user avatars, and raw video files stored on object storage (COS).
+- Student portal, scheduling, and tuition payment backend: dev team wants containers on Kubernetes + MySQL DB for student profiles & orders.
+- Peak hours: 19:30 - 21:30 every evening Mon-Sun. Sat/Sun traffic is 3x higher than weekdays.
+- Old pain point: self-hosted Jitsi drops connections when >200 rooms run concurrently, heavy ops burden.
