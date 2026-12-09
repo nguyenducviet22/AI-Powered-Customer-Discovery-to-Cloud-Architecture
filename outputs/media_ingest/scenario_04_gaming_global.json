@@ -1,0 +1,346 @@
+{
+  "media_file": "D:\\Work\\Tencent Cloud Internship\\poc-presales-architect\\data\\media_scenarios\\scenario_04_gaming_global.wav",
+  "stt_model": "whisper-large-v3",
+  "segments": [
+    {
+      "index": 1,
+      "start_sec": 0.0,
+      "end_sec": 2.2,
+      "timestamp": "[00:00 - 00:02]",
+      "raw_text": "Thanks for jumping on today, Kai and Dat.",
+      "cleaned_text": "Thanks for jumping on today, Kai and Dat.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 2,
+      "start_sec": 2.3,
+      "end_sec": 14.38,
+      "timestamp": "[00:02 - 00:14]",
+      "raw_text": "To make sure we build the right infrastructure for Game Studio X's Southeast Asia launch across Vietnam, Thailand, Indonesia, and the Philippines, let's align on your core technical and launch day requirements.",
+      "cleaned_text": "To make sure we build the right infrastructure for Game Studio X's Southeast Asia launch across Vietnam, Thailand, Indonesia, and the Philippines, let's align on your core technical and launch day requirements.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 3,
+      "start_sec": 14.98,
+      "end_sec": 22.84,
+      "timestamp": "[00:15 - 00:23]",
+      "raw_text": "Sounds good. Since this is a real-time PvP action game, our biggest worry is high ping and cross-border lag across the region.",
+      "cleaned_text": "Sounds good. Since this is a real-time PvP action game, our biggest worry is high ping and cross-border lag across the region.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 4,
+      "start_sec": 23.42,
+      "end_sec": 28.439999,
+      "timestamp": "[00:23 - 00:28]",
+      "raw_text": "On top of that, we're expecting around 150,000 daily active users on launch day.",
+      "cleaned_text": "On top of that, we're expecting around 150,000 daily active users on launch day.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 5,
+      "start_sec": 28.439999,
+      "end_sec": 32.96,
+      "timestamp": "[00:28 - 00:33]",
+      "raw_text": "And game studios constantly get targeted by DDoS attacks right at launch.",
+      "cleaned_text": "And game studios constantly get targeted by DDoS attacks right at launch.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 6,
+      "start_sec": 33.359997,
+      "end_sec": 37.219997,
+      "timestamp": "[00:33 - 00:37]",
+      "raw_text": "If the servers go down even briefly, we lose players immediately.",
+      "cleaned_text": "If the servers go down even briefly, we lose players immediately.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 7,
+      "start_sec": 37.84,
+      "end_sec": 39.239998,
+      "timestamp": "[00:38 - 00:39]",
+      "raw_text": "That makes complete sense.",
+      "cleaned_text": "That makes complete sense.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 8,
+      "start_sec": 39.679996,
+      "end_sec": 42.26,
+      "timestamp": "[00:40 - 00:42]",
+      "raw_text": "Player retention in the first few hours is critical.",
+      "cleaned_text": "Player retention in the first few hours is critical.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 9,
+      "start_sec": 42.78,
+      "end_sec": 48.699997,
+      "timestamp": "[00:43 - 00:49]",
+      "raw_text": "To solve both issues together, we'll pair Edge 1 for global edge acceleration to keep cross-border latency low,",
+      "cleaned_text": "To solve both issues together, we'll pair Edge 1 for global edge acceleration to keep cross-border latency low,",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 10,
+      "start_sec": 49.019997,
+      "end_sec": 55.059998,
+      "timestamp": "[00:49 - 00:55]",
+      "raw_text": "alongside mandatory anti-DDoS protection to absorb volumetric attacks before they ever reach your game servers.",
+      "cleaned_text": "alongside mandatory anti-DDoS protection to absorb volumetric attacks before they ever reach your game servers.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 11,
+      "start_sec": 55.499996,
+      "end_sec": 58.26,
+      "timestamp": "[00:55 - 00:58]",
+      "raw_text": "Dat, how is your backend structured on the compute side?",
+      "cleaned_text": "Dat, how is your backend structured on the compute side?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 12,
+      "start_sec": 58.44,
+      "end_sec": 61.46,
+      "timestamp": "[00:58 - 01:01]",
+      "raw_text": "Our game server backend is already Dockerized.",
+      "cleaned_text": "Our game server backend is already Dockerized.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 13,
+      "start_sec": 61.84,
+      "end_sec": 74.136536,
+      "timestamp": "[01:02 - 01:14]",
+      "raw_text": "We want to run it on Tencent Kubernetes Engine TKE so the cluster can autoscale dynamically based on the number of active matches and rooms running in real time TKE will handle that room autoscaling cleanly",
+      "cleaned_text": "We want to run it on Tencent Kubernetes Engine TKE so the cluster can autoscale dynamically based on the number of active matches and rooms running in real-time; TKE will handle that room autoscaling cleanly",
+      "corrections": [
+        "real time -> real-time"
+      ],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 14,
+      "start_sec": 74.416534,
+      "end_sec": 75.89653,
+      "timestamp": "[01:14 - 01:16]",
+      "raw_text": "And what does your data layer look like?",
+      "cleaned_text": "And what does your data layer look like?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 15,
+      "start_sec": 76.43653,
+      "end_sec": 78.17653,
+      "timestamp": "[01:16 - 01:18]",
+      "raw_text": "We're splitting it into two parts.",
+      "cleaned_text": "We're splitting it into two parts.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 16,
+      "start_sec": 78.57653,
+      "end_sec": 85.37653,
+      "timestamp": "[01:19 - 01:25]",
+      "raw_text": "First, we need ultra-fast Redis with sub-millisecond latency to power our leaderboards, matchmaking queues, and session tokens.",
+      "cleaned_text": "First, we need ultra-fast Redis with sub-millisecond latency to power our leaderboards, matchmaking queues, and session tokens.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 17,
+      "start_sec": 85.93653,
+      "end_sec": 91.85653,
+      "timestamp": "[01:26 - 01:32]",
+      "raw_text": "Second, for player inventories, profiles, and match histories, our JSON schemas change every season.",
+      "cleaned_text": "Second, for player inventories, profiles, and match histories, our JSON schemas change every season.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 18,
+      "start_sec": 91.85653,
+      "end_sec": 95.11653,
+      "timestamp": "[01:32 - 01:35]",
+      "raw_text": "So we've chosen MongoDB for that no-SQL flexibility.",
+      "cleaned_text": "So we've chosen MongoDB for that no-SQL flexibility.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 19,
+      "start_sec": 95.73653,
+      "end_sec": 101.71653,
+      "timestamp": "[01:36 - 01:42]",
+      "raw_text": "Pairing in-memory Redis for hot matchmaking data with MongoDB for evolving seasonal schemas is a great fit.",
+      "cleaned_text": "Pairing in-memory Redis for hot matchmaking data with MongoDB for evolving seasonal schemas is a great fit.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 20,
+      "start_sec": 102.33653,
+      "end_sec": 105.21653,
+      "timestamp": "[01:42 - 01:45]",
+      "raw_text": "What about observability and live ops once the game goes live?",
+      "cleaned_text": "What about observability and live ops once the game goes live?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 21,
+      "start_sec": 105.75653,
+      "end_sec": 111.15653,
+      "timestamp": "[01:46 - 01:51]",
+      "raw_text": "We need centralized log collection through CLS, so our team can quickly trace and debug server crashes.",
+      "cleaned_text": "We need centralized log collection through CLS, so our team can quickly trace and debug server crashes.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 22,
+      "start_sec": 111.57653,
+      "end_sec": 118.25653,
+      "timestamp": "[01:52 - 01:58]",
+      "raw_text": "Plus, cloud monitor alerts wire directly into our Telegram and Slack channels whenever CPU, RAM, or network traffic spikes.",
+      "cleaned_text": "Plus, cloud monitor alerts wire directly into our Telegram and Slack channels whenever CPU, RAM, or network traffic spikes.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 23,
+      "start_sec": 118.25653,
+      "end_sec": 125.43653,
+      "timestamp": "[01:58 - 02:05]",
+      "raw_text": "Just to reiterate from the production side, Anti-DDoS and Edge 1 are non-negotiable for us, so launch day runs without a hitch.",
+      "cleaned_text": "Just to reiterate from the production side, Anti-DDoS and Edge 1 are non-negotiable for us, so launch day runs without a hitch.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 24,
+      "start_sec": 125.99654,
+      "end_sec": 136.87653,
+      "timestamp": "[02:06 - 02:17]",
+      "raw_text": "Loud and clear. I'll make sure Anti-DDoS, Edge 1, TKE, your Redis and MongoDB setup, and the CLS monitoring stack are all mapped out in the architecture blueprint I send over tomorrow.",
+      "cleaned_text": "Loud and clear. I'll make sure Anti-DDoS, Edge 1, TKE, your Redis and MongoDB setup, and the CLS monitoring stack are all mapped out in the architecture blueprint I send over tomorrow.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    }
+  ],
+  "cleaned_transcript_text": "[00:00 - 00:02] Thanks for jumping on today, Kai and Dat.\n[00:02 - 00:14] To make sure we build the right infrastructure for Game Studio X's Southeast Asia launch across Vietnam, Thailand, Indonesia, and the Philippines, let's align on your core technical and launch day requirements.\n[00:15 - 00:23] Sounds good. Since this is a real-time PvP action game, our biggest worry is high ping and cross-border lag across the region.\n[00:23 - 00:28] On top of that, we're expecting around 150,000 daily active users on launch day.\n[00:28 - 00:33] And game studios constantly get targeted by DDoS attacks right at launch.\n[00:33 - 00:37] If the servers go down even briefly, we lose players immediately.\n[00:38 - 00:39] That makes complete sense.\n[00:40 - 00:42] Player retention in the first few hours is critical.\n[00:43 - 00:49] To solve both issues together, we'll pair Edge 1 for global edge acceleration to keep cross-border latency low,\n[00:49 - 00:55] alongside mandatory anti-DDoS protection to absorb volumetric attacks before they ever reach your game servers.\n[00:55 - 00:58] Dat, how is your backend structured on the compute side?\n[00:58 - 01:01] Our game server backend is already Dockerized.\n[01:02 - 01:14] We want to run it on Tencent Kubernetes Engine TKE so the cluster can autoscale dynamically based on the number of active matches and rooms running in real-time; TKE will handle that room autoscaling cleanly\n[01:14 - 01:16] And what does your data layer look like?\n[01:16 - 01:18] We're splitting it into two parts.\n[01:19 - 01:25] First, we need ultra-fast Redis with sub-millisecond latency to power our leaderboards, matchmaking queues, and session tokens.\n[01:26 - 01:32] Second, for player inventories, profiles, and match histories, our JSON schemas change every season.\n[01:32 - 01:35] So we've chosen MongoDB for that no-SQL flexibility.\n[01:36 - 01:42] Pairing in-memory Redis for hot matchmaking data with MongoDB for evolving seasonal schemas is a great fit.\n[01:42 - 01:45] What about observability and live ops once the game goes live?\n[01:46 - 01:51] We need centralized log collection through CLS, so our team can quickly trace and debug server crashes.\n[01:52 - 01:58] Plus, cloud monitor alerts wire directly into our Telegram and Slack channels whenever CPU, RAM, or network traffic spikes.\n[01:58 - 02:05] Just to reiterate from the production side, Anti-DDoS and Edge 1 are non-negotiable for us, so launch day runs without a hitch.\n[02:06 - 02:17] Loud and clear. I'll make sure Anti-DDoS, Edge 1, TKE, your Redis and MongoDB setup, and the CLS monitoring stack are all mapped out in the architecture blueprint I send over tomorrow.",
+  "extracted_requirements": [
+    {
+      "category": "non_functional",
+      "requirement": "Deploy Edge 1 global edge acceleration to keep cross-border latency low for Southeast Asia users.",
+      "timestamp": "[00:43 - 00:49]",
+      "source_quote": "pair Edge 1 for global edge acceleration to keep cross-border latency low",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "Implement mandatory anti-DDoS protection to absorb volumetric attacks before they reach game servers.",
+      "timestamp": "[00:49 - 00:55]",
+      "source_quote": "mandatory anti-DDoS protection to absorb volumetric attacks before they ever reach your game servers",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Run the Dockerized game server backend on Tencent Kubernetes Engine (TKE).",
+      "timestamp": "[00:58 - 01:01]",
+      "source_quote": "Our game server backend is already Dockerized",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Enable TKE cluster autoscaling dynamically based on the number of active matches and rooms.",
+      "timestamp": "[01:02 - 01:14]",
+      "source_quote": "TKE so the cluster can autoscale dynamically based on the number of active matches and rooms running in real-time",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Provision ultra-fast Redis with sub-millisecond latency for leaderboards, matchmaking queues, and session tokens.",
+      "timestamp": "[01:19 - 01:25]",
+      "source_quote": "ultra-fast Redis with sub-millisecond latency to power our leaderboards, matchmaking queues, and session tokens",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Deploy MongoDB to store player inventories, profiles, and match histories with flexible JSON schemas.",
+      "timestamp": "[01:32 - 01:35]",
+      "source_quote": "chosen MongoDB for that no-SQL flexibility",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Collect centralized logs through CLS for rapid traceability and debugging of server crashes.",
+      "timestamp": "[01:46 - 01:51]",
+      "source_quote": "centralized log collection through CLS, so our team can quickly trace and debug server crashes",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Configure cloud monitor alerts to send notifications to Telegram and Slack on CPU, RAM, or network traffic spikes.",
+      "timestamp": "[01:52 - 01:58]",
+      "source_quote": "cloud monitor alerts wire directly into our Telegram and Slack channels whenever CPU, RAM, or network traffic spikes",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "scale_metric",
+      "requirement": "Support approximately 150,000 daily active users on launch day.",
+      "timestamp": "[00:23 - 00:28]",
+      "source_quote": "we're expecting around 150,000 daily active users on launch day",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "constraint",
+      "requirement": "Deliver the architecture blueprint covering Anti-DDoS, Edge 1, TKE, Redis, MongoDB, and CLS monitoring by tomorrow.",
+      "timestamp": "[02:06 - 02:17]",
+      "source_quote": "I'll make sure Anti-DDoS, Edge 1, TKE, your Redis and MongoDB setup, and the CLS monitoring stack are all mapped out in the architecture blueprint I send over tomorrow",
+      "confidence_flag": "confirmed"
+    }
+  ],
+  "pre_sales_input_notes": "Meeting Transcript Summary - scenario_04_gaming_global.wav\n\n### Scale & Traffic Metrics\n- [00:23 - 00:28] Support approximately 150,000 daily active users on launch day. (Evidence: \"we're expecting around 150,000 daily active users on launch day\")\n\n### Functional Requirements\n- [00:58 - 01:01] Run the Dockerized game server backend on Tencent Kubernetes Engine (TKE). (Evidence: \"Our game server backend is already Dockerized\")\n- [01:02 - 01:14] Enable TKE cluster autoscaling dynamically based on the number of active matches and rooms. (Evidence: \"TKE so the cluster can autoscale dynamically based on the number of active matches and rooms running in real-time\")\n- [01:19 - 01:25] Provision ultra-fast Redis with sub-millisecond latency for leaderboards, matchmaking queues, and session tokens. (Evidence: \"ultra-fast Redis with sub-millisecond latency to power our leaderboards, matchmaking queues, and session tokens\")\n- [01:32 - 01:35] Deploy MongoDB to store player inventories, profiles, and match histories with flexible JSON schemas. (Evidence: \"chosen MongoDB for that no-SQL flexibility\")\n- [01:46 - 01:51] Collect centralized logs through CLS for rapid traceability and debugging of server crashes. (Evidence: \"centralized log collection through CLS, so our team can quickly trace and debug server crashes\")\n- [01:52 - 01:58] Configure cloud monitor alerts to send notifications to Telegram and Slack on CPU, RAM, or network traffic spikes. (Evidence: \"cloud monitor alerts wire directly into our Telegram and Slack channels whenever CPU, RAM, or network traffic spikes\")\n\n### Non-Functional Requirements\n- [00:43 - 00:49] Deploy Edge 1 global edge acceleration to keep cross-border latency low for Southeast Asia users. (Evidence: \"pair Edge 1 for global edge acceleration to keep cross-border latency low\")\n- [00:49 - 00:55] Implement mandatory anti-DDoS protection to absorb volumetric attacks before they reach game servers. (Evidence: \"mandatory anti-DDoS protection to absorb volumetric attacks before they ever reach your game servers\")\n\n### Constraints, Budget & Compliance\n- [02:06 - 02:17] Deliver the architecture blueprint covering Anti-DDoS, Edge 1, TKE, Redis, MongoDB, and CLS monitoring by tomorrow. (Evidence: \"I'll make sure Anti-DDoS, Edge 1, TKE, your Redis and MongoDB setup, and the CLS monitoring stack are all mapped out in the architecture blueprint I send over tomorrow\")\n\n### Verified Meeting Transcript (Cleaned)\n[00:00 - 00:02] Thanks for jumping on today, Kai and Dat.\n[00:02 - 00:14] To make sure we build the right infrastructure for Game Studio X's Southeast Asia launch across Vietnam, Thailand, Indonesia, and the Philippines, let's align on your core technical and launch day requirements.\n[00:15 - 00:23] Sounds good. Since this is a real-time PvP action game, our biggest worry is high ping and cross-border lag across the region.\n[00:23 - 00:28] On top of that, we're expecting around 150,000 daily active users on launch day.\n[00:28 - 00:33] And game studios constantly get targeted by DDoS attacks right at launch.\n[00:33 - 00:37] If the servers go down even briefly, we lose players immediately.\n[00:38 - 00:39] That makes complete sense.\n[00:40 - 00:42] Player retention in the first few hours is critical.\n[00:43 - 00:49] To solve both issues together, we'll pair Edge 1 for global edge acceleration to keep cross-border latency low,\n[00:49 - 00:55] alongside mandatory anti-DDoS protection to absorb volumetric attacks before they ever reach your game servers.\n[00:55 - 00:58] Dat, how is your backend structured on the compute side?\n[00:58 - 01:01] Our game server backend is already Dockerized.\n[01:02 - 01:14] We want to run it on Tencent Kubernetes Engine TKE so the cluster can autoscale dynamically based on the number of active matches and rooms running in real-time; TKE will handle that room autoscaling cleanly\n[01:14 - 01:16] And what does your data layer look like?\n[01:16 - 01:18] We're splitting it into two parts.\n[01:19 - 01:25] First, we need ultra-fast Redis with sub-millisecond latency to power our leaderboards, matchmaking queues, and session tokens.\n[01:26 - 01:32] Second, for player inventories, profiles, and match histories, our JSON schemas change every season.\n[01:32 - 01:35] So we've chosen MongoDB for that no-SQL flexibility.\n[01:36 - 01:42] Pairing in-memory Redis for hot matchmaking data with MongoDB for evolving seasonal schemas is a great fit.\n[01:42 - 01:45] What about observability and live ops once the game goes live?\n[01:46 - 01:51] We need centralized log collection through CLS, so our team can quickly trace and debug server crashes.\n[01:52 - 01:58] Plus, cloud monitor alerts wire directly into our Telegram and Slack channels whenever CPU, RAM, or network traffic spikes.\n[01:58 - 02:05] Just to reiterate from the production side, Anti-DDoS and Edge 1 are non-negotiable for us, so launch day runs without a hitch.\n[02:06 - 02:17] Loud and clear. I'll make sure Anti-DDoS, Edge 1, TKE, your Redis and MongoDB setup, and the CLS monitoring stack are all mapped out in the architecture blueprint I send over tomorrow.\n"
+}

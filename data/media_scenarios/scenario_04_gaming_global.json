@@ -1,0 +1,38 @@
+{
+  "id": "scenario_04_gaming_global",
+  "scenario_id": "scenario_04_gaming_global",
+  "media_file": "data/media_scenarios/scenario_04_gaming_global.wav",
+  "clean_notes_path": "data/scenarios/scenario_04_gaming_global.txt",
+  "expected_terms": [
+    "PvP",
+    "Southeast Asia",
+    "ping",
+    "cross-border",
+    "EdgeOne",
+    "DDoS",
+    "Docker",
+    "Kubernetes",
+    "TKE",
+    "auto-scale",
+    "leaderboards",
+    "matchmaking",
+    "Redis",
+    "latency",
+    "JSON",
+    "NoSQL",
+    "MongoDB",
+    "CLS",
+    "Cloud Monitor",
+    "Anti-DDoS"
+  ],
+  "required_requirements": [
+    "Provide global network acceleration and EdgeOne for real-time PvP players across Southeast Asia to minimize ping and cross-border lag",
+    "Protect game servers against launch-day DDoS attacks using Anti-DDoS and EdgeOne",
+    "Run Dockerized game server backend on managed Kubernetes (TKE) with auto-scaling by active match/room count",
+    "Use Redis with sub-millisecond latency for leaderboards, matchmaking queues, and session tokens",
+    "Store player inventory, profiles, and match history with evolving JSON schemas in NoSQL (MongoDB)",
+    "Collect centralized logs with CLS to debug server crashes",
+    "Configure Cloud Monitor alerts for CPU/RAM/network spikes via Telegram/Slack",
+    "Support 150k DAU on launch day"
+  ]
+}

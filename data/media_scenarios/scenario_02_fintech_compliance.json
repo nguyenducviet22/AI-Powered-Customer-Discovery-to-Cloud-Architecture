@@ -1,0 +1,38 @@
+{
+  "id": "scenario_02_fintech_compliance",
+  "clean_notes_path": "data/scenarios/scenario_02_fintech_compliance.txt",
+  "expected_terms": [
+    "PCI-DSS",
+    "data residency",
+    "public internet",
+    "VPC",
+    "DMZ",
+    "subnets",
+    "DDoS",
+    "WAF",
+    "payment APIs",
+    "KMS",
+    "key rotation",
+    "least-privilege",
+    "IAM",
+    "RBAC",
+    "MFA",
+    "SIEM",
+    "Kubernetes",
+    "RPO",
+    "MySQL",
+    "rate limiting"
+  ],
+  "required_requirements": [
+    "Comply with PCI-DSS and central bank data residency in VN/Singapore region",
+    "Database must never be exposed to the public internet",
+    "Isolate DMZ, App, and DB subnets inside a private VPC",
+    "Protect all payment APIs with DDoS scrubbing and WAF",
+    "Encrypt sensitive data (national ID, card numbers) using KMS with periodic key rotation",
+    "Enforce least-privilege IAM/RBAC with mandatory MFA for ops engineers",
+    "Retain all access logs and system changes centrally for at least 1 year for audit",
+    "Run Go and Java microservices on Kubernetes",
+    "Core ledger needs strong-consistency distributed MySQL with financial-grade HA (RPO=0)",
+    "Apply rate limiting at API gateway/WAF against brute-force login/OTP attacks"
+  ]
+}

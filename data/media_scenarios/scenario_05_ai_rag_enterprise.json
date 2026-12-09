@@ -1,0 +1,38 @@
+{
+  "id": "scenario_05_ai_rag_enterprise",
+  "scenario_id": "scenario_05_ai_rag_enterprise",
+  "media_file": "data/media_scenarios/scenario_05_ai_rag_enterprise.wav",
+  "clean_notes_path": "data/scenarios/scenario_05_ai_rag_enterprise.txt",
+  "expected_terms": [
+    "AI assistant",
+    "3,000 employees",
+    "RAG",
+    "50,000 documents",
+    "public internet",
+    "VPC",
+    "VPN",
+    "Direct Connect",
+    "Object Storage",
+    "COS",
+    "KMS",
+    "TI-ONE",
+    "GPU",
+    "LLM",
+    "PostgreSQL",
+    "pgvector",
+    "API Gateway",
+    "rate limiting",
+    "IAM",
+    "CAM"
+  ],
+  "required_requirements": [
+    "Build an internal AI assistant / RAG knowledge base for 3,000 employees searching ~50,000 documents (PDF, DOCX, Excel)",
+    "Keep all internal data strictly off the public internet inside a private VPC connected via VPN/Direct Connect",
+    "Store raw document lake (PDF/DOCX) in Object Storage (COS) encrypted with KMS",
+    "Use TI-ONE AI/GPU platform to run embedding models and fine-tune/serve internal open-weight LLMs",
+    "Use PostgreSQL with pgvector to unify metadata and vector embeddings",
+    "Expose internal app APIs (Teams/Slack bot, intranet portal) through API Gateway with quota management, rate limiting, and auth",
+    "Enforce strict cloud resource access control using IAM/CAM",
+    "Clarify LLM model size (7B vs 70B) and peak GPU count needed"
+  ]
+}

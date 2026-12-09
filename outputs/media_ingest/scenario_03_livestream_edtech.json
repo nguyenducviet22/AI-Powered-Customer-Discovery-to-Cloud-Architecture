@@ -1,0 +1,340 @@
+{
+  "media_file": "D:\\Work\\Tencent Cloud Internship\\poc-presales-architect\\data\\media_scenarios\\scenario_03_livestream_edtech.wav",
+  "stt_model": "whisper-large-v3",
+  "segments": [
+    {
+      "index": 1,
+      "start_sec": 0.0,
+      "end_sec": 1.26,
+      "timestamp": "[00:00 - 00:01]",
+      "raw_text": "Thanks for making time today.",
+      "cleaned_text": "Thanks for making time today.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 2,
+      "start_sec": 1.54,
+      "end_sec": 5.38,
+      "timestamp": "[00:02 - 00:05]",
+      "raw_text": "To make sure we design the right setup for EduLive's K12 platform,",
+      "cleaned_text": "To make sure we design the right setup for EduLive's K12 platform,",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 3,
+      "start_sec": 5.66,
+      "end_sec": 10.12,
+      "timestamp": "[00:06 - 00:10]",
+      "raw_text": "let's walk through your two main classroom models and where your current infrastructure is hitting limits.",
+      "cleaned_text": "let's walk through your two main classroom models and where your current infrastructure is hitting limits.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 4,
+      "start_sec": 10.599999,
+      "end_sec": 11.2,
+      "timestamp": "[00:11 - 00:11]",
+      "raw_text": "Sounds good.",
+      "cleaned_text": "Sounds good.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 5,
+      "start_sec": 11.679999,
+      "end_sec": 15.299999,
+      "timestamp": "[00:12 - 00:15]",
+      "raw_text": "Right now, our biggest headache is our self-hosted Jitsi cluster.",
+      "cleaned_text": "Right now, our biggest headache is our self-hosted Jitsi cluster.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 6,
+      "start_sec": 15.9,
+      "end_sec": 23.039999,
+      "timestamp": "[00:16 - 00:23]",
+      "raw_text": "Once more than 200 rooms run concurrently, connections start dropping and the operational overhead is exhausting our team.",
+      "cleaned_text": "Once more than 200 rooms run concurrently, connections start dropping and the operational overhead is exhausting our team.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 7,
+      "start_sec": 23.039999,
+      "end_sec": 31.159998,
+      "timestamp": "[00:23 - 00:31]",
+      "raw_text": "For our small group classes, one-on-one or one-on-six, both teachers and students have their cameras and mics on for live interaction.",
+      "cleaned_text": "For our small group classes, one-on-one or one-on-six, both teachers and students have their cameras and mics on for live interaction.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 8,
+      "start_sec": 31.82,
+      "end_sec": 43.5,
+      "timestamp": "[00:32 - 00:44]",
+      "raw_text": "We need a managed real-time audio and video solution like TRTC or WebRTC that delivers ultra-low latency under 300 milliseconds with no jitter, even for students in rural provinces.",
+      "cleaned_text": "We need a managed real-time audio and video solution like TRTC or WebRTC that delivers ultra-low latency under 300 milliseconds with no jitter, even for students in rural provinces.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 9,
+      "start_sec": 44.059998,
+      "end_sec": 50.14,
+      "timestamp": "[00:44 - 00:50]",
+      "raw_text": "Moving off self-hosted Jitsi onto a managed real-time network will take that stability and ops burden right off your plate.",
+      "cleaned_text": "Moving off self-hosted Jitsi onto a managed real-time network will take that stability and ops burden right off your plate.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 10,
+      "start_sec": 50.62,
+      "end_sec": 52.239998,
+      "timestamp": "[00:51 - 00:52]",
+      "raw_text": "And what about your second classroom model?",
+      "cleaned_text": "And what about your second classroom model?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 11,
+      "start_sec": 52.239998,
+      "end_sec": 60.199997,
+      "timestamp": "[00:52 - 01:00]",
+      "raw_text": "That's our mass lecture format. One teacher live streaming to over 5,000 students at once, complete with live Q&A chat.",
+      "cleaned_text": "That's our mass lecture format. One teacher live streaming to over 5,000 students at once, complete with live Q&A chat.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 12,
+      "start_sec": 60.859997,
+      "end_sec": 79.03653,
+      "timestamp": "[01:01 - 01:19]",
+      "raw_text": "For those sessions we need a live streaming service with multi transcoding across 360p 720p and 1080p backed by a CDN to reduce lag and save bandwidth across different student devices Makes complete sense Once a class finishes how do you handle replays and course materials",
+      "cleaned_text": "For those sessions we need a live streaming service with multi transcoding across 360p, 720p and 1080p backed by a CDN to reduce lag and save bandwidth across different student devices. Once a class finishes how do you handle replays and course materials",
+      "corrections": [
+        "devices Makes complete sense -> devices.",
+        "Added period before 'Once a class finishes...'",
+        "Inserted commas after 360p"
+      ],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 13,
+      "start_sec": 79.55653,
+      "end_sec": 88.21653,
+      "timestamp": "[01:20 - 01:28]",
+      "raw_text": "Every session needs to autosave as a recording for video-on-demand replay, and we must have DRM enabled so students can't make unauthorized downloads of our courses.",
+      "cleaned_text": "Every session needs to autosave as a recording for video-on-demand replay, and we must have DRM enabled so students can't make unauthorized downloads of our courses.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 14,
+      "start_sec": 88.21653,
+      "end_sec": 95.19653,
+      "timestamp": "[01:28 - 01:35]",
+      "raw_text": "On the storage side, we'll keep lecture PDFs, user avatars, and raw video files on object storage like COS.",
+      "cleaned_text": "On the storage side, we'll keep lecture PDFs, user avatars, and raw video files on object storage like COS.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 15,
+      "start_sec": 95.59653,
+      "end_sec": 100.376526,
+      "timestamp": "[01:36 - 01:40]",
+      "raw_text": "And for the core platform, our student portal, class scheduling, and tuition payment backend,",
+      "cleaned_text": "And for the core platform, our student portal, class scheduling, and tuition payment backend,",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 16,
+      "start_sec": 100.75653,
+      "end_sec": 106.39653,
+      "timestamp": "[01:41 - 01:46]",
+      "raw_text": "our dev team wants to run containers on Kubernetes alongside a MySQL database to manage student profiles and orders.",
+      "cleaned_text": "our dev team wants to run containers on Kubernetes alongside a MySQL database to manage student profiles and orders.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 17,
+      "start_sec": 106.79653,
+      "end_sec": 112.53653,
+      "timestamp": "[01:47 - 01:53]",
+      "raw_text": "Got it. To help us size the autoscaling rules properly, what do your traffic patterns look like throughout the week?",
+      "cleaned_text": "Got it. To help us size the autoscaling rules properly, what do your traffic patterns look like throughout the week?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 18,
+      "start_sec": 112.53653,
+      "end_sec": 118.276535,
+      "timestamp": "[01:53 - 01:58]",
+      "raw_text": "Our peak window is every single evening from 7.30 to 9.30 p.m., Monday through Sunday.",
+      "cleaned_text": "Our peak window is every single evening from 7.30 to 9.30 p.m., Monday through Sunday.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 19,
+      "start_sec": 118.81653,
+      "end_sec": 123.59653,
+      "timestamp": "[01:59 - 02:04]",
+      "raw_text": "On top of that, Saturday and Sunday traffic jumps to three times higher than our weekday volume.",
+      "cleaned_text": "On top of that, Saturday and Sunday traffic jumps to three times higher than our weekday volume.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 20,
+      "start_sec": 124.09653,
+      "end_sec": 124.95653,
+      "timestamp": "[02:04 - 02:05]",
+      "raw_text": "That's super clear.",
+      "cleaned_text": "That's super clear.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 21,
+      "start_sec": 125.45653,
+      "end_sec": 132.97653,
+      "timestamp": "[02:05 - 02:13]",
+      "raw_text": "We can configure predictive scaling ahead of those 7.30 p.m. evening rushes and the 3x weekend surge so you aren't overpaying during off-peak hours.",
+      "cleaned_text": "We can configure predictive scaling ahead of those 7.30 p.m. evening rushes and the 3x weekend surge so you aren't overpaying during off-peak hours.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 22,
+      "start_sec": 133.35652,
+      "end_sec": 137.57652,
+      "timestamp": "[02:13 - 02:18]",
+      "raw_text": "I'll put together the end-to-end architecture diagram and sizing plan and share it with you both shortly.",
+      "cleaned_text": "I'll put together the end-to-end architecture diagram and sizing plan and share it with you both shortly.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    }
+  ],
+  "cleaned_transcript_text": "[00:00 - 00:01] Thanks for making time today.\n[00:02 - 00:05] To make sure we design the right setup for EduLive's K12 platform,\n[00:06 - 00:10] let's walk through your two main classroom models and where your current infrastructure is hitting limits.\n[00:11 - 00:11] Sounds good.\n[00:12 - 00:15] Right now, our biggest headache is our self-hosted Jitsi cluster.\n[00:16 - 00:23] Once more than 200 rooms run concurrently, connections start dropping and the operational overhead is exhausting our team.\n[00:23 - 00:31] For our small group classes, one-on-one or one-on-six, both teachers and students have their cameras and mics on for live interaction.\n[00:32 - 00:44] We need a managed real-time audio and video solution like TRTC or WebRTC that delivers ultra-low latency under 300 milliseconds with no jitter, even for students in rural provinces.\n[00:44 - 00:50] Moving off self-hosted Jitsi onto a managed real-time network will take that stability and ops burden right off your plate.\n[00:51 - 00:52] And what about your second classroom model?\n[00:52 - 01:00] That's our mass lecture format. One teacher live streaming to over 5,000 students at once, complete with live Q&A chat.\n[01:01 - 01:19] For those sessions we need a live streaming service with multi transcoding across 360p, 720p and 1080p backed by a CDN to reduce lag and save bandwidth across different student devices. Once a class finishes how do you handle replays and course materials\n[01:20 - 01:28] Every session needs to autosave as a recording for video-on-demand replay, and we must have DRM enabled so students can't make unauthorized downloads of our courses.\n[01:28 - 01:35] On the storage side, we'll keep lecture PDFs, user avatars, and raw video files on object storage like COS.\n[01:36 - 01:40] And for the core platform, our student portal, class scheduling, and tuition payment backend,\n[01:41 - 01:46] our dev team wants to run containers on Kubernetes alongside a MySQL database to manage student profiles and orders.\n[01:47 - 01:53] Got it. To help us size the autoscaling rules properly, what do your traffic patterns look like throughout the week?\n[01:53 - 01:58] Our peak window is every single evening from 7.30 to 9.30 p.m., Monday through Sunday.\n[01:59 - 02:04] On top of that, Saturday and Sunday traffic jumps to three times higher than our weekday volume.\n[02:04 - 02:05] That's super clear.\n[02:05 - 02:13] We can configure predictive scaling ahead of those 7.30 p.m. evening rushes and the 3x weekend surge so you aren't overpaying during off-peak hours.\n[02:13 - 02:18] I'll put together the end-to-end architecture diagram and sizing plan and share it with you both shortly.",
+  "extracted_requirements": [
+    {
+      "category": "scale_metric",
+      "requirement": "Support more than 200 concurrent classroom rooms without connection drops.",
+      "timestamp": "[00:16 - 00:23]",
+      "source_quote": "Once more than 200 rooms run concurrently, connections start dropping",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "Provide managed real-time audio and video with ultra-low latency under 300 milliseconds and no jitter.",
+      "timestamp": "[00:32 - 00:44]",
+      "source_quote": "We need a managed real-time audio and video solution like TRTC or WebRTC that delivers ultra-low latency under 300 milliseconds with no jitter",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Deliver live streaming with multi‑transcoding at 360p, 720p, and 1080p.",
+      "timestamp": "[01:01 - 01:19]",
+      "source_quote": "live streaming service with multi transcoding across 360p, 720p and 1080p",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Use a CDN to reduce latency and bandwidth usage for live streams.",
+      "timestamp": "[01:01 - 01:19]",
+      "source_quote": "backed by a CDN to reduce lag and save bandwidth across different student devices",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Automatically save each session as a recording for video‑on‑demand replay.",
+      "timestamp": "[01:20 - 01:28]",
+      "source_quote": "Every session needs to autosave as a recording for video-on-demand replay",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "constraint",
+      "requirement": "Enable DRM on recorded videos to prevent unauthorized downloads.",
+      "timestamp": "[01:20 - 01:28]",
+      "source_quote": "we must have DRM enabled so students can't make unauthorized downloads of our courses",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Store lecture PDFs, user avatars, and raw video files in object storage (e.g., COS).",
+      "timestamp": "[01:28 - 01:35]",
+      "source_quote": "keep lecture PDFs, user avatars, and raw video files on object storage like COS",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Run application containers on Kubernetes.",
+      "timestamp": "[01:41 - 01:46]",
+      "source_quote": "run containers on Kubernetes",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Use MySQL database for student profiles and tuition payment orders.",
+      "timestamp": "[01:41 - 01:46]",
+      "source_quote": "MySQL database to manage student profiles and orders",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "scale_metric",
+      "requirement": "Peak traffic occurs daily from 7:30 p.m. to 9:30 p.m.",
+      "timestamp": "[01:53 - 01:58]",
+      "source_quote": "Our peak window is every single evening from 7.30 to 9.30 p.m., Monday through Sunday",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "scale_metric",
+      "requirement": "Weekend traffic is three times higher than weekday traffic.",
+      "timestamp": "[02:05 - 02:13]",
+      "source_quote": "the 3x weekend surge",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Configure predictive autoscaling for the 7:30 p.m. evening rush and 3× weekend surge to avoid over‑paying during off‑peak hours.",
+      "timestamp": "[02:05 - 02:13]",
+      "source_quote": "We can configure predictive scaling ahead of those 7.30 p.m. evening rushes and the 3x weekend surge so you aren't overpaying during off-peak hours",
+      "confidence_flag": "confirmed"
+    }
+  ],
+  "pre_sales_input_notes": "Meeting Transcript Summary - scenario_03_livestream_edtech.wav\n\n### Scale & Traffic Metrics\n- [00:16 - 00:23] Support more than 200 concurrent classroom rooms without connection drops. (Evidence: \"Once more than 200 rooms run concurrently, connections start dropping\")\n- [01:53 - 01:58] Peak traffic occurs daily from 7:30 p.m. to 9:30 p.m. (Evidence: \"Our peak window is every single evening from 7.30 to 9.30 p.m., Monday through Sunday\")\n- [02:05 - 02:13] Weekend traffic is three times higher than weekday traffic. (Evidence: \"the 3x weekend surge\")\n\n### Functional Requirements\n- [01:01 - 01:19] Deliver live streaming with multi‑transcoding at 360p, 720p, and 1080p. (Evidence: \"live streaming service with multi transcoding across 360p, 720p and 1080p\")\n- [01:01 - 01:19] Use a CDN to reduce latency and bandwidth usage for live streams. (Evidence: \"backed by a CDN to reduce lag and save bandwidth across different student devices\")\n- [01:20 - 01:28] Automatically save each session as a recording for video‑on‑demand replay. (Evidence: \"Every session needs to autosave as a recording for video-on-demand replay\")\n- [01:28 - 01:35] Store lecture PDFs, user avatars, and raw video files in object storage (e.g., COS). (Evidence: \"keep lecture PDFs, user avatars, and raw video files on object storage like COS\")\n- [01:41 - 01:46] Run application containers on Kubernetes. (Evidence: \"run containers on Kubernetes\")\n- [01:41 - 01:46] Use MySQL database for student profiles and tuition payment orders. (Evidence: \"MySQL database to manage student profiles and orders\")\n- [02:05 - 02:13] Configure predictive autoscaling for the 7:30 p.m. evening rush and 3× weekend surge to avoid over‑paying during off‑peak hours. (Evidence: \"We can configure predictive scaling ahead of those 7.30 p.m. evening rushes and the 3x weekend surge so you aren't overpaying during off-peak hours\")\n\n### Non-Functional Requirements\n- [00:32 - 00:44] Provide managed real-time audio and video with ultra-low latency under 300 milliseconds and no jitter. (Evidence: \"We need a managed real-time audio and video solution like TRTC or WebRTC that delivers ultra-low latency under 300 milliseconds with no jitter\")\n\n### Constraints, Budget & Compliance\n- [01:20 - 01:28] Enable DRM on recorded videos to prevent unauthorized downloads. (Evidence: \"we must have DRM enabled so students can't make unauthorized downloads of our courses\")\n\n### Verified Meeting Transcript (Cleaned)\n[00:00 - 00:01] Thanks for making time today.\n[00:02 - 00:05] To make sure we design the right setup for EduLive's K12 platform,\n[00:06 - 00:10] let's walk through your two main classroom models and where your current infrastructure is hitting limits.\n[00:11 - 00:11] Sounds good.\n[00:12 - 00:15] Right now, our biggest headache is our self-hosted Jitsi cluster.\n[00:16 - 00:23] Once more than 200 rooms run concurrently, connections start dropping and the operational overhead is exhausting our team.\n[00:23 - 00:31] For our small group classes, one-on-one or one-on-six, both teachers and students have their cameras and mics on for live interaction.\n[00:32 - 00:44] We need a managed real-time audio and video solution like TRTC or WebRTC that delivers ultra-low latency under 300 milliseconds with no jitter, even for students in rural provinces.\n[00:44 - 00:50] Moving off self-hosted Jitsi onto a managed real-time network will take that stability and ops burden right off your plate.\n[00:51 - 00:52] And what about your second classroom model?\n[00:52 - 01:00] That's our mass lecture format. One teacher live streaming to over 5,000 students at once, complete with live Q&A chat.\n[01:01 - 01:19] For those sessions we need a live streaming service with multi transcoding across 360p, 720p and 1080p backed by a CDN to reduce lag and save bandwidth across different student devices. Once a class finishes how do you handle replays and course materials\n[01:20 - 01:28] Every session needs to autosave as a recording for video-on-demand replay, and we must have DRM enabled so students can't make unauthorized downloads of our courses.\n[01:28 - 01:35] On the storage side, we'll keep lecture PDFs, user avatars, and raw video files on object storage like COS.\n[01:36 - 01:40] And for the core platform, our student portal, class scheduling, and tuition payment backend,\n[01:41 - 01:46] our dev team wants to run containers on Kubernetes alongside a MySQL database to manage student profiles and orders.\n[01:47 - 01:53] Got it. To help us size the autoscaling rules properly, what do your traffic patterns look like throughout the week?\n[01:53 - 01:58] Our peak window is every single evening from 7.30 to 9.30 p.m., Monday through Sunday.\n[01:59 - 02:04] On top of that, Saturday and Sunday traffic jumps to three times higher than our weekday volume.\n[02:04 - 02:05] That's super clear.\n[02:05 - 02:13] We can configure predictive scaling ahead of those 7.30 p.m. evening rushes and the 3x weekend surge so you aren't overpaying during off-peak hours.\n[02:13 - 02:18] I'll put together the end-to-end architecture diagram and sizing plan and share it with you both shortly.\n"
+}

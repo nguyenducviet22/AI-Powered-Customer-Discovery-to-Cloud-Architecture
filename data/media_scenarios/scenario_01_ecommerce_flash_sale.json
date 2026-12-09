@@ -1,0 +1,37 @@
+{
+  "id": "scenario_01_ecommerce_flash_sale",
+  "clean_notes_path": "data/scenarios/scenario_01_ecommerce_flash_sale.txt",
+  "expected_terms": [
+    "MySQL",
+    "bare-metal",
+    "flash sale",
+    "CCU",
+    "microservices",
+    "Kubernetes",
+    "Docker",
+    "control plane",
+    "overselling",
+    "inventory locking",
+    "Redis",
+    "message queue",
+    "Kafka",
+    "object storage",
+    "CDN",
+    "origin servers",
+    "WAF",
+    "load balancer",
+    "SQL injection",
+    "Multi-AZ"
+  ],
+  "required_requirements": [
+    "Migrate from single bare-metal server + MySQL to microservices on managed Kubernetes",
+    "Handle normal traffic ~5k CCU and flash sale spikes of 80k-100k CCU within 15 minutes",
+    "Prevent negative inventory (overselling) and MySQL write bottlenecks using Redis in-memory cache",
+    "Buffer concurrent checkout orders with a Kafka-equivalent message queue",
+    "Store ~12TB of product images and banners in object storage behind a CDN",
+    "Protect load balancer with WAF against price-scraping bots and SQL injection",
+    "Optimize baseline cost on normal days and scale aggressively during campaigns",
+    "Go-live timeline of 6 weeks before Lunar New Year",
+    "Confirm Multi-AZ database configuration for high availability and zero order loss"
+  ]
+}

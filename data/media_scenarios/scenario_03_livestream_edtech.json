@@ -1,0 +1,35 @@
+{
+  "id": "scenario_03_livestream_edtech",
+  "clean_notes_path": "data/scenarios/scenario_03_livestream_edtech.txt",
+  "expected_terms": [
+    "1-on-1",
+    "latency",
+    "jitter",
+    "TRTC",
+    "WebRTC",
+    "livestream",
+    "multi-bitrate",
+    "transcoding",
+    "360p",
+    "720p",
+    "1080p",
+    "CDN",
+    "bandwidth",
+    "VOD",
+    "DRM",
+    "object storage",
+    "COS",
+    "Kubernetes",
+    "MySQL",
+    "Jitsi"
+  ],
+  "required_requirements": [
+    "Support small group classes (1-on-1 or 1-on-6) with ultra-low latency (<300ms) and no jitter via TRTC/WebRTC",
+    "Support mass livestream lectures (1 teacher to 5,000+ students) with Q&A chat",
+    "Provide multi-bitrate transcoding (360p/720p/1080p) and CDN delivery",
+    "Auto-save session recordings for student replay on Video on Demand (VOD) with DRM protection",
+    "Store lecture PDFs, avatars, and raw videos on object storage (COS)",
+    "Run student portal, scheduling, and payment backend on Kubernetes with MySQL",
+    "Handle evening peak hours (19:30-21:30) and 3x higher weekend traffic"
+  ]
+}

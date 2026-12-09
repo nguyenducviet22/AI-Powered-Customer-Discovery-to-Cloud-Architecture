@@ -1,0 +1,346 @@
+{
+  "media_file": "D:\\Work\\Tencent Cloud Internship\\poc-presales-architect\\data\\media_scenarios\\scenario_05_ai_rag_enterprise.wav",
+  "stt_model": "whisper-large-v3",
+  "segments": [
+    {
+      "index": 1,
+      "start_sec": 0.0,
+      "end_sec": 2.0,
+      "timestamp": "[00:00 - 00:02]",
+      "raw_text": "Thanks for joining today, Ben and Trang.",
+      "cleaned_text": "Thanks for joining today, Ben and Trang.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 2,
+      "start_sec": 2.32,
+      "end_sec": 7.7999997,
+      "timestamp": "[00:02 - 00:08]",
+      "raw_text": "Before we put together the formal architecture proposal for Enterprise Group B's internal AI assistant,",
+      "cleaned_text": "Before we put together the formal architecture proposal for Enterprise Group B's internal AI assistant,",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 3,
+      "start_sec": 8.179999,
+      "end_sec": 11.36,
+      "timestamp": "[00:08 - 00:11]",
+      "raw_text": "let's quickly review the core requirements to make sure we're aligned.",
+      "cleaned_text": "let's quickly review the core requirements to make sure we're aligned.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 4,
+      "start_sec": 11.84,
+      "end_sec": 19.84,
+      "timestamp": "[00:12 - 00:20]",
+      "raw_text": "You're building a RAG knowledge base for roughly 3,000 employees to search across HR policies, engineering documentation, and contracts.",
+      "cleaned_text": "You're building a RAG knowledge base for roughly 3,000 employees to search across HR policies, engineering documentation, and contracts.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 5,
+      "start_sec": 19.84,
+      "end_sec": 24.6,
+      "timestamp": "[00:20 - 00:25]",
+      "raw_text": "Around 50,000 files in PDF, .docx, and Excel formats.",
+      "cleaned_text": "Around 50,000 files in PDF, .docx, and Excel formats.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 6,
+      "start_sec": 24.6,
+      "end_sec": 32.36,
+      "timestamp": "[00:25 - 00:32]",
+      "raw_text": "That's right. And before we get into the AI stack, I want to emphasize our top priority, strict data security.",
+      "cleaned_text": "That's right. And before we get into the AI stack, I want to emphasize our top priority, strict data security.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 7,
+      "start_sec": 33.0,
+      "end_sec": 36.98,
+      "timestamp": "[00:33 - 00:37]",
+      "raw_text": "Internal company data cannot leak to the public internet under any circumstances.",
+      "cleaned_text": "Internal company data cannot leak to the public internet under any circumstances.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 8,
+      "start_sec": 37.7,
+      "end_sec": 49.079998,
+      "timestamp": "[00:38 - 00:49]",
+      "raw_text": "The entire platform needs to live inside a private VPC, connected from our offices via VPN or Direct Connect, with tight cloud resource access controls enforced through IAM and CAM.",
+      "cleaned_text": "The entire platform needs to live inside a private VPC, connected from our offices via VPN or Direct Connect, with tight cloud resource access controls enforced through IAM and CAM.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 9,
+      "start_sec": 49.079998,
+      "end_sec": 57.179996,
+      "timestamp": "[00:49 - 00:57]",
+      "raw_text": "Understood. No public internet exposure, full VPC isolation, and strict CAM permissions will be the baseline of the design.",
+      "cleaned_text": "Understood. No public internet exposure, full VPC isolation, and strict CAM permissions will be the baseline of the design.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 10,
+      "start_sec": 57.92,
+      "end_sec": 63.319996,
+      "timestamp": "[00:58 - 01:03]",
+      "raw_text": "Trang, walking through the data and model pipeline, how are you envisioning the storage and compute layers?",
+      "cleaned_text": "Trang, walking through the data and model pipeline, how are you envisioning the storage and compute layers?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 11,
+      "start_sec": 63.899998,
+      "end_sec": 73.0,
+      "timestamp": "[01:04 - 01:13]",
+      "raw_text": "For the raw document lake, all those PDFs, Word documents, and spreadsheets, we want them stored in object storage, COS, encrypted using KMS.",
+      "cleaned_text": "For the raw document lake, all those PDFs, Word documents, and spreadsheets, we want them stored in object storage, COS, encrypted using KMS.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 12,
+      "start_sec": 73.0,
+      "end_sec": 85.15653,
+      "timestamp": "[01:13 - 01:25]",
+      "raw_text": "From there we need an AI and GPU platform like TI1 to run our embedding models and to fine and serve our internal open LLMs TI1 fits that workflow really well",
+      "cleaned_text": "From there we need an AI and GPU platform like TI‑ONE to run our embedding models and to fine‑tune and serve our internal open LLMs TI‑ONE fits that workflow really well",
+      "corrections": [
+        "TI1 -> TI‑ONE",
+        "fine -> fine‑tune"
+      ],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 13,
+      "start_sec": 85.51653,
+      "end_sec": 90.17654,
+      "timestamp": "[01:26 - 01:30]",
+      "raw_text": "And for the vector database layer, you mentioned wanting to keep the operational footprint manageable?",
+      "cleaned_text": "And for the vector database layer, you mentioned wanting to keep the operational footprint manageable?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 14,
+      "start_sec": 90.816536,
+      "end_sec": 91.71654,
+      "timestamp": "[01:31 - 01:32]",
+      "raw_text": "Yes, exactly.",
+      "cleaned_text": "Yes, exactly.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 15,
+      "start_sec": 92.21654,
+      "end_sec": 98.53653,
+      "timestamp": "[01:32 - 01:39]",
+      "raw_text": "Instead of adding a separate standalone vector database, I'd like to use PostgreSQL with the PG vector extension.",
+      "cleaned_text": "Instead of adding a separate standalone vector database, I'd like to use PostgreSQL with the PG vector extension.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 16,
+      "start_sec": 98.53653,
+      "end_sec": 105.33653,
+      "timestamp": "[01:39 - 01:45]",
+      "raw_text": "Unifying our document metadata and vector embeddings in a single database will make operations much simpler for our team.",
+      "cleaned_text": "Unifying our document metadata and vector embeddings in a single database will make operations much simpler for our team.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 17,
+      "start_sec": 105.33653,
+      "end_sec": 108.43654,
+      "timestamp": "[01:45 - 01:48]",
+      "raw_text": "That's a very clean approach for 50,000 documents.",
+      "cleaned_text": "That's a very clean approach for 50,000 documents.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 18,
+      "start_sec": 108.95653,
+      "end_sec": 119.236534,
+      "timestamp": "[01:49 - 01:59]",
+      "raw_text": "And on the application side, your internal clients, like a Teams or Slack bot, and your intranet portal will connect through an API gateway for authentication, rate limiting, and quota management.",
+      "cleaned_text": "And on the application side, your internal clients, like a Teams or Slack bot, and your intranet portal will connect through an API gateway for authentication, rate limiting, and quota management.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 19,
+      "start_sec": 119.736534,
+      "end_sec": 125.87653,
+      "timestamp": "[02:00 - 02:06]",
+      "raw_text": "Spot on. Having that gateway layer gives us clear control over internal traffic and usage across departments.",
+      "cleaned_text": "Spot on. Having that gateway layer gives us clear control over internal traffic and usage across departments.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 20,
+      "start_sec": 125.87653,
+      "end_sec": 137.65652,
+      "timestamp": "[02:06 - 02:18]",
+      "raw_text": "The only open items on my notes are the target LLM model size, whether you're leaning toward a 7B or a 70B open weight model, and the peak GPU count needed for concurrent employee queries.",
+      "cleaned_text": "The only open items on my notes are the target LLM model size, whether you're leaning toward a 7B or a 70B open weight model, and the peak GPU count needed for concurrent employee queries.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 21,
+      "start_sec": 138.15652,
+      "end_sec": 148.65652,
+      "timestamp": "[02:18 - 02:29]",
+      "raw_text": "We're still running internal benchmarks on accuracy versus latency with our sample documents right now. Let me follow up with the data team and I'll get back to you with our target model size and GPU sizing requirements.",
+      "cleaned_text": "We're still running internal benchmarks on accuracy versus latency with our sample documents right now. Let me follow up with the data team and I'll get back to you with our target model size and GPU sizing requirements.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 22,
+      "start_sec": 148.65652,
+      "end_sec": 157.15652,
+      "timestamp": "[02:29 - 02:37]",
+      "raw_text": "Sounds great. I'll start drafting the private VPC and RAG reference architecture in the meantime, and we'll plug in your GPU specs as soon as you have them.",
+      "cleaned_text": "Sounds great. I'll start drafting the private VPC and RAG reference architecture in the meantime, and we'll plug in your GPU specs as soon as you have them.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    }
+  ],
+  "cleaned_transcript_text": "[00:00 - 00:02] Thanks for joining today, Ben and Trang.\n[00:02 - 00:08] Before we put together the formal architecture proposal for Enterprise Group B's internal AI assistant,\n[00:08 - 00:11] let's quickly review the core requirements to make sure we're aligned.\n[00:12 - 00:20] You're building a RAG knowledge base for roughly 3,000 employees to search across HR policies, engineering documentation, and contracts.\n[00:20 - 00:25] Around 50,000 files in PDF, .docx, and Excel formats.\n[00:25 - 00:32] That's right. And before we get into the AI stack, I want to emphasize our top priority, strict data security.\n[00:33 - 00:37] Internal company data cannot leak to the public internet under any circumstances.\n[00:38 - 00:49] The entire platform needs to live inside a private VPC, connected from our offices via VPN or Direct Connect, with tight cloud resource access controls enforced through IAM and CAM.\n[00:49 - 00:57] Understood. No public internet exposure, full VPC isolation, and strict CAM permissions will be the baseline of the design.\n[00:58 - 01:03] Trang, walking through the data and model pipeline, how are you envisioning the storage and compute layers?\n[01:04 - 01:13] For the raw document lake, all those PDFs, Word documents, and spreadsheets, we want them stored in object storage, COS, encrypted using KMS.\n[01:13 - 01:25] From there we need an AI and GPU platform like TI‑ONE to run our embedding models and to fine‑tune and serve our internal open LLMs TI‑ONE fits that workflow really well\n[01:26 - 01:30] And for the vector database layer, you mentioned wanting to keep the operational footprint manageable?\n[01:31 - 01:32] Yes, exactly.\n[01:32 - 01:39] Instead of adding a separate standalone vector database, I'd like to use PostgreSQL with the PG vector extension.\n[01:39 - 01:45] Unifying our document metadata and vector embeddings in a single database will make operations much simpler for our team.\n[01:45 - 01:48] That's a very clean approach for 50,000 documents.\n[01:49 - 01:59] And on the application side, your internal clients, like a Teams or Slack bot, and your intranet portal will connect through an API gateway for authentication, rate limiting, and quota management.\n[02:00 - 02:06] Spot on. Having that gateway layer gives us clear control over internal traffic and usage across departments.\n[02:06 - 02:18] The only open items on my notes are the target LLM model size, whether you're leaning toward a 7B or a 70B open weight model, and the peak GPU count needed for concurrent employee queries.\n[02:18 - 02:29] We're still running internal benchmarks on accuracy versus latency with our sample documents right now. Let me follow up with the data team and I'll get back to you with our target model size and GPU sizing requirements.\n[02:29 - 02:37] Sounds great. I'll start drafting the private VPC and RAG reference architecture in the meantime, and we'll plug in your GPU specs as soon as you have them.",
+  "extracted_requirements": [
+    {
+      "category": "functional",
+      "requirement": "Support a RAG knowledge base for roughly 3,000 employees.",
+      "timestamp": "[00:12 - 00:20]",
+      "source_quote": "You're building a RAG knowledge base for roughly 3,000 employees to search across HR policies, engineering documentation, and contracts.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Enable search across HR policies, engineering documentation, and contracts.",
+      "timestamp": "[00:12 - 00:20]",
+      "source_quote": "You're building a RAG knowledge base for roughly 3,000 employees to search across HR policies, engineering documentation, and contracts.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "scale_metric",
+      "requirement": "Ingest and manage approximately 50,000 files in PDF, .docx, and Excel formats.",
+      "timestamp": "[00:20 - 00:25]",
+      "source_quote": "Around 50,000 files in PDF, .docx, and Excel formats.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "Prevent any internal company data from leaking to the public internet.",
+      "timestamp": "[00:33 - 00:37]",
+      "source_quote": "Internal company data cannot leak to the public internet under any circumstances.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Deploy the entire platform inside a private VPC with connectivity via VPN or Direct Connect.",
+      "timestamp": "[00:38 - 00:49]",
+      "source_quote": "The entire platform needs to live inside a private VPC, connected from our offices via VPN or Direct Connect, with tight cloud resource access controls enforced through IAM and CAM.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "constraint",
+      "requirement": "Ensure no public internet exposure and enforce full VPC isolation with strict CAM permissions.",
+      "timestamp": "[00:49 - 00:57]",
+      "source_quote": "No public internet exposure, full VPC isolation, and strict CAM permissions will be the baseline of the design.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Store raw documents in object storage (COS) encrypted with KMS.",
+      "timestamp": "[01:04 - 01:13]",
+      "source_quote": "For the raw document lake, all those PDFs, Word documents, and spreadsheets, we want them stored in object storage, COS, encrypted using KMS.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Provide an AI and GPU platform (e.g., TI‑ONE) to run embedding models, fine‑tune, and serve internal open LLMs.",
+      "timestamp": "[01:13 - 01:25]",
+      "source_quote": "From there we need an AI and GPU platform like TI‑ONE to run our embedding models and to fine‑tune and serve our internal open LLMs",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Use PostgreSQL with the PG vector extension as the vector database.",
+      "timestamp": "[01:32 - 01:39]",
+      "source_quote": "Instead of adding a separate standalone vector database, I'd like to use PostgreSQL with the PG vector extension.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Expose internal clients (Teams/Slack bot, intranet portal) via an API gateway that provides authentication, rate limiting, and quota management.",
+      "timestamp": "[01:49 - 01:59]",
+      "source_quote": "internal clients, like a Teams or Slack bot, and your intranet portal will connect through an API gateway for authentication, rate limiting, and quota management.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "Determine target LLM model size (7B or 70B) for the solution.",
+      "timestamp": "[02:06 - 02:18]",
+      "source_quote": "target LLM model size, whether you're leaning toward a 7B or a 70B open weight model",
+      "confidence_flag": "needs_confirmation"
+    },
+    {
+      "category": "scale_metric",
+      "requirement": "Specify peak GPU count required for concurrent employee queries.",
+      "timestamp": "[02:06 - 02:18]",
+      "source_quote": "peak GPU count needed for concurrent employee queries",
+      "confidence_flag": "needs_confirmation"
+    },
+    {
+      "category": "functional",
+      "requirement": "Draft a private VPC and RAG reference architecture pending final GPU specifications.",
+      "timestamp": "[02:29 - 02:37]",
+      "source_quote": "I'll start drafting the private VPC and RAG reference architecture in the meantime, and we'll plug in your GPU specs as soon as you have them.",
+      "confidence_flag": "confirmed"
+    }
+  ],
+  "pre_sales_input_notes": "Meeting Transcript Summary - scenario_05_ai_rag_enterprise.wav\n\n### Scale & Traffic Metrics\n- [00:20 - 00:25] Ingest and manage approximately 50,000 files in PDF, .docx, and Excel formats. (Evidence: \"Around 50,000 files in PDF, .docx, and Excel formats.\")\n- [02:06 - 02:18] [NEEDS CONFIRMATION] Specify peak GPU count required for concurrent employee queries. (Evidence: \"peak GPU count needed for concurrent employee queries\")\n\n### Functional Requirements\n- [00:12 - 00:20] Support a RAG knowledge base for roughly 3,000 employees. (Evidence: \"You're building a RAG knowledge base for roughly 3,000 employees to search across HR policies, engineering documentation, and contracts.\")\n- [00:12 - 00:20] Enable search across HR policies, engineering documentation, and contracts. (Evidence: \"You're building a RAG knowledge base for roughly 3,000 employees to search across HR policies, engineering documentation, and contracts.\")\n- [00:38 - 00:49] Deploy the entire platform inside a private VPC with connectivity via VPN or Direct Connect. (Evidence: \"The entire platform needs to live inside a private VPC, connected from our offices via VPN or Direct Connect, with tight cloud resource access controls enforced through IAM and CAM.\")\n- [01:04 - 01:13] Store raw documents in object storage (COS) encrypted with KMS. (Evidence: \"For the raw document lake, all those PDFs, Word documents, and spreadsheets, we want them stored in object storage, COS, encrypted using KMS.\")\n- [01:13 - 01:25] Provide an AI and GPU platform (e.g., TI‑ONE) to run embedding models, fine‑tune, and serve internal open LLMs. (Evidence: \"From there we need an AI and GPU platform like TI‑ONE to run our embedding models and to fine‑tune and serve our internal open LLMs\")\n- [01:32 - 01:39] Use PostgreSQL with the PG vector extension as the vector database. (Evidence: \"Instead of adding a separate standalone vector database, I'd like to use PostgreSQL with the PG vector extension.\")\n- [01:49 - 01:59] Expose internal clients (Teams/Slack bot, intranet portal) via an API gateway that provides authentication, rate limiting, and quota management. (Evidence: \"internal clients, like a Teams or Slack bot, and your intranet portal will connect through an API gateway for authentication, rate limiting, and quota management.\")\n- [02:29 - 02:37] Draft a private VPC and RAG reference architecture pending final GPU specifications. (Evidence: \"I'll start drafting the private VPC and RAG reference architecture in the meantime, and we'll plug in your GPU specs as soon as you have them.\")\n\n### Non-Functional Requirements\n- [00:33 - 00:37] Prevent any internal company data from leaking to the public internet. (Evidence: \"Internal company data cannot leak to the public internet under any circumstances.\")\n- [02:06 - 02:18] [NEEDS CONFIRMATION] Determine target LLM model size (7B or 70B) for the solution. (Evidence: \"target LLM model size, whether you're leaning toward a 7B or a 70B open weight model\")\n\n### Constraints, Budget & Compliance\n- [00:49 - 00:57] Ensure no public internet exposure and enforce full VPC isolation with strict CAM permissions. (Evidence: \"No public internet exposure, full VPC isolation, and strict CAM permissions will be the baseline of the design.\")\n\n### Verified Meeting Transcript (Cleaned)\n[00:00 - 00:02] Thanks for joining today, Ben and Trang.\n[00:02 - 00:08] Before we put together the formal architecture proposal for Enterprise Group B's internal AI assistant,\n[00:08 - 00:11] let's quickly review the core requirements to make sure we're aligned.\n[00:12 - 00:20] You're building a RAG knowledge base for roughly 3,000 employees to search across HR policies, engineering documentation, and contracts.\n[00:20 - 00:25] Around 50,000 files in PDF, .docx, and Excel formats.\n[00:25 - 00:32] That's right. And before we get into the AI stack, I want to emphasize our top priority, strict data security.\n[00:33 - 00:37] Internal company data cannot leak to the public internet under any circumstances.\n[00:38 - 00:49] The entire platform needs to live inside a private VPC, connected from our offices via VPN or Direct Connect, with tight cloud resource access controls enforced through IAM and CAM.\n[00:49 - 00:57] Understood. No public internet exposure, full VPC isolation, and strict CAM permissions will be the baseline of the design.\n[00:58 - 01:03] Trang, walking through the data and model pipeline, how are you envisioning the storage and compute layers?\n[01:04 - 01:13] For the raw document lake, all those PDFs, Word documents, and spreadsheets, we want them stored in object storage, COS, encrypted using KMS.\n[01:13 - 01:25] From there we need an AI and GPU platform like TI‑ONE to run our embedding models and to fine‑tune and serve our internal open LLMs TI‑ONE fits that workflow really well\n[01:26 - 01:30] And for the vector database layer, you mentioned wanting to keep the operational footprint manageable?\n[01:31 - 01:32] Yes, exactly.\n[01:32 - 01:39] Instead of adding a separate standalone vector database, I'd like to use PostgreSQL with the PG vector extension.\n[01:39 - 01:45] Unifying our document metadata and vector embeddings in a single database will make operations much simpler for our team.\n[01:45 - 01:48] That's a very clean approach for 50,000 documents.\n[01:49 - 01:59] And on the application side, your internal clients, like a Teams or Slack bot, and your intranet portal will connect through an API gateway for authentication, rate limiting, and quota management.\n[02:00 - 02:06] Spot on. Having that gateway layer gives us clear control over internal traffic and usage across departments.\n[02:06 - 02:18] The only open items on my notes are the target LLM model size, whether you're leaning toward a 7B or a 70B open weight model, and the peak GPU count needed for concurrent employee queries.\n[02:18 - 02:29] We're still running internal benchmarks on accuracy versus latency with our sample documents right now. Let me follow up with the data team and I'll get back to you with our target model size and GPU sizing requirements.\n[02:29 - 02:37] Sounds great. I'll start drafting the private VPC and RAG reference architecture in the meantime, and we'll plug in your GPU specs as soon as you have them.\n"
+}

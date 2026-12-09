@@ -1,0 +1,329 @@
+{
+  "media_file": "D:\\Work\\Tencent Cloud Internship\\poc-presales-architect\\data\\media_scenarios\\scenario_02_fintech_compliance.wav",
+  "stt_model": "whisper-large-v3",
+  "segments": [
+    {
+      "index": 1,
+      "start_sec": 0.0,
+      "end_sec": 10.3,
+      "timestamp": "[00:00 - 00:10]",
+      "raw_text": "Thanks everyone for joining today. To make sure our architecture proposal for PayFast hits every narc for your e-wallet and micro-lending platform, let's run through the core requirements together.",
+      "cleaned_text": "Thanks everyone for joining today. To make sure our architecture proposal for PayFast hits every need for your e-wallet and micro-lending platform, let's run through the core requirements together.",
+      "corrections": [
+        "narc -> need"
+      ],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 2,
+      "start_sec": 10.44,
+      "end_sec": 24.72,
+      "timestamp": "[00:10 - 00:25]",
+      "raw_text": "First on compliance and data residency. We need full PCI-DSS compliance and adherence to central bank residency rules in Vietnam or Singapore, prioritizing the closest region, with the database never exposed to the public internet.",
+      "cleaned_text": "First on compliance and data residency. We need full PCI-DSS compliance and adherence to central bank residency rules in Vietnam or Singapore, prioritizing the closest region, with the database never exposed to the public internet.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 3,
+      "start_sec": 24.72,
+      "end_sec": 34.34,
+      "timestamp": "[00:25 - 00:34]",
+      "raw_text": "That's right. From an audit standpoint, strict network isolation and regional data residency are non-negotiable baseline requirements before anything goes live.",
+      "cleaned_text": "That's right. From an audit standpoint, strict network isolation and regional data residency are non-negotiable baseline requirements before anything goes live.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 4,
+      "start_sec": 34.7,
+      "end_sec": 48.98,
+      "timestamp": "[00:35 - 00:49]",
+      "raw_text": "Exactly, and I want to be very clear on our security posture. We require a VPC that strictly isolates the DMZ, application, and database subnets. All payment APIs must sit behind DDoS protection and a WAF.",
+      "cleaned_text": "Exactly, and I want to be very clear on our security posture. We require a VPC that strictly isolates the DMZ, application, and database subnets. All payment APIs must sit behind DDoS protection and a WAF.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 5,
+      "start_sec": 48.98,
+      "end_sec": 53.78,
+      "timestamp": "[00:49 - 00:54]",
+      "raw_text": "Furthermore, sensitive data, specifically national IDs and card numbers,",
+      "cleaned_text": "Furthermore, sensitive data, specifically national IDs and card numbers,",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 6,
+      "start_sec": 54.079998,
+      "end_sec": 58.92,
+      "timestamp": "[00:54 - 00:59]",
+      "raw_text": "must be encrypted via KMS using customer-managed keys with periodic key rotation.",
+      "cleaned_text": "must be encrypted via KMS using customer-managed keys with periodic key rotation.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 7,
+      "start_sec": 59.54,
+      "end_sec": 62.88,
+      "timestamp": "[01:00 - 01:03]",
+      "raw_text": "Understood. And on the operational access and auditing side?",
+      "cleaned_text": "Understood. And on the operational access and auditing side?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 8,
+      "start_sec": 63.44,
+      "end_sec": 78.79653,
+      "timestamp": "[01:03 - 01:19]",
+      "raw_text": "Our ops engineers must only have least access enforced through IAM and RBAC with mandatory MFA across the board Also all access logs and system changes need to be centrally retained in a SIEM or log service for at least one year for audit purposes",
+      "cleaned_text": "Our ops engineers must only have least privilege access enforced through IAM and RBAC with mandatory MFA across the board. Also all access logs and system changes need to be centrally retained in a SIEM or log service for at least one year for audit purposes.",
+      "corrections": [
+        "least access -> least privilege access",
+        "board Also -> board. Also"
+      ],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 9,
+      "start_sec": 79.29653,
+      "end_sec": 85.75653,
+      "timestamp": "[01:19 - 01:26]",
+      "raw_text": "Jumping in from the engineering side, our backend services are written in Go and Java, running in containers on Kubernetes.",
+      "cleaned_text": "Jumping in from the engineering side, our backend services are written in Go and Java, running in containers on Kubernetes.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 10,
+      "start_sec": 86.376526,
+      "end_sec": 93.19653,
+      "timestamp": "[01:26 - 01:33]",
+      "raw_text": "For the core ledger, we need a high-throughput relational database with strong consistency and financial-grade high availability,",
+      "cleaned_text": "For the core ledger, we need a high-throughput relational database with strong consistency and financial-grade high availability,",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 11,
+      "start_sec": 93.19653,
+      "end_sec": 98.19653,
+      "timestamp": "[01:33 - 01:38]",
+      "raw_text": "Specifically, RPO equal to zero, so there is zero transaction data loss.",
+      "cleaned_text": "Specifically, RPO equal to zero, so there is zero transaction data loss.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 12,
+      "start_sec": 98.75653,
+      "end_sec": 103.656525,
+      "timestamp": "[01:39 - 01:44]",
+      "raw_text": "We're also considering distributed MySQL to handle horizontal scaling as volume grows.",
+      "cleaned_text": "We're also considering distributed MySQL to handle horizontal scaling as volume grows.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 13,
+      "start_sec": 104.27653,
+      "end_sec": 109.35653,
+      "timestamp": "[01:44 - 01:49]",
+      "raw_text": "Got it. And you mentioned frequent brute force attacks targeting your login and OTP APIs.",
+      "cleaned_text": "Got it. And you mentioned frequent brute force attacks targeting your login and OTP APIs.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 14,
+      "start_sec": 109.796524,
+      "end_sec": 116.016525,
+      "timestamp": "[01:50 - 01:56]",
+      "raw_text": "We'll enforce strict rate limiting right at the API gateway and WAF layers to block those floods before they hit your services.",
+      "cleaned_text": "We'll enforce strict rate limiting right at the API gateway and WAF layers to block those floods before they hit your services.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 15,
+      "start_sec": 116.67653,
+      "end_sec": 119.33653,
+      "timestamp": "[01:57 - 01:59]",
+      "raw_text": "Yes, that's a major pain point for us right now.",
+      "cleaned_text": "Yes, that's a major pain point for us right now.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 16,
+      "start_sec": 119.33653,
+      "end_sec": 128.89653,
+      "timestamp": "[01:59 - 02:09]",
+      "raw_text": "To wrap up on priorities, we understand that security and compliance come first, and cost optimization is second, though you still need a clear itemized pricing breakdown.",
+      "cleaned_text": "To wrap up on priorities, we understand that security and compliance come first, and cost optimization is second, though you still need a clear itemized pricing breakdown.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 17,
+      "start_sec": 129.45653,
+      "end_sec": 131.03653,
+      "timestamp": "[02:09 - 02:11]",
+      "raw_text": "Does that accurately reflect everything?",
+      "cleaned_text": "Does that accurately reflect everything?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 18,
+      "start_sec": 131.69653,
+      "end_sec": 137.73653,
+      "timestamp": "[02:12 - 02:18]",
+      "raw_text": "Spot on. Get us a compliant, hardened architecture first, and show us the transparent numbers alongside it.",
+      "cleaned_text": "Spot on. Get us a compliant, hardened architecture first, and show us the transparent numbers alongside it.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 19,
+      "start_sec": 138.21652,
+      "end_sec": 143.19653,
+      "timestamp": "[02:18 - 02:23]",
+      "raw_text": "Will do. I'll put together the architecture design and detailed cost breakdown and send it over for your review.",
+      "cleaned_text": "Will do. I'll put together the architecture design and detailed cost breakdown and send it over for your review.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    }
+  ],
+  "cleaned_transcript_text": "[00:00 - 00:10] Thanks everyone for joining today. To make sure our architecture proposal for PayFast hits every need for your e-wallet and micro-lending platform, let's run through the core requirements together.\n[00:10 - 00:25] First on compliance and data residency. We need full PCI-DSS compliance and adherence to central bank residency rules in Vietnam or Singapore, prioritizing the closest region, with the database never exposed to the public internet.\n[00:25 - 00:34] That's right. From an audit standpoint, strict network isolation and regional data residency are non-negotiable baseline requirements before anything goes live.\n[00:35 - 00:49] Exactly, and I want to be very clear on our security posture. We require a VPC that strictly isolates the DMZ, application, and database subnets. All payment APIs must sit behind DDoS protection and a WAF.\n[00:49 - 00:54] Furthermore, sensitive data, specifically national IDs and card numbers,\n[00:54 - 00:59] must be encrypted via KMS using customer-managed keys with periodic key rotation.\n[01:00 - 01:03] Understood. And on the operational access and auditing side?\n[01:03 - 01:19] Our ops engineers must only have least privilege access enforced through IAM and RBAC with mandatory MFA across the board. Also all access logs and system changes need to be centrally retained in a SIEM or log service for at least one year for audit purposes.\n[01:19 - 01:26] Jumping in from the engineering side, our backend services are written in Go and Java, running in containers on Kubernetes.\n[01:26 - 01:33] For the core ledger, we need a high-throughput relational database with strong consistency and financial-grade high availability,\n[01:33 - 01:38] Specifically, RPO equal to zero, so there is zero transaction data loss.\n[01:39 - 01:44] We're also considering distributed MySQL to handle horizontal scaling as volume grows.\n[01:44 - 01:49] Got it. And you mentioned frequent brute force attacks targeting your login and OTP APIs.\n[01:50 - 01:56] We'll enforce strict rate limiting right at the API gateway and WAF layers to block those floods before they hit your services.\n[01:57 - 01:59] Yes, that's a major pain point for us right now.\n[01:59 - 02:09] To wrap up on priorities, we understand that security and compliance come first, and cost optimization is second, though you still need a clear itemized pricing breakdown.\n[02:09 - 02:11] Does that accurately reflect everything?\n[02:12 - 02:18] Spot on. Get us a compliant, hardened architecture first, and show us the transparent numbers alongside it.\n[02:18 - 02:23] Will do. I'll put together the architecture design and detailed cost breakdown and send it over for your review.",
+  "extracted_requirements": [
+    {
+      "category": "non_functional",
+      "requirement": "Achieve full PCI-DSS compliance for the platform.",
+      "timestamp": "[00:10 - 00:25]",
+      "source_quote": "We need full PCI-DSS compliance",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "constraint",
+      "requirement": "Data must reside in a region that satisfies central bank residency rules in Vietnam or Singapore, preferring the closest region.",
+      "timestamp": "[00:10 - 00:25]",
+      "source_quote": "adherence to central bank residency rules in Vietnam or Singapore, prioritizing the closest region",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "constraint",
+      "requirement": "The database must never be exposed to the public internet.",
+      "timestamp": "[00:10 - 00:25]",
+      "source_quote": "with the database never exposed to the public internet",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "constraint",
+      "requirement": "Implement a VPC that isolates DMZ, application, and database subnets.",
+      "timestamp": "[00:35 - 00:49]",
+      "source_quote": "We require a VPC that strictly isolates the DMZ, application, and database subnets",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "All payment APIs must be protected by DDoS mitigation.",
+      "timestamp": "[00:35 - 00:49]",
+      "source_quote": "All payment APIs must sit behind DDoS protection",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "All payment APIs must be protected by a Web Application Firewall (WAF).",
+      "timestamp": "[00:35 - 00:49]",
+      "source_quote": "All payment APIs must sit behind DDoS protection and a WAF",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "Encrypt national IDs and card numbers using KMS with customer‑managed keys and periodic key rotation.",
+      "timestamp": "[00:54 - 00:59]",
+      "source_quote": "must be encrypted via KMS using customer-managed keys with periodic key rotation",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "constraint",
+      "requirement": "Ops engineers must have least‑privilege access enforced via IAM and RBAC with mandatory MFA.",
+      "timestamp": "[01:03 - 01:19]",
+      "source_quote": "Our ops engineers must only have least privilege access enforced through IAM and RBAC with mandatory MFA across the board",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "Retain all access logs and system changes in a SIEM or log service for at least one year.",
+      "timestamp": "[01:03 - 01:19]",
+      "source_quote": "all access logs and system changes need to be centrally retained in a SIEM or log service for at least one year",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Backend services must be implemented in Go and Java, packaged as containers, and run on Kubernetes.",
+      "timestamp": "[01:19 - 01:26]",
+      "source_quote": "our backend services are written in Go and Java, running in containers on Kubernetes",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Use a high‑throughput relational database with strong consistency and financial‑grade high availability.",
+      "timestamp": "[01:26 - 01:33]",
+      "source_quote": "we need a high-throughput relational database with strong consistency and financial-grade high availability",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "constraint",
+      "requirement": "Achieve a Recovery Point Objective (RPO) of zero for transaction data.",
+      "timestamp": "[01:33 - 01:38]",
+      "source_quote": "RPO equal to zero, so there is zero transaction data loss",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Deploy distributed MySQL to enable horizontal scaling as transaction volume grows.",
+      "timestamp": "[01:39 - 01:44]",
+      "source_quote": "considering distributed MySQL to handle horizontal scaling as volume grows",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "Enforce strict rate limiting at the API gateway and WAF layers to mitigate brute‑force attacks.",
+      "timestamp": "[01:50 - 01:56]",
+      "source_quote": "We'll enforce strict rate limiting right at the API gateway and WAF layers to block those floods",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "Provide a clear, itemized cost breakdown for the proposed architecture.",
+      "timestamp": "[01:59 - 02:09]",
+      "source_quote": "cost optimization is second, though you still need a clear itemized pricing breakdown",
+      "confidence_flag": "confirmed"
+    }
+  ],
+  "pre_sales_input_notes": "Meeting Transcript Summary - scenario_02_fintech_compliance.wav\n\n### Functional Requirements\n- [01:19 - 01:26] Backend services must be implemented in Go and Java, packaged as containers, and run on Kubernetes. (Evidence: \"our backend services are written in Go and Java, running in containers on Kubernetes\")\n- [01:26 - 01:33] Use a high‑throughput relational database with strong consistency and financial‑grade high availability. (Evidence: \"we need a high-throughput relational database with strong consistency and financial-grade high availability\")\n- [01:39 - 01:44] Deploy distributed MySQL to enable horizontal scaling as transaction volume grows. (Evidence: \"considering distributed MySQL to handle horizontal scaling as volume grows\")\n\n### Non-Functional Requirements\n- [00:10 - 00:25] Achieve full PCI-DSS compliance for the platform. (Evidence: \"We need full PCI-DSS compliance\")\n- [00:35 - 00:49] All payment APIs must be protected by DDoS mitigation. (Evidence: \"All payment APIs must sit behind DDoS protection\")\n- [00:35 - 00:49] All payment APIs must be protected by a Web Application Firewall (WAF). (Evidence: \"All payment APIs must sit behind DDoS protection and a WAF\")\n- [00:54 - 00:59] Encrypt national IDs and card numbers using KMS with customer‑managed keys and periodic key rotation. (Evidence: \"must be encrypted via KMS using customer-managed keys with periodic key rotation\")\n- [01:03 - 01:19] Retain all access logs and system changes in a SIEM or log service for at least one year. (Evidence: \"all access logs and system changes need to be centrally retained in a SIEM or log service for at least one year\")\n- [01:50 - 01:56] Enforce strict rate limiting at the API gateway and WAF layers to mitigate brute‑force attacks. (Evidence: \"We'll enforce strict rate limiting right at the API gateway and WAF layers to block those floods\")\n- [01:59 - 02:09] Provide a clear, itemized cost breakdown for the proposed architecture. (Evidence: \"cost optimization is second, though you still need a clear itemized pricing breakdown\")\n\n### Constraints, Budget & Compliance\n- [00:10 - 00:25] Data must reside in a region that satisfies central bank residency rules in Vietnam or Singapore, preferring the closest region. (Evidence: \"adherence to central bank residency rules in Vietnam or Singapore, prioritizing the closest region\")\n- [00:10 - 00:25] The database must never be exposed to the public internet. (Evidence: \"with the database never exposed to the public internet\")\n- [00:35 - 00:49] Implement a VPC that isolates DMZ, application, and database subnets. (Evidence: \"We require a VPC that strictly isolates the DMZ, application, and database subnets\")\n- [01:03 - 01:19] Ops engineers must have least‑privilege access enforced via IAM and RBAC with mandatory MFA. (Evidence: \"Our ops engineers must only have least privilege access enforced through IAM and RBAC with mandatory MFA across the board\")\n- [01:33 - 01:38] Achieve a Recovery Point Objective (RPO) of zero for transaction data. (Evidence: \"RPO equal to zero, so there is zero transaction data loss\")\n\n### Verified Meeting Transcript (Cleaned)\n[00:00 - 00:10] Thanks everyone for joining today. To make sure our architecture proposal for PayFast hits every need for your e-wallet and micro-lending platform, let's run through the core requirements together.\n[00:10 - 00:25] First on compliance and data residency. We need full PCI-DSS compliance and adherence to central bank residency rules in Vietnam or Singapore, prioritizing the closest region, with the database never exposed to the public internet.\n[00:25 - 00:34] That's right. From an audit standpoint, strict network isolation and regional data residency are non-negotiable baseline requirements before anything goes live.\n[00:35 - 00:49] Exactly, and I want to be very clear on our security posture. We require a VPC that strictly isolates the DMZ, application, and database subnets. All payment APIs must sit behind DDoS protection and a WAF.\n[00:49 - 00:54] Furthermore, sensitive data, specifically national IDs and card numbers,\n[00:54 - 00:59] must be encrypted via KMS using customer-managed keys with periodic key rotation.\n[01:00 - 01:03] Understood. And on the operational access and auditing side?\n[01:03 - 01:19] Our ops engineers must only have least privilege access enforced through IAM and RBAC with mandatory MFA across the board. Also all access logs and system changes need to be centrally retained in a SIEM or log service for at least one year for audit purposes.\n[01:19 - 01:26] Jumping in from the engineering side, our backend services are written in Go and Java, running in containers on Kubernetes.\n[01:26 - 01:33] For the core ledger, we need a high-throughput relational database with strong consistency and financial-grade high availability,\n[01:33 - 01:38] Specifically, RPO equal to zero, so there is zero transaction data loss.\n[01:39 - 01:44] We're also considering distributed MySQL to handle horizontal scaling as volume grows.\n[01:44 - 01:49] Got it. And you mentioned frequent brute force attacks targeting your login and OTP APIs.\n[01:50 - 01:56] We'll enforce strict rate limiting right at the API gateway and WAF layers to block those floods before they hit your services.\n[01:57 - 01:59] Yes, that's a major pain point for us right now.\n[01:59 - 02:09] To wrap up on priorities, we understand that security and compliance come first, and cost optimization is second, though you still need a clear itemized pricing breakdown.\n[02:09 - 02:11] Does that accurately reflect everything?\n[02:12 - 02:18] Spot on. Get us a compliant, hardened architecture first, and show us the transparent numbers alongside it.\n[02:18 - 02:23] Will do. I'll put together the architecture design and detailed cost breakdown and send it over for your review.\n"
+}
