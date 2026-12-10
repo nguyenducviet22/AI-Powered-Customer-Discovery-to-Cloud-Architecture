@@ -1,0 +1,26 @@
+{
+  "id": "trap2_sizing_vague",
+  "clean_notes_path": "data/scenarios/trap2_sizing_vague.txt",
+  "expected_terms": [
+    "LiveCommerce",
+    "livestream",
+    "SEA",
+    "KOLs",
+    "video",
+    "security",
+    "database",
+    "CDN",
+    "streaming",
+    "load balancing",
+    "concurrent viewers",
+    "recovery"
+  ],
+  "required_requirements": [
+    "Scale livestream shopping platform across SEA",
+    "Handle massive traffic load during sales and KOL livestream events",
+    "Provide long-term storage for video replays and large data volumes",
+    "Ensure high security so customer information is never leaked",
+    "Provide database, video storage, CDN for streaming, and load balancing",
+    "Clarify missing sizing metrics for concurrent viewers, orders per second, storage volume, and recovery targets"
+  ]
+}

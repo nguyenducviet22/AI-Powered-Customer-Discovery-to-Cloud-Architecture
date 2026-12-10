@@ -1,0 +1,26 @@
+{
+  "id": "trap3_reversal_conflict",
+  "clean_notes_path": "data/scenarios/trap3_reversal_conflict.txt",
+  "expected_terms": [
+    "EdTech",
+    "Thailand",
+    "Kafka",
+    "MongoDB",
+    "MySQL",
+    "queue",
+    "container",
+    "LMS",
+    "replication",
+    "object storage",
+    "Multi-AZ",
+    "DDoS",
+    "zero downtime"
+  ],
+  "required_requirements": [
+    "Expand EdTech online courses platform to Thailand next year",
+    "Drop Kafka and MongoDB in favor of plain MySQL and a simple queue to save cost",
+    "Provide container service for LMS backend, MySQL with replication, and object storage for course videos",
+    "Enforce strict budget cap of $300/month maximum",
+    "Require Multi-AZ deployment, DDoS protection, and zero downtime during exam season"
+  ]
+}

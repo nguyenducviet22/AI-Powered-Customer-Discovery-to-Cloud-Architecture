@@ -68,8 +68,8 @@ flowchart LR
   * `trap2_sizing_vague` — Missing traffic/storage sizing metrics
   * `trap3_reversal_conflict` — Conflicting or reversed client constraints
   * `trap4_mermaid_special_chars` — Special characters (`()`, `[]`, reserved keywords) that commonly break Mermaid rendering
-* **PoC 2 Media Scenarios (5) in `data/media_scenarios/`:**
-  * Paired `(media_file, <stem>.json)` checklists for `scenario_01` through `scenario_05` (media files are git-ignored; checklists and `clean_notes_path` baselines are tracked in Git).
+* **PoC 2 Media Scenarios (9) in `data/media_scenarios/`:**
+  * Paired `(media_file, <stem>.json)` checklists for `scenario_01`–`scenario_05` and `trap1`–`trap4` (media files are git-ignored; checklists and `clean_notes_path` baselines are tracked in Git).
 
 ### Automated Evaluation Suites
 
@@ -122,7 +122,7 @@ $$\text{Recall} = \frac{\text{Matched } \texttt{required\_products} + \text{Matc
 * **`trap3_reversal_conflict` (Reversal & Budget Conflict Trap):** Contains a mid-meeting reversal (CTO initially asks for Kafka + MongoDB, then drops both at 4:10 PM for plain MySQL + a simple queue) and a budget-vs-SLA conflict (CEO caps budget at `$300/month max` while demanding Multi-AZ, DDoS protection, and zero downtime). **Passed:** followed the final decision, flagged the conflicting gap (`Gaps: 1`), and generated 6 clarifying questions (`Open Qs: 6`) on the budget vs. HA trade-off.
 * **`trap4_mermaid_special_chars` (Syntax-Breaking Characters Trap):** Embeds characters that commonly break Mermaid diagrams and Markdown tables (`Core Banking (v2.1) [On-Prem]`, `"Card Switch" {Visa/MC} | Gateway #2`, `Report Engine (Crystal 8.5) [Batch/Nightly]`, and callback URL `?id=1&type=A|B`). **Passed:** safely quoted/escaped labels so `Mermaid: OK` and `Struct: OK` both passed cleanly.
 
-#### PoC 2 Benchmark Results (`py eval_video.py` on Groq `whisper-large-v3` + `openai/gpt-oss-120b`)
+#### PoC 2 Benchmark Results (`py eval_video.py` on Groq `whisper-large-v3` + `openai/gpt-oss-120b` / `20b`)
 
 | Scenario | Status | TermAcc | Video Recall | Clean Baseline | Recall Drop | Halluc | Time |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -131,8 +131,12 @@ $$\text{Recall} = \frac{\text{Matched } \texttt{required\_products} + \text{Matc
 | `scenario_03_livestream_edtech` | PASS | 100.0% | 92.9% | 85.7% | -7.1pp | 0 | 70.6s |
 | `scenario_04_gaming_global` | PASS | 95.0% | 85.7% | 85.7% | +0.0pp | 0 | 109.2s |
 | `scenario_05_ai_rag_enterprise` | PASS | 100.0% | 100.0% | 93.3% | -6.7pp | 0 | 99.0s |
+| `trap1_out_of_catalog` | PASS | 92.9% | 100.0% | 100.0% | +0.0pp | 0 | 59.7s |
+| `trap2_sizing_vague` | PASS | 91.7% | 83.3% | 83.3% | +0.0pp | 0 | 140.2s |
+| `trap3_reversal_conflict` | PASS | 100.0% | 80.0% | 80.0% | +0.0pp | 0 | 43.4s |
+| `trap4_mermaid_special_chars` | PASS | 100.0% | 100.0% | 100.0% | +0.0pp | 0 | 86.5s |
 
-* **Summary:** `5/5 PASS` | `0 Hallucinations across all 5 scenarios` | `All runtimes < 115s` (well within the `< 300s` SLA, including Groq 429 rate-limit waits and TPM sleep guards). *(Latest artifacts on disk also verify `TermAcc: 100.0%` and `Halluc: 0` across all 5 scenarios.)*
+* **Summary:** `9/9 PASS` | `0 Hallucinations across all 9 scenarios` | `All runtimes <= 140.2s` (well within the `< 300s` SLA, including Groq 429 rate-limit waits and TPM sleep guards). *(Note: `trap3` and `trap4` were evaluated with `OPENAI_MODEL=openai/gpt-oss-20b` after hitting the daily TPD cap on `120b`; latest `scenario_01`–`05` artifacts on disk also verify `TermAcc: 100.0%` and `Halluc: 0`.)*
 
 #### PoC 2 Metric Definitions (`eval_video.py`)
 

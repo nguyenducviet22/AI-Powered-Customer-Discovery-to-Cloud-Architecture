@@ -1,0 +1,416 @@
+{
+  "media_file": "D:\\Work\\Tencent Cloud Internship\\poc-presales-architect\\data\\media_scenarios\\trap4_mermaid_special_chars.wav",
+  "stt_model": "whisper-large-v3",
+  "segments": [
+    {
+      "index": 1,
+      "start_sec": 0.0,
+      "end_sec": 6.12,
+      "timestamp": "[00:00 - 00:06]",
+      "raw_text": "Good morning, everyone, and thanks for joining our first discovery call for the Regional Bank Modernization Project.",
+      "cleaned_text": "Good morning, everyone, and thanks for joining our first discovery call for the Regional Bank Modernization Project.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 2,
+      "start_sec": 6.72,
+      "end_sec": 10.7,
+      "timestamp": "[00:07 - 00:11]",
+      "raw_text": "Let's quickly align on your migration roadmap and integration requirements.",
+      "cleaned_text": "Let's quickly align on your migration roadmap and integration requirements.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 3,
+      "start_sec": 11.259999,
+      "end_sec": 16.4,
+      "timestamp": "[00:11 - 00:16]",
+      "raw_text": "You're moving your retail banking front-end to the cloud in a phased rollout over the next 12 months, right?",
+      "cleaned_text": "You're moving your retail banking front-end to the cloud in a phased rollout over the next 12 months, right?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 4,
+      "start_sec": 16.94,
+      "end_sec": 18.14,
+      "timestamp": "[00:17 - 00:18]",
+      "raw_text": "Yes, that's the plan.",
+      "cleaned_text": "Yes, that's the plan.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 5,
+      "start_sec": 18.66,
+      "end_sec": 23.6,
+      "timestamp": "[00:19 - 00:24]",
+      "raw_text": "Because it's a 12-month phased migration, hybrid connectivity is critical for us.",
+      "cleaned_text": "Because it's a 12-month phased migration, hybrid connectivity is critical for us.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 6,
+      "start_sec": 23.6,
+      "end_sec": 29.06,
+      "timestamp": "[00:24 - 00:29]",
+      "raw_text": "The cloud environment has to integrate seamlessly with our on-prem core banking version 2.1",
+      "cleaned_text": "The cloud environment has to integrate seamlessly with our on-prem core banking version 2.1",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 7,
+      "start_sec": 29.06,
+      "end_sec": 33.4,
+      "timestamp": "[00:29 - 00:33]",
+      "raw_text": "and the API gateway sitting in our Hanoi data center over a dedicated line.",
+      "cleaned_text": "and the API gateway sitting in our Hanoi data center over a dedicated line.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 8,
+      "start_sec": 33.920002,
+      "end_sec": 34.96,
+      "timestamp": "[00:34 - 00:35]",
+      "raw_text": "Makes complete sense.",
+      "cleaned_text": "Makes complete sense.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 9,
+      "start_sec": 35.38,
+      "end_sec": 39.7,
+      "timestamp": "[00:35 - 00:40]",
+      "raw_text": "A dedicated line will give you consistent, low-latency connectivity back to Hanoi.",
+      "cleaned_text": "A dedicated line will give you consistent, low-latency connectivity back to Hanoi.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 10,
+      "start_sec": 40.28,
+      "end_sec": 43.94,
+      "timestamp": "[00:40 - 00:44]",
+      "raw_text": "What other downstream or legacy systems does the cloud layer need to talk to?",
+      "cleaned_text": "What other downstream or legacy systems does the cloud layer need to talk to?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 11,
+      "start_sec": 44.54,
+      "end_sec": 45.64,
+      "timestamp": "[00:45 - 00:46]",
+      "raw_text": "Two main ones.",
+      "cleaned_text": "Two main ones.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 12,
+      "start_sec": 46.079998,
+      "end_sec": 50.079998,
+      "timestamp": "[00:46 - 00:50]",
+      "raw_text": "First, we connect to our card switch for Visa and MasterCard through gateway number two.",
+      "cleaned_text": "First, we connect to our card switch for Visa and MasterCard through gateway number two.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 13,
+      "start_sec": 50.079998,
+      "end_sec": 59.159996,
+      "timestamp": "[00:50 - 00:59]",
+      "raw_text": "Second, we still rely on a legacy Crystal 8.5 report engine that runs nightly batch jobs, so that integration needs to stay intact during the transition.",
+      "cleaned_text": "Second, we still rely on a legacy Crystal 8.5 report engine that runs nightly batch jobs, so that integration needs to stay intact during the transition.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 14,
+      "start_sec": 59.8,
+      "end_sec": 66.439995,
+      "timestamp": "[01:00 - 01:06]",
+      "raw_text": "Got it. We'll make sure both the card switch on Gateway 2 and the Crystal 8.5 nightly batch workflows are accounted for.",
+      "cleaned_text": "Got it. We'll make sure both the card switch on Gateway 2 and the Crystal 8.5 nightly batch workflows are accounted for.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 15,
+      "start_sec": 66.899994,
+      "end_sec": 79.61653,
+      "timestamp": "[01:07 - 01:20]",
+      "raw_text": "And for the new customer app backend itself how are you structuring the compute and database layers We building the customer app backend on containerized microservices backed by a relational database with automatic failover for high availability",
+      "cleaned_text": "And for the new customer app backend itself, how are you structuring the compute and database layers? We are building the customer app backend on containerized microservices backed by a relational database with automatic failover for high availability.",
+      "corrections": [
+        "added comma after \"itself\"",
+        "added question mark after \"layers\"",
+        "We building -> We are building",
+        "added period at end"
+      ],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 16,
+      "start_sec": 80.33653,
+      "end_sec": 81.07654,
+      "timestamp": "[01:20 - 01:21]",
+      "raw_text": "Clean and resilient.",
+      "cleaned_text": "Clean and resilient.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 17,
+      "start_sec": 81.75653,
+      "end_sec": 83.816536,
+      "timestamp": "[01:22 - 01:24]",
+      "raw_text": "Lee, bringing you in from the security side,",
+      "cleaned_text": "Lee, bringing you in from the security side,",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 18,
+      "start_sec": 84.05653,
+      "end_sec": 88.11653,
+      "timestamp": "[01:24 - 01:28]",
+      "raw_text": "what are your mandatory controls for the perimeter, partner integrations, and logging?",
+      "cleaned_text": "what are your mandatory controls for the perimeter, partner integrations, and logging?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 19,
+      "start_sec": 88.736534,
+      "end_sec": 92.05653,
+      "timestamp": "[01:29 - 01:32]",
+      "raw_text": "First, the entire web tier must sit behind a WAF.",
+      "cleaned_text": "First, the entire web tier must sit behind a WAF.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 20,
+      "start_sec": 92.51653,
+      "end_sec": 94.71654,
+      "timestamp": "[01:33 - 01:35]",
+      "raw_text": "We also have an external integration requirement.",
+      "cleaned_text": "We also have an external integration requirement.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 21,
+      "start_sec": 94.71654,
+      "end_sec": 108.35654,
+      "timestamp": "[01:35 - 01:48]",
+      "raw_text": "The partner callback URL, specifically https slash partner dot example dot vn slash cb slash id equals one and type equals a slash b, needs to be properly allow listed and secured through our gateway layer.",
+      "cleaned_text": "The partner callback URL, specifically https slash partner dot example dot vn slash cb slash id equals one and type equals a slash b, needs to be properly allow-listed and secured through our gateway layer.",
+      "corrections": [
+        "allow listed -> allow-listed"
+      ],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 22,
+      "start_sec": 108.93654,
+      "end_sec": 114.61653,
+      "timestamp": "[01:49 - 01:55]",
+      "raw_text": "Understood. We'll ensure the WAF rules and gateway routing handle that exact partner callback endpoint cleanly.",
+      "cleaned_text": "Understood. We'll ensure the WAF rules and gateway routing handle that exact partner callback endpoint cleanly.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 23,
+      "start_sec": 115.096535,
+      "end_sec": 116.45653,
+      "timestamp": "[01:55 - 01:56]",
+      "raw_text": "What about auditing and compliance?",
+      "cleaned_text": "What about auditing and compliance?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 24,
+      "start_sec": 116.45653,
+      "end_sec": 124.95653,
+      "timestamp": "[01:56 - 02:05]",
+      "raw_text": "All audit logs must be shipped directly to object storage, with strict retention policies enforced so nothing can be altered or deleted prematurely.",
+      "cleaned_text": "All audit logs must be shipped directly to object storage, with strict retention policies enforced so nothing can be altered or deleted prematurely.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 25,
+      "start_sec": 124.95653,
+      "end_sec": 127.95653,
+      "timestamp": "[02:05 - 02:08]",
+      "raw_text": "That gives our team a really clear picture of the scope.",
+      "cleaned_text": "That gives our team a really clear picture of the scope.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 26,
+      "start_sec": 127.95653,
+      "end_sec": 133.95653,
+      "timestamp": "[02:08 - 02:14]",
+      "raw_text": "Quan, once your internal team wraps up the security review, will you be able to share your current network diagram with us?",
+      "cleaned_text": "Quan, once your internal team wraps up the security review, will you be able to share your current network diagram with us?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 27,
+      "start_sec": 133.95653,
+      "end_sec": 141.45653,
+      "timestamp": "[02:14 - 02:21]",
+      "raw_text": "Yes, definitely. As soon as the security review finishes, I'll send the network diagram over so you can map out the exact hybrid routing.",
+      "cleaned_text": "Yes, definitely. As soon as the security review finishes, I'll send the network diagram over so you can map out the exact hybrid routing.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 28,
+      "start_sec": 141.45654,
+      "end_sec": 148.45654,
+      "timestamp": "[02:21 - 02:28]",
+      "raw_text": "Perfect. We'll start drafting the initial cloud landing zone and hybrid architecture in the meantime and follow up once your diagram comes through.",
+      "cleaned_text": "Perfect. We'll start drafting the initial cloud landing zone and hybrid architecture in the meantime and follow up once your diagram comes through.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    }
+  ],
+  "cleaned_transcript_text": "[00:00 - 00:06] Good morning, everyone, and thanks for joining our first discovery call for the Regional Bank Modernization Project.\n[00:07 - 00:11] Let's quickly align on your migration roadmap and integration requirements.\n[00:11 - 00:16] You're moving your retail banking front-end to the cloud in a phased rollout over the next 12 months, right?\n[00:17 - 00:18] Yes, that's the plan.\n[00:19 - 00:24] Because it's a 12-month phased migration, hybrid connectivity is critical for us.\n[00:24 - 00:29] The cloud environment has to integrate seamlessly with our on-prem core banking version 2.1\n[00:29 - 00:33] and the API gateway sitting in our Hanoi data center over a dedicated line.\n[00:34 - 00:35] Makes complete sense.\n[00:35 - 00:40] A dedicated line will give you consistent, low-latency connectivity back to Hanoi.\n[00:40 - 00:44] What other downstream or legacy systems does the cloud layer need to talk to?\n[00:45 - 00:46] Two main ones.\n[00:46 - 00:50] First, we connect to our card switch for Visa and MasterCard through gateway number two.\n[00:50 - 00:59] Second, we still rely on a legacy Crystal 8.5 report engine that runs nightly batch jobs, so that integration needs to stay intact during the transition.\n[01:00 - 01:06] Got it. We'll make sure both the card switch on Gateway 2 and the Crystal 8.5 nightly batch workflows are accounted for.\n[01:07 - 01:20] And for the new customer app backend itself, how are you structuring the compute and database layers? We are building the customer app backend on containerized microservices backed by a relational database with automatic failover for high availability.\n[01:20 - 01:21] Clean and resilient.\n[01:22 - 01:24] Lee, bringing you in from the security side,\n[01:24 - 01:28] what are your mandatory controls for the perimeter, partner integrations, and logging?\n[01:29 - 01:32] First, the entire web tier must sit behind a WAF.\n[01:33 - 01:35] We also have an external integration requirement.\n[01:35 - 01:48] The partner callback URL, specifically https slash partner dot example dot vn slash cb slash id equals one and type equals a slash b, needs to be properly allow-listed and secured through our gateway layer.\n[01:49 - 01:55] Understood. We'll ensure the WAF rules and gateway routing handle that exact partner callback endpoint cleanly.\n[01:55 - 01:56] What about auditing and compliance?\n[01:56 - 02:05] All audit logs must be shipped directly to object storage, with strict retention policies enforced so nothing can be altered or deleted prematurely.\n[02:05 - 02:08] That gives our team a really clear picture of the scope.\n[02:08 - 02:14] Quan, once your internal team wraps up the security review, will you be able to share your current network diagram with us?\n[02:14 - 02:21] Yes, definitely. As soon as the security review finishes, I'll send the network diagram over so you can map out the exact hybrid routing.\n[02:21 - 02:28] Perfect. We'll start drafting the initial cloud landing zone and hybrid architecture in the meantime and follow up once your diagram comes through.",
+  "extracted_requirements": [
+    {
+      "category": "constraint",
+      "requirement": "Retail banking front-end migration must be executed in a phased rollout over the next 12 months.",
+      "timestamp": "[00:11 - 00:16]",
+      "source_quote": "You're moving your retail banking front-end to the cloud in a phased rollout over the next 12 months, right?",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "Hybrid connectivity between on‑premises and cloud is required throughout the migration.",
+      "timestamp": "[00:19 - 00:24]",
+      "source_quote": "Because it's a 12-month phased migration, hybrid connectivity is critical for us.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Cloud environment must integrate seamlessly with on‑prem core banking version 2.1.",
+      "timestamp": "[00:24 - 00:29]",
+      "source_quote": "The cloud environment has to integrate seamlessly with our on-prem core banking version 2.1",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Integration with the API gateway located in the Hanoi data center must use a dedicated line.",
+      "timestamp": "[00:29 - 00:33]",
+      "source_quote": "and the API gateway sitting in our Hanoi data center over a dedicated line.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "Dedicated line must provide consistent, low‑latency connectivity back to Hanoi.",
+      "timestamp": "[00:35 - 00:40]",
+      "source_quote": "A dedicated line will give you consistent, low-latency connectivity back to Hanoi.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Cloud layer must connect to the Visa and MasterCard card switch via gateway number two.",
+      "timestamp": "[00:46 - 00:50]",
+      "source_quote": "First, we connect to our card switch for Visa and MasterCard through gateway number two.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Integration with legacy Crystal 8.5 report engine nightly batch jobs must remain intact during transition.",
+      "timestamp": "[00:50 - 00:59]",
+      "source_quote": "Second, we still rely on a legacy Crystal 8.5 report engine that runs nightly batch jobs, so that integration needs to stay intact during the transition.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Customer app backend must be built on containerized microservices.",
+      "timestamp": "[01:07 - 01:20]",
+      "source_quote": "We are building the customer app backend on containerized microservices",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Relational database must provide automatic failover for high availability.",
+      "timestamp": "[01:07 - 01:20]",
+      "source_quote": "backed by a relational database with automatic failover for high availability",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Entire web tier must be placed behind a Web Application Firewall (WAF).",
+      "timestamp": "[01:29 - 01:32]",
+      "source_quote": "First, the entire web tier must sit behind a WAF.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "Partner callback URL https://partner.example.vn/cb/id=1&type=a/b must be allow‑listed and secured through the gateway layer.",
+      "timestamp": "[01:35 - 01:48]",
+      "source_quote": "The partner callback URL, specifically https slash partner dot example dot vn slash cb slash id equals one and type equals a slash b, needs to be properly allow-listed and secured through our gateway layer.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "All audit logs must be shipped directly to object storage with immutable retention policies that prevent alteration or premature deletion.",
+      "timestamp": "[01:56 - 02:05]",
+      "source_quote": "All audit logs must be shipped directly to object storage, with strict retention policies enforced so nothing can be altered or deleted prematurely.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "constraint",
+      "requirement": "Security team must provide the current network diagram after completing the security review.",
+      "timestamp": "[02:08 - 02:14]",
+      "source_quote": "will you be able to share your current network diagram with us?",
+      "confidence_flag": "needs_confirmation"
+    }
+  ],
+  "pre_sales_input_notes": "Meeting Transcript Summary - trap4_mermaid_special_chars.wav\n\n### Functional Requirements\n- [00:24 - 00:29] Cloud environment must integrate seamlessly with on‑prem core banking version 2.1. (Evidence: \"The cloud environment has to integrate seamlessly with our on-prem core banking version 2.1\")\n- [00:29 - 00:33] Integration with the API gateway located in the Hanoi data center must use a dedicated line. (Evidence: \"and the API gateway sitting in our Hanoi data center over a dedicated line.\")\n- [00:46 - 00:50] Cloud layer must connect to the Visa and MasterCard card switch via gateway number two. (Evidence: \"First, we connect to our card switch for Visa and MasterCard through gateway number two.\")\n- [00:50 - 00:59] Integration with legacy Crystal 8.5 report engine nightly batch jobs must remain intact during transition. (Evidence: \"Second, we still rely on a legacy Crystal 8.5 report engine that runs nightly batch jobs, so that integration needs to stay intact during the transition.\")\n- [01:07 - 01:20] Customer app backend must be built on containerized microservices. (Evidence: \"We are building the customer app backend on containerized microservices\")\n- [01:07 - 01:20] Relational database must provide automatic failover for high availability. (Evidence: \"backed by a relational database with automatic failover for high availability\")\n- [01:29 - 01:32] Entire web tier must be placed behind a Web Application Firewall (WAF). (Evidence: \"First, the entire web tier must sit behind a WAF.\")\n\n### Non-Functional Requirements\n- [00:19 - 00:24] Hybrid connectivity between on‑premises and cloud is required throughout the migration. (Evidence: \"Because it's a 12-month phased migration, hybrid connectivity is critical for us.\")\n- [00:35 - 00:40] Dedicated line must provide consistent, low‑latency connectivity back to Hanoi. (Evidence: \"A dedicated line will give you consistent, low-latency connectivity back to Hanoi.\")\n- [01:35 - 01:48] Partner callback URL https://partner.example.vn/cb/id=1&type=a/b must be allow‑listed and secured through the gateway layer. (Evidence: \"The partner callback URL, specifically https slash partner dot example dot vn slash cb slash id equals one and type equals a slash b, needs to be properly allow-listed and secured through our gateway layer.\")\n- [01:56 - 02:05] All audit logs must be shipped directly to object storage with immutable retention policies that prevent alteration or premature deletion. (Evidence: \"All audit logs must be shipped directly to object storage, with strict retention policies enforced so nothing can be altered or deleted prematurely.\")\n\n### Constraints, Budget & Compliance\n- [00:11 - 00:16] Retail banking front-end migration must be executed in a phased rollout over the next 12 months. (Evidence: \"You're moving your retail banking front-end to the cloud in a phased rollout over the next 12 months, right?\")\n- [02:08 - 02:14] [NEEDS CONFIRMATION] Security team must provide the current network diagram after completing the security review. (Evidence: \"will you be able to share your current network diagram with us?\")\n\n### Verified Meeting Transcript (Cleaned)\n[00:00 - 00:06] Good morning, everyone, and thanks for joining our first discovery call for the Regional Bank Modernization Project.\n[00:07 - 00:11] Let's quickly align on your migration roadmap and integration requirements.\n[00:11 - 00:16] You're moving your retail banking front-end to the cloud in a phased rollout over the next 12 months, right?\n[00:17 - 00:18] Yes, that's the plan.\n[00:19 - 00:24] Because it's a 12-month phased migration, hybrid connectivity is critical for us.\n[00:24 - 00:29] The cloud environment has to integrate seamlessly with our on-prem core banking version 2.1\n[00:29 - 00:33] and the API gateway sitting in our Hanoi data center over a dedicated line.\n[00:34 - 00:35] Makes complete sense.\n[00:35 - 00:40] A dedicated line will give you consistent, low-latency connectivity back to Hanoi.\n[00:40 - 00:44] What other downstream or legacy systems does the cloud layer need to talk to?\n[00:45 - 00:46] Two main ones.\n[00:46 - 00:50] First, we connect to our card switch for Visa and MasterCard through gateway number two.\n[00:50 - 00:59] Second, we still rely on a legacy Crystal 8.5 report engine that runs nightly batch jobs, so that integration needs to stay intact during the transition.\n[01:00 - 01:06] Got it. We'll make sure both the card switch on Gateway 2 and the Crystal 8.5 nightly batch workflows are accounted for.\n[01:07 - 01:20] And for the new customer app backend itself, how are you structuring the compute and database layers? We are building the customer app backend on containerized microservices backed by a relational database with automatic failover for high availability.\n[01:20 - 01:21] Clean and resilient.\n[01:22 - 01:24] Lee, bringing you in from the security side,\n[01:24 - 01:28] what are your mandatory controls for the perimeter, partner integrations, and logging?\n[01:29 - 01:32] First, the entire web tier must sit behind a WAF.\n[01:33 - 01:35] We also have an external integration requirement.\n[01:35 - 01:48] The partner callback URL, specifically https slash partner dot example dot vn slash cb slash id equals one and type equals a slash b, needs to be properly allow-listed and secured through our gateway layer.\n[01:49 - 01:55] Understood. We'll ensure the WAF rules and gateway routing handle that exact partner callback endpoint cleanly.\n[01:55 - 01:56] What about auditing and compliance?\n[01:56 - 02:05] All audit logs must be shipped directly to object storage, with strict retention policies enforced so nothing can be altered or deleted prematurely.\n[02:05 - 02:08] That gives our team a really clear picture of the scope.\n[02:08 - 02:14] Quan, once your internal team wraps up the security review, will you be able to share your current network diagram with us?\n[02:14 - 02:21] Yes, definitely. As soon as the security review finishes, I'll send the network diagram over so you can map out the exact hybrid routing.\n[02:21 - 02:28] Perfect. We'll start drafting the initial cloud landing zone and hybrid architecture in the meantime and follow up once your diagram comes through.\n"
+}

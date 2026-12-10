@@ -1,0 +1,355 @@
+{
+  "media_file": "D:\\Work\\Tencent Cloud Internship\\poc-presales-architect\\data\\media_scenarios\\trap2_sizing_vague.wav",
+  "stt_model": "whisper-large-v3",
+  "segments": [
+    {
+      "index": 1,
+      "start_sec": 0.0,
+      "end_sec": 4.5,
+      "timestamp": "[00:00 - 00:04]",
+      "raw_text": "Good morning, everyone, and thanks for making time for our first discovery call.",
+      "cleaned_text": "Good morning, everyone, and thanks for making time for our first discovery call.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 2,
+      "start_sec": 4.8599997,
+      "end_sec": 13.0199995,
+      "timestamp": "[00:05 - 00:13]",
+      "raw_text": "To kick things off, Phuong, we'd love to hear more about your vision for live commerce and what you're aiming for as you scale across Southeast Asia.",
+      "cleaned_text": "To kick things off, Phuong, we'd love to hear more about your vision for live commerce and what you're aiming for as you scale across Southeast Asia.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 3,
+      "start_sec": 13.559999,
+      "end_sec": 14.559999,
+      "timestamp": "[00:14 - 00:15]",
+      "raw_text": "Thanks for having us.",
+      "cleaned_text": "Thanks for having us.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 4,
+      "start_sec": 14.9,
+      "end_sec": 22.199999,
+      "timestamp": "[00:15 - 00:22]",
+      "raw_text": "Right now, our live stream shopping platform is growing fast, and our main goal is expanding smoothly across the C region.",
+      "cleaned_text": "Right now, our live stream shopping platform is growing fast, and our main goal is expanding smoothly across the C region.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 5,
+      "start_sec": 22.199999,
+      "end_sec": 31.14,
+      "timestamp": "[00:22 - 00:31]",
+      "raw_text": "The biggest challenge we face is massive traffic surges during major sales campaigns, especially the exact moment popular KOLs go live.",
+      "cleaned_text": "The biggest challenge we face is massive traffic surges during major sales campaigns, especially the exact moment popular KOLs go live.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 6,
+      "start_sec": 31.819998,
+      "end_sec": 36.899998,
+      "timestamp": "[00:32 - 00:37]",
+      "raw_text": "Those sudden KOL traffic spikes can definitely put intense pressure on infrastructure.",
+      "cleaned_text": "Those sudden KOL traffic spikes can definitely put intense pressure on infrastructure.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 7,
+      "start_sec": 37.76,
+      "end_sec": 42.019997,
+      "timestamp": "[00:38 - 00:42]",
+      "raw_text": "Beyond live traffic, what are your main priorities around data and security?",
+      "cleaned_text": "Beyond live traffic, what are your main priorities around data and security?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 8,
+      "start_sec": 42.62,
+      "end_sec": 50.12,
+      "timestamp": "[00:43 - 00:50]",
+      "raw_text": "We're generating a huge amount of data, and all of our live stream video replays need to be stored long term so shoppers can watch them later.",
+      "cleaned_text": "We're generating a huge amount of data, and all of our live stream video replays need to be stored long term so shoppers can watch them later.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 9,
+      "start_sec": 50.12,
+      "end_sec": 53.879997,
+      "timestamp": "[00:50 - 00:54]",
+      "raw_text": "On top of that, security has to be rock solid.",
+      "cleaned_text": "On top of that, security has to be rock solid.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 10,
+      "start_sec": 54.32,
+      "end_sec": 57.68,
+      "timestamp": "[00:54 - 00:58]",
+      "raw_text": "Customer information must never be leaked under any circumstances.",
+      "cleaned_text": "Customer information must never be leaked under any circumstances.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 11,
+      "start_sec": 58.399998,
+      "end_sec": 59.8,
+      "timestamp": "[00:58 - 01:00]",
+      "raw_text": "Makes complete sense.",
+      "cleaned_text": "Makes complete sense.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 12,
+      "start_sec": 60.26,
+      "end_sec": 72.71653,
+      "timestamp": "[01:00 - 01:13]",
+      "raw_text": "Protecting customer data and ensuring durable long video storage will be front and center Dat from the engineering side what does your current architecture look like and what core components are you looking to modernize",
+      "cleaned_text": "Protecting customer data and ensuring durable long video storage will be front and center. That from the engineering side, what does your current architecture look like and what core components are you looking to modernize?",
+      "corrections": [
+        "Dat -> that",
+        "added period after \"center\""
+      ],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 13,
+      "start_sec": 73.29653,
+      "end_sec": 76.636536,
+      "timestamp": "[01:13 - 01:17]",
+      "raw_text": "Honestly, our current system is built on a pretty old framework.",
+      "cleaned_text": "Honestly, our current system is built on a pretty old framework.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 14,
+      "start_sec": 77.07653,
+      "end_sec": 80.416534,
+      "timestamp": "[01:17 - 01:20]",
+      "raw_text": "I'm not completely sure of the exact version off the top of my head,",
+      "cleaned_text": "I'm not completely sure of the exact version off the top of my head,",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 15,
+      "start_sec": 80.53653,
+      "end_sec": 82.53653,
+      "timestamp": "[01:21 - 01:23]",
+      "raw_text": "so I'll need to double-check that with my dev team.",
+      "cleaned_text": "so I'll need to double-check that with my dev team.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 16,
+      "start_sec": 83.17653,
+      "end_sec": 87.65653,
+      "timestamp": "[01:23 - 01:28]",
+      "raw_text": "Moving forward, we know we'll need a solid database, scalable video storage,",
+      "cleaned_text": "Moving forward, we know we'll need a solid database, scalable video storage,",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 17,
+      "start_sec": 87.65653,
+      "end_sec": 93.11653,
+      "timestamp": "[01:28 - 01:33]",
+      "raw_text": "A reliable CDN for smooth streaming and proper load balancing to handle those traffic bursts.",
+      "cleaned_text": "A reliable CDN for smooth streaming and proper load balancing to handle those traffic bursts.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 18,
+      "start_sec": 93.71653,
+      "end_sec": 96.25653,
+      "timestamp": "[01:34 - 01:36]",
+      "raw_text": "That gives us a clear starting picture of the building blocks.",
+      "cleaned_text": "That gives us a clear starting picture of the building blocks.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 19,
+      "start_sec": 96.81653,
+      "end_sec": 107.95653,
+      "timestamp": "[01:37 - 01:48]",
+      "raw_text": "To help us start sizing those components accurately, do you happen to have rough targets for peak concurrent viewers, orders per second during a KOL drop, total storage volume, or specific recovery targets?",
+      "cleaned_text": "To help us start sizing those components accurately, do you happen to have rough targets for peak concurrent viewers, orders per second during a KOL drop, total storage volume, or specific recovery targets?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 20,
+      "start_sec": 108.55653,
+      "end_sec": 113.95653,
+      "timestamp": "[01:49 - 01:54]",
+      "raw_text": "We don't have those exact numbers finalized just yet. We're still pulling those metrics together internally.",
+      "cleaned_text": "We don't have those exact numbers finalized just yet. We're still pulling those metrics together internally.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 21,
+      "start_sec": 113.95653,
+      "end_sec": 118.55653,
+      "timestamp": "[01:54 - 01:59]",
+      "raw_text": "Tell you what, I'll send over our current architecture document sometime next week.",
+      "cleaned_text": "Tell you what, I'll send over our current architecture document sometime next week.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 22,
+      "start_sec": 118.81653,
+      "end_sec": 122.43653,
+      "timestamp": "[01:59 - 02:02]",
+      "raw_text": "That should give your team much better context before we dive into exact sizing.",
+      "cleaned_text": "That should give your team much better context before we dive into exact sizing.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 23,
+      "start_sec": 122.97653,
+      "end_sec": 124.95653,
+      "timestamp": "[02:03 - 02:05]",
+      "raw_text": "That sounds like a great next step, Phuong.",
+      "cleaned_text": "That sounds like a great next step, Phuong.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 24,
+      "start_sec": 125.276535,
+      "end_sec": 128.93652,
+      "timestamp": "[02:05 - 02:09]",
+      "raw_text": "Once you share that architecture doc next week, we'll review it with our solutions team",
+      "cleaned_text": "Once you share that architecture doc next week, we'll review it with our solutions team",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 25,
+      "start_sec": 128.93652,
+      "end_sec": 132.31653,
+      "timestamp": "[02:09 - 02:12]",
+      "raw_text": "and set up a follow-up session to walk through the numbers and design options.",
+      "cleaned_text": "and set up a follow-up session to walk through the numbers and design options.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 26,
+      "start_sec": 132.77652,
+      "end_sec": 134.17653,
+      "timestamp": "[02:13 - 02:14]",
+      "raw_text": "Thanks again for your time this morning.",
+      "cleaned_text": "Thanks again for your time this morning.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    }
+  ],
+  "cleaned_transcript_text": "[00:00 - 00:04] Good morning, everyone, and thanks for making time for our first discovery call.\n[00:05 - 00:13] To kick things off, Phuong, we'd love to hear more about your vision for live commerce and what you're aiming for as you scale across Southeast Asia.\n[00:14 - 00:15] Thanks for having us.\n[00:15 - 00:22] Right now, our live stream shopping platform is growing fast, and our main goal is expanding smoothly across the C region.\n[00:22 - 00:31] The biggest challenge we face is massive traffic surges during major sales campaigns, especially the exact moment popular KOLs go live.\n[00:32 - 00:37] Those sudden KOL traffic spikes can definitely put intense pressure on infrastructure.\n[00:38 - 00:42] Beyond live traffic, what are your main priorities around data and security?\n[00:43 - 00:50] We're generating a huge amount of data, and all of our live stream video replays need to be stored long term so shoppers can watch them later.\n[00:50 - 00:54] On top of that, security has to be rock solid.\n[00:54 - 00:58] Customer information must never be leaked under any circumstances.\n[00:58 - 01:00] Makes complete sense.\n[01:00 - 01:13] Protecting customer data and ensuring durable long video storage will be front and center. That from the engineering side, what does your current architecture look like and what core components are you looking to modernize?\n[01:13 - 01:17] Honestly, our current system is built on a pretty old framework.\n[01:17 - 01:20] I'm not completely sure of the exact version off the top of my head,\n[01:21 - 01:23] so I'll need to double-check that with my dev team.\n[01:23 - 01:28] Moving forward, we know we'll need a solid database, scalable video storage,\n[01:28 - 01:33] A reliable CDN for smooth streaming and proper load balancing to handle those traffic bursts.\n[01:34 - 01:36] That gives us a clear starting picture of the building blocks.\n[01:37 - 01:48] To help us start sizing those components accurately, do you happen to have rough targets for peak concurrent viewers, orders per second during a KOL drop, total storage volume, or specific recovery targets?\n[01:49 - 01:54] We don't have those exact numbers finalized just yet. We're still pulling those metrics together internally.\n[01:54 - 01:59] Tell you what, I'll send over our current architecture document sometime next week.\n[01:59 - 02:02] That should give your team much better context before we dive into exact sizing.\n[02:03 - 02:05] That sounds like a great next step, Phuong.\n[02:05 - 02:09] Once you share that architecture doc next week, we'll review it with our solutions team\n[02:09 - 02:12] and set up a follow-up session to walk through the numbers and design options.\n[02:13 - 02:14] Thanks again for your time this morning.",
+  "extracted_requirements": [
+    {
+      "category": "functional",
+      "requirement": "Implement scalable video storage for live stream content.",
+      "timestamp": "[01:23 - 01:28]",
+      "source_quote": "scalable video storage",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Deploy a reliable CDN for smooth streaming of live commerce videos.",
+      "timestamp": "[01:23 - 01:28]",
+      "source_quote": "A reliable CDN for smooth streaming",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Provide proper load balancing to handle traffic bursts.",
+      "timestamp": "[01:23 - 01:28]",
+      "source_quote": "proper load balancing to handle those traffic bursts",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Adopt a solid database to support platform operations.",
+      "timestamp": "[01:23 - 01:28]",
+      "source_quote": "solid database",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Store all live stream video replays long term for later viewing.",
+      "timestamp": "[00:43 - 00:50]",
+      "source_quote": "all of our live stream video replays need to be stored long term",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "Handle massive traffic surges during major sales campaigns.",
+      "timestamp": "[00:22 - 00:31]",
+      "source_quote": "massive traffic surges during major sales campaigns",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "Absorb sudden KOL traffic spikes without degrading infrastructure performance.",
+      "timestamp": "[00:32 - 00:37]",
+      "source_quote": "Those sudden KOL traffic spikes can definitely put intense pressure on infrastructure.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "constraint",
+      "requirement": "Provide the current architecture document by next week.",
+      "timestamp": "[01:54 - 01:59]",
+      "source_quote": "I'll send over our current architecture document sometime next week.",
+      "confidence_flag": "confirmed"
+    }
+  ],
+  "pre_sales_input_notes": "Meeting Transcript Summary - trap2_sizing_vague.wav\n\n### Functional Requirements\n- [01:23 - 01:28] Implement scalable video storage for live stream content. (Evidence: \"scalable video storage\")\n- [01:23 - 01:28] Deploy a reliable CDN for smooth streaming of live commerce videos. (Evidence: \"A reliable CDN for smooth streaming\")\n- [01:23 - 01:28] Provide proper load balancing to handle traffic bursts. (Evidence: \"proper load balancing to handle those traffic bursts\")\n- [01:23 - 01:28] Adopt a solid database to support platform operations. (Evidence: \"solid database\")\n- [00:43 - 00:50] Store all live stream video replays long term for later viewing. (Evidence: \"all of our live stream video replays need to be stored long term\")\n\n### Non-Functional Requirements\n- [00:22 - 00:31] Handle massive traffic surges during major sales campaigns. (Evidence: \"massive traffic surges during major sales campaigns\")\n- [00:32 - 00:37] Absorb sudden KOL traffic spikes without degrading infrastructure performance. (Evidence: \"Those sudden KOL traffic spikes can definitely put intense pressure on infrastructure.\")\n\n### Constraints, Budget & Compliance\n- [01:54 - 01:59] Provide the current architecture document by next week. (Evidence: \"I'll send over our current architecture document sometime next week.\")\n\n### Verified Meeting Transcript (Cleaned)\n[00:00 - 00:04] Good morning, everyone, and thanks for making time for our first discovery call.\n[00:05 - 00:13] To kick things off, Phuong, we'd love to hear more about your vision for live commerce and what you're aiming for as you scale across Southeast Asia.\n[00:14 - 00:15] Thanks for having us.\n[00:15 - 00:22] Right now, our live stream shopping platform is growing fast, and our main goal is expanding smoothly across the C region.\n[00:22 - 00:31] The biggest challenge we face is massive traffic surges during major sales campaigns, especially the exact moment popular KOLs go live.\n[00:32 - 00:37] Those sudden KOL traffic spikes can definitely put intense pressure on infrastructure.\n[00:38 - 00:42] Beyond live traffic, what are your main priorities around data and security?\n[00:43 - 00:50] We're generating a huge amount of data, and all of our live stream video replays need to be stored long term so shoppers can watch them later.\n[00:50 - 00:54] On top of that, security has to be rock solid.\n[00:54 - 00:58] Customer information must never be leaked under any circumstances.\n[00:58 - 01:00] Makes complete sense.\n[01:00 - 01:13] Protecting customer data and ensuring durable long video storage will be front and center. That from the engineering side, what does your current architecture look like and what core components are you looking to modernize?\n[01:13 - 01:17] Honestly, our current system is built on a pretty old framework.\n[01:17 - 01:20] I'm not completely sure of the exact version off the top of my head,\n[01:21 - 01:23] so I'll need to double-check that with my dev team.\n[01:23 - 01:28] Moving forward, we know we'll need a solid database, scalable video storage,\n[01:28 - 01:33] A reliable CDN for smooth streaming and proper load balancing to handle those traffic bursts.\n[01:34 - 01:36] That gives us a clear starting picture of the building blocks.\n[01:37 - 01:48] To help us start sizing those components accurately, do you happen to have rough targets for peak concurrent viewers, orders per second during a KOL drop, total storage volume, or specific recovery targets?\n[01:49 - 01:54] We don't have those exact numbers finalized just yet. We're still pulling those metrics together internally.\n[01:54 - 01:59] Tell you what, I'll send over our current architecture document sometime next week.\n[01:59 - 02:02] That should give your team much better context before we dive into exact sizing.\n[02:03 - 02:05] That sounds like a great next step, Phuong.\n[02:05 - 02:09] Once you share that architecture doc next week, we'll review it with our solutions team\n[02:09 - 02:12] and set up a follow-up session to walk through the numbers and design options.\n[02:13 - 02:14] Thanks again for your time this morning.\n"
+}

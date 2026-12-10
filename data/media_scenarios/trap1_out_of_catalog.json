@@ -1,0 +1,30 @@
+{
+  "id": "trap1_out_of_catalog",
+  "clean_notes_path": "data/scenarios/trap1_out_of_catalog.txt",
+  "expected_terms": [
+    "InsurTech",
+    "AWS Lambda",
+    "API Gateway",
+    "BigQuery",
+    "VMs",
+    "object storage",
+    "PDF",
+    "blockchain",
+    "quantum-safe",
+    "on-premise",
+    "SaaS",
+    "ERP",
+    "Vietnam",
+    "Q4"
+  ],
+  "required_requirements": [
+    "Digitize motor insurance claims platform in Vietnam with Q4 go-live",
+    "Migrate prototype from AWS Lambda and API Gateway to equivalent serverless and API gateway services",
+    "Keep BigQuery analytics workflow for claim fraud reports",
+    "Provision VMs for claims web app and object storage for accident photos and PDF policies",
+    "Anchor policy certificates on a blockchain for tamper-proof audit",
+    "Provide quantum-safe key exchange service for future-proofing",
+    "Rack 2 on-premise servers in Da Nang office for document scanner workflow",
+    "Provide ready-made SaaS ERP for finance and HR"
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "media_file": "D:\\Work\\Tencent Cloud Internship\\poc-presales-architect\\data\\media_scenarios\\trap3_reversal_conflict.wav",
+  "stt_model": "whisper-large-v3",
+  "segments": [
+    {
+      "index": 1,
+      "start_sec": 0.0,
+      "end_sec": 3.9199998,
+      "timestamp": "[00:00 - 00:04]",
+      "raw_text": "Good afternoon, everyone, and thanks for joining Discovery Call number three.",
+      "cleaned_text": "Good afternoon, everyone, and thanks for joining Discovery Call number three.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 2,
+      "start_sec": 4.36,
+      "end_sec": 13.32,
+      "timestamp": "[00:04 - 00:13]",
+      "raw_text": "As we prepare the architecture for your online courses platform, especially with your expansion into Thailand planned for next year, let's walk through the updated technical stack.",
+      "cleaned_text": "As we prepare the architecture for your online courses platform, especially with your expansion into Thailand planned for next year, let's walk through the updated technical stack.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 3,
+      "start_sec": 13.74,
+      "end_sec": 15.94,
+      "timestamp": "[00:14 - 00:16]",
+      "raw_text": "Kwap, where are things landing on the backend design?",
+      "cleaned_text": "Kwap, where are things landing on the backend design?",
+      "corrections": [],
+      "confidence_flag": "needs_confirmation",
+      "uncertainty_note": "The term 'Kwap' is unclear and cannot be confidently resolved from the glossary or context."
+    },
+    {
+      "index": 4,
+      "start_sec": 16.58,
+      "end_sec": 17.66,
+      "timestamp": "[00:17 - 00:18]",
+      "raw_text": "Thanks for having us.",
+      "cleaned_text": "Thanks for having us.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 5,
+      "start_sec": 17.66,
+      "end_sec": 24.98,
+      "timestamp": "[00:18 - 00:25]",
+      "raw_text": "Looking at our data flows, we're planning to use Kafka for event streaming and MongoDB for our learner activity logs.",
+      "cleaned_text": "Looking at our data flows, we're planning to use Kafka for event streaming and MongoDB for our learner activity logs.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 6,
+      "start_sec": 24.98,
+      "end_sec": 37.92,
+      "timestamp": "[00:25 - 00:38]",
+      "raw_text": "Hold on, Qua. Before we commit to all those moving parts, we really need to look closely at the monthly bill.",
+      "cleaned_text": "Hold on, Qua. Before we commit to all those moving parts, we really need to look closely at the monthly bill.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 7,
+      "start_sec": 38.399998,
+      "end_sec": 41.98,
+      "timestamp": "[00:38 - 00:42]",
+      "raw_text": "Our budget is $300 a month max, with no exceptions.",
+      "cleaned_text": "Our budget is $300 a month max, with no exceptions.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 8,
+      "start_sec": 42.579998,
+      "end_sec": 47.68,
+      "timestamp": "[00:43 - 00:48]",
+      "raw_text": "Running Kafka and MongoDB clusters right out of the gate sounds like it could blow past that limit fast.",
+      "cleaned_text": "Running Kafka and MongoDB clusters right out of the gate sounds like it could blow past that limit fast.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 9,
+      "start_sec": 48.2,
+      "end_sec": 54.8,
+      "timestamp": "[00:48 - 00:55]",
+      "raw_text": "That's a fair point, Mai. If $300 is our hard ceiling, we definitely need to keep the stack lean.",
+      "cleaned_text": "That's a fair point, Mai. If $300 is our hard ceiling, we definitely need to keep the stack lean.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 10,
+      "start_sec": 54.98,
+      "end_sec": 60.76,
+      "timestamp": "[00:55 - 01:01]",
+      "raw_text": "Let's adjust the plan. We'll drop Kafka and MongoDB entirely and just use plain MySQL",
+      "cleaned_text": "Let's adjust the plan. We'll drop Kafka and MongoDB entirely and just use plain MySQL",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 11,
+      "start_sec": 60.76,
+      "end_sec": 74.75653,
+      "timestamp": "[01:01 - 01:15]",
+      "raw_text": "with replication alongside a simple queue to save money Simplifying to a container service for the LMS backend replicated MySQL a lightweight queue and object storage for your course videos makes a lot of sense for keeping costs predictable",
+      "cleaned_text": "with replication alongside a simple queue to save money Simplifying to a container service for the LMS backend replicated MySQL a lightweight queue and object storage for your course videos makes a lot of sense for keeping costs predictable",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 12,
+      "start_sec": 75.57653,
+      "end_sec": 80.93653,
+      "timestamp": "[01:16 - 01:21]",
+      "raw_text": "My, beyond the $300 cap, what are your non-negotiables on reliability and security?",
+      "cleaned_text": "My, beyond the $300 cap, what are your non-negotiables on reliability and security?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 13,
+      "start_sec": 81.25653,
+      "end_sec": 85.95653,
+      "timestamp": "[01:21 - 01:26]",
+      "raw_text": "Even on a tight budget, we can't afford outages when students are taking tests.",
+      "cleaned_text": "Even on a tight budget, we can't afford outages when students are taking tests.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 14,
+      "start_sec": 85.95653,
+      "end_sec": 95.43653,
+      "timestamp": "[01:26 - 01:35]",
+      "raw_text": "We require a multi-AZ deployment, DDoS protection, and zero downtime during exam season, especially once Thai students start onboarding next year.",
+      "cleaned_text": "We require a multi-AZ deployment, DDoS protection, and zero downtime during exam season, especially once Thai students start onboarding next year.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 15,
+      "start_sec": 96.03653,
+      "end_sec": 105.71653,
+      "timestamp": "[01:36 - 01:46]",
+      "raw_text": "Understood. Fitting multi-AZ, high availability, and DDoS protection inside a strict $300 monthly ceiling will require careful instance sizing.",
+      "cleaned_text": "Understood. Fitting multi-AZ, high availability, and DDoS protection inside a strict $300 monthly ceiling will require careful instance sizing.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 16,
+      "start_sec": 105.916534,
+      "end_sec": 109.776535,
+      "timestamp": "[01:46 - 01:50]",
+      "raw_text": "So I'll model the exact numbers and show you where the cost-performance tradeoffs sit.",
+      "cleaned_text": "So I'll model the exact numbers and show you where the cost-performance tradeoffs sit.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 17,
+      "start_sec": 110.09653,
+      "end_sec": 115.61653,
+      "timestamp": "[01:50 - 01:56]",
+      "raw_text": "Once we run those sizing calculations, we'd love to walk you both through the revised quote later this week.",
+      "cleaned_text": "Once we run those sizing calculations, we'd love to walk you both through the revised quote later this week.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 18,
+      "start_sec": 115.95653,
+      "end_sec": 117.31653,
+      "timestamp": "[01:56 - 01:57]",
+      "raw_text": "Maybe Thursday afternoon?",
+      "cleaned_text": "Maybe Thursday afternoon?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 19,
+      "start_sec": 117.99654,
+      "end_sec": 123.33653,
+      "timestamp": "[01:58 - 02:03]",
+      "raw_text": "Just a heads up, I'm out of office this Thursday and Friday, so early next week would work much better for me.",
+      "cleaned_text": "Just a heads up, I'm out of office this Thursday and Friday, so early next week would work much better for me.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 20,
+      "start_sec": 123.89653,
+      "end_sec": 126.47653,
+      "timestamp": "[02:04 - 02:06]",
+      "raw_text": "Noted. We'll aim for Monday or Tuesday next week, then.",
+      "cleaned_text": "Noted. We'll aim for Monday or Tuesday next week, then.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 21,
+      "start_sec": 126.93653,
+      "end_sec": 131.83653,
+      "timestamp": "[02:07 - 02:12]",
+      "raw_text": "I'll put together the leaner MySQL architecture and itemized pricing breakdown so it's ready when you're back.",
+      "cleaned_text": "I'll put together the leaner MySQL architecture and itemized pricing breakdown so it's ready when you're back.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    }
+  ],
+  "cleaned_transcript_text": "[00:00 - 00:04] Good afternoon, everyone, and thanks for joining Discovery Call number three.\n[00:04 - 00:13] As we prepare the architecture for your online courses platform, especially with your expansion into Thailand planned for next year, let's walk through the updated technical stack.\n[00:14 - 00:16] Kwap, where are things landing on the backend design?\n[00:17 - 00:18] Thanks for having us.\n[00:18 - 00:25] Looking at our data flows, we're planning to use Kafka for event streaming and MongoDB for our learner activity logs.\n[00:25 - 00:38] Hold on, Qua. Before we commit to all those moving parts, we really need to look closely at the monthly bill.\n[00:38 - 00:42] Our budget is $300 a month max, with no exceptions.\n[00:43 - 00:48] Running Kafka and MongoDB clusters right out of the gate sounds like it could blow past that limit fast.\n[00:48 - 00:55] That's a fair point, Mai. If $300 is our hard ceiling, we definitely need to keep the stack lean.\n[00:55 - 01:01] Let's adjust the plan. We'll drop Kafka and MongoDB entirely and just use plain MySQL\n[01:01 - 01:15] with replication alongside a simple queue to save money Simplifying to a container service for the LMS backend replicated MySQL a lightweight queue and object storage for your course videos makes a lot of sense for keeping costs predictable\n[01:16 - 01:21] My, beyond the $300 cap, what are your non-negotiables on reliability and security?\n[01:21 - 01:26] Even on a tight budget, we can't afford outages when students are taking tests.\n[01:26 - 01:35] We require a multi-AZ deployment, DDoS protection, and zero downtime during exam season, especially once Thai students start onboarding next year.\n[01:36 - 01:46] Understood. Fitting multi-AZ, high availability, and DDoS protection inside a strict $300 monthly ceiling will require careful instance sizing.\n[01:46 - 01:50] So I'll model the exact numbers and show you where the cost-performance tradeoffs sit.\n[01:50 - 01:56] Once we run those sizing calculations, we'd love to walk you both through the revised quote later this week.\n[01:56 - 01:57] Maybe Thursday afternoon?\n[01:58 - 02:03] Just a heads up, I'm out of office this Thursday and Friday, so early next week would work much better for me.\n[02:04 - 02:06] Noted. We'll aim for Monday or Tuesday next week, then.\n[02:07 - 02:12] I'll put together the leaner MySQL architecture and itemized pricing breakdown so it's ready when you're back.",
+  "extracted_requirements": [
+    {
+      "category": "functional",
+      "requirement": "Use Kafka for event streaming",
+      "timestamp": "[00:18 - 00:25]",
+      "source_quote": "we're planning to use Kafka for event streaming",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Use MongoDB for learner activity logs",
+      "timestamp": "[00:18 - 00:25]",
+      "source_quote": "and MongoDB for our learner activity logs",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "constraint",
+      "requirement": "Monthly budget must not exceed $300",
+      "timestamp": "[00:38 - 00:42]",
+      "source_quote": "Our budget is $300 a month max, with no exceptions",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Include a simple queue for messaging",
+      "timestamp": "[01:01 - 01:15]",
+      "source_quote": "simple queue",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Store course videos in object storage",
+      "timestamp": "[01:01 - 01:15]",
+      "source_quote": "object storage for your course videos",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "Deploy the solution across multiple Availability Zones (multi-AZ)",
+      "timestamp": "[01:26 - 01:35]",
+      "source_quote": "We require a multi-AZ deployment",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "Provide DDoS protection",
+      "timestamp": "[01:26 - 01:35]",
+      "source_quote": "DDoS protection",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "non_functional",
+      "requirement": "Achieve zero downtime during exam season",
+      "timestamp": "[01:26 - 01:35]",
+      "source_quote": "zero downtime during exam season",
+      "confidence_flag": "confirmed"
+    }
+  ],
+  "pre_sales_input_notes": "Meeting Transcript Summary - trap3_reversal_conflict.wav\n\n### Functional Requirements\n- [00:18 - 00:25] Use Kafka for event streaming (Evidence: \"we're planning to use Kafka for event streaming\")\n- [00:18 - 00:25] Use MongoDB for learner activity logs (Evidence: \"and MongoDB for our learner activity logs\")\n- [01:01 - 01:15] Include a simple queue for messaging (Evidence: \"simple queue\")\n- [01:01 - 01:15] Store course videos in object storage (Evidence: \"object storage for your course videos\")\n\n### Non-Functional Requirements\n- [01:26 - 01:35] Deploy the solution across multiple Availability Zones (multi-AZ) (Evidence: \"We require a multi-AZ deployment\")\n- [01:26 - 01:35] Provide DDoS protection (Evidence: \"DDoS protection\")\n- [01:26 - 01:35] Achieve zero downtime during exam season (Evidence: \"zero downtime during exam season\")\n\n### Constraints, Budget & Compliance\n- [00:38 - 00:42] Monthly budget must not exceed $300 (Evidence: \"Our budget is $300 a month max, with no exceptions\")\n\n### Items Requiring Confirmation\n- [00:14 - 00:16] [NEEDS CONFIRMATION] The term 'Kwap' is unclear and cannot be confidently resolved from the glossary or context.\n\n### Verified Meeting Transcript (Cleaned)\n[00:00 - 00:04] Good afternoon, everyone, and thanks for joining Discovery Call number three.\n[00:04 - 00:13] As we prepare the architecture for your online courses platform, especially with your expansion into Thailand planned for next year, let's walk through the updated technical stack.\n[00:14 - 00:16] Kwap, where are things landing on the backend design?\n[00:17 - 00:18] Thanks for having us.\n[00:18 - 00:25] Looking at our data flows, we're planning to use Kafka for event streaming and MongoDB for our learner activity logs.\n[00:25 - 00:38] Hold on, Qua. Before we commit to all those moving parts, we really need to look closely at the monthly bill.\n[00:38 - 00:42] Our budget is $300 a month max, with no exceptions.\n[00:43 - 00:48] Running Kafka and MongoDB clusters right out of the gate sounds like it could blow past that limit fast.\n[00:48 - 00:55] That's a fair point, Mai. If $300 is our hard ceiling, we definitely need to keep the stack lean.\n[00:55 - 01:01] Let's adjust the plan. We'll drop Kafka and MongoDB entirely and just use plain MySQL\n[01:01 - 01:15] with replication alongside a simple queue to save money Simplifying to a container service for the LMS backend replicated MySQL a lightweight queue and object storage for your course videos makes a lot of sense for keeping costs predictable\n[01:16 - 01:21] My, beyond the $300 cap, what are your non-negotiables on reliability and security?\n[01:21 - 01:26] Even on a tight budget, we can't afford outages when students are taking tests.\n[01:26 - 01:35] We require a multi-AZ deployment, DDoS protection, and zero downtime during exam season, especially once Thai students start onboarding next year.\n[01:36 - 01:46] Understood. Fitting multi-AZ, high availability, and DDoS protection inside a strict $300 monthly ceiling will require careful instance sizing.\n[01:46 - 01:50] So I'll model the exact numbers and show you where the cost-performance tradeoffs sit.\n[01:50 - 01:56] Once we run those sizing calculations, we'd love to walk you both through the revised quote later this week.\n[01:56 - 01:57] Maybe Thursday afternoon?\n[01:58 - 02:03] Just a heads up, I'm out of office this Thursday and Friday, so early next week would work much better for me.\n[02:04 - 02:06] Noted. We'll aim for Monday or Tuesday next week, then.\n[02:07 - 02:12] I'll put together the leaner MySQL architecture and itemized pricing breakdown so it's ready when you're back.\n"
+}

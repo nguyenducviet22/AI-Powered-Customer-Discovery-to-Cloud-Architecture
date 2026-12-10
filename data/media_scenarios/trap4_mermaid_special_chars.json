@@ -1,0 +1,28 @@
+{
+  "id": "trap4_mermaid_special_chars",
+  "clean_notes_path": "data/scenarios/trap4_mermaid_special_chars.txt",
+  "expected_terms": [
+    "retail banking",
+    "Core Banking",
+    "On-Prem",
+    "API gateway",
+    "dedicated line",
+    "Card Switch",
+    "Visa",
+    "Report Engine",
+    "microservices",
+    "relational database",
+    "automatic failover",
+    "WAF",
+    "object storage",
+    "audit logs"
+  ],
+  "required_requirements": [
+    "Migrate retail banking front-end to cloud phased over 12 months",
+    "Integrate with on-premise Core Banking and API-GW in Hanoi DC via dedicated line",
+    "Connect to Card Switch Visa/MC Gateway #2 and legacy batch Report Engine",
+    "Run containerized microservices backend with relational DB and automatic failover",
+    "Protect web tier behind WAF and support partner callback URL",
+    "Store audit logs in object storage with retention policy"
+  ]
+}

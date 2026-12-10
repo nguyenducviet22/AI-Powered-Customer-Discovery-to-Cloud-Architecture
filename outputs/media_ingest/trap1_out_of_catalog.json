@@ -1,0 +1,371 @@
+{
+  "media_file": "D:\\Work\\Tencent Cloud Internship\\poc-presales-architect\\data\\media_scenarios\\trap1_out_of_catalog.wav",
+  "stt_model": "whisper-large-v3",
+  "segments": [
+    {
+      "index": 1,
+      "start_sec": 0.0,
+      "end_sec": 3.1399999,
+      "timestamp": "[00:00 - 00:03]",
+      "raw_text": "Thanks, everyone, for joining Discovery Call number two.",
+      "cleaned_text": "Thanks, everyone, for joining Discovery Call number two.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 2,
+      "start_sec": 3.56,
+      "end_sec": 7.8199997,
+      "timestamp": "[00:04 - 00:08]",
+      "raw_text": "Let's quickly recap where things stand for your motor insurance claims platform.",
+      "cleaned_text": "Let's quickly recap where things stand for your motor insurance claims platform.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 3,
+      "start_sec": 8.32,
+      "end_sec": 15.559999,
+      "timestamp": "[00:08 - 00:16]",
+      "raw_text": "You're digitizing the end-to-end claims workflow with a Q4 go-live target, strictly serving users in Vietnam, right?",
+      "cleaned_text": "You're digitizing the end-to-end claims workflow with a Q4 go-live target, strictly serving users in Vietnam, right?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 4,
+      "start_sec": 16.3,
+      "end_sec": 17.26,
+      "timestamp": "[00:16 - 00:17]",
+      "raw_text": "Yes, that's right.",
+      "cleaned_text": "Yes, that's right.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 5,
+      "start_sec": 17.619999,
+      "end_sec": 23.539999,
+      "timestamp": "[00:18 - 00:24]",
+      "raw_text": "All customer traffic and claims processing will stay within Vietnam, and Q4 is our target launch window.",
+      "cleaned_text": "All customer traffic and claims processing will stay within Vietnam, and Q4 is our target launch window.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 6,
+      "start_sec": 24.22,
+      "end_sec": 24.76,
+      "timestamp": "[00:24 - 00:25]",
+      "raw_text": "Got it.",
+      "cleaned_text": "Got it.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 7,
+      "start_sec": 24.76,
+      "end_sec": 31.34,
+      "timestamp": "[00:25 - 00:31]",
+      "raw_text": "Hong, on the engineering side, you mentioned your team has been prototyping on AWS Lambda and API Gateway?",
+      "cleaned_text": "Hong, on the engineering side, you mentioned your team has been prototyping on AWS Lambda and API Gateway?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 8,
+      "start_sec": 32.2,
+      "end_sec": 40.2,
+      "timestamp": "[00:32 - 00:40]",
+      "raw_text": "Exactly. We want an equivalent serverless function and API Gateway setup on your side so we don't have to rewrite our event-driven services.",
+      "cleaned_text": "Exactly. We want an equivalent serverless function and API Gateway setup on your side so we don't have to rewrite our event-driven services.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 9,
+      "start_sec": 40.88,
+      "end_sec": 48.7,
+      "timestamp": "[00:41 - 00:49]",
+      "raw_text": "Alongside that, we'll need virtual machines to host the main claims web app, plus object storage for accident photos and PDF policy documents.",
+      "cleaned_text": "Alongside that, we'll need virtual machines to host the main claims web app, plus object storage for accident photos and PDF policy documents.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 10,
+      "start_sec": 48.7,
+      "end_sec": 56.100002,
+      "timestamp": "[00:49 - 00:56]",
+      "raw_text": "We can map those directly to our serverless compute, API gateway, cloud VMs, and object storage services.",
+      "cleaned_text": "We can map those directly to our serverless compute, API gateway, cloud VMs, and object storage services.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 11,
+      "start_sec": 56.68,
+      "end_sec": 58.600002,
+      "timestamp": "[00:57 - 00:59]",
+      "raw_text": "And what about your data analytics setup?",
+      "cleaned_text": "And what about your data analytics setup?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 12,
+      "start_sec": 59.4,
+      "end_sec": 73.07653,
+      "timestamp": "[00:59 - 01:13]",
+      "raw_text": "Our analytics team uses BigQuery today to run claim fraud reports I want to keep that same SQL analytics workflow so the team doesn lose momentum I also need to bring up two specific requests from our legal and security teams",
+      "cleaned_text": "Our analytics team uses BigQuery today to run claim fraud reports I want to keep that same SQL analytics workflow so the team doesn't lose momentum I also need to bring up two specific requests from our legal and security teams",
+      "corrections": [
+        "doesn -> doesn't"
+      ],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 13,
+      "start_sec": 73.53653,
+      "end_sec": 78.87653,
+      "timestamp": "[01:14 - 01:19]",
+      "raw_text": "First, legal wants every policy certificate anchored on a blockchain for a tamper-proof audit trail.",
+      "cleaned_text": "First, legal wants every policy certificate anchored on a blockchain for a tamper-proof audit trail.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 14,
+      "start_sec": 79.35654,
+      "end_sec": 83.75653,
+      "timestamp": "[01:19 - 01:24]",
+      "raw_text": "Second, they asked if you offer a quantum-safe key exchange service for future-proofing.",
+      "cleaned_text": "Second, they asked if you offer a quantum-safe key exchange service for future-proofing.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 15,
+      "start_sec": 84.37653,
+      "end_sec": 88.67653,
+      "timestamp": "[01:24 - 01:29]",
+      "raw_text": "Understood. We can look into managed blockchain options for certificate anchoring,",
+      "cleaned_text": "Understood. We can look into managed blockchain options for certificate anchoring,",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 16,
+      "start_sec": 88.67653,
+      "end_sec": 93.596535,
+      "timestamp": "[01:29 - 01:34]",
+      "raw_text": "And I'll check with our security specialists on the availability of quantum safe key exchange.",
+      "cleaned_text": "And I'll check with our security specialists on the availability of quantum safe key exchange.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 17,
+      "start_sec": 94.136536,
+      "end_sec": 95.33653,
+      "timestamp": "[01:34 - 01:35]",
+      "raw_text": "Anything else on your wish list?",
+      "cleaned_text": "Anything else on your wish list?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 18,
+      "start_sec": 96.05653,
+      "end_sec": 96.93653,
+      "timestamp": "[01:36 - 01:37]",
+      "raw_text": "Actually, yes.",
+      "cleaned_text": "Actually, yes.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 19,
+      "start_sec": 97.31653,
+      "end_sec": 104.236534,
+      "timestamp": "[01:37 - 01:44]",
+      "raw_text": "For our physical document scanner workflow, we'd like your team to rack two on-premise servers directly inside our Da Nang office.",
+      "cleaned_text": "For our physical document scanner workflow, we'd like your team to rack two on-premise servers directly inside our Da Nang office.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 20,
+      "start_sec": 104.916534,
+      "end_sec": 110.57653,
+      "timestamp": "[01:45 - 01:51]",
+      "raw_text": "And on the business side, do you offer a ready-made SaaS ERP that we could use for finance and HR?",
+      "cleaned_text": "And on the business side, do you offer a ready-made SaaS ERP that we could use for finance and HR?",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 21,
+      "start_sec": 111.236534,
+      "end_sec": 112.71654,
+      "timestamp": "[01:51 - 01:53]",
+      "raw_text": "Good questions on both of those.",
+      "cleaned_text": "Good questions on both of those.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 22,
+      "start_sec": 112.71654,
+      "end_sec": 121.956535,
+      "timestamp": "[01:53 - 02:02]",
+      "raw_text": "Typically, our scope covers cloud infrastructure rather than racking physical hardware on-premise or providing standalone finance and HR SaaS applications.",
+      "cleaned_text": "Typically, our scope covers cloud infrastructure rather than racking physical hardware on-premise or providing standalone finance and HR SaaS applications.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 23,
+      "start_sec": 122.51653,
+      "end_sec": 126.29653,
+      "timestamp": "[02:03 - 02:06]",
+      "raw_text": "So let me verify what hybrid options or partner solutions might fit there.",
+      "cleaned_text": "So let me verify what hybrid options or partner solutions might fit there.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 24,
+      "start_sec": 126.87653,
+      "end_sec": 129.03653,
+      "timestamp": "[02:07 - 02:09]",
+      "raw_text": "Thanks for laying everything out so clearly.",
+      "cleaned_text": "Thanks for laying everything out so clearly.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    },
+    {
+      "index": 25,
+      "start_sec": 129.53653,
+      "end_sec": 135.55653,
+      "timestamp": "[02:10 - 02:16]",
+      "raw_text": "I'll coordinate with our architecture team to confirm those edge requirements, and we'll send the complete proposal over to you by next Wednesday.",
+      "cleaned_text": "I'll coordinate with our architecture team to confirm those edge requirements, and we'll send the complete proposal over to you by next Wednesday.",
+      "corrections": [],
+      "confidence_flag": "confirmed",
+      "uncertainty_note": null
+    }
+  ],
+  "cleaned_transcript_text": "[00:00 - 00:03] Thanks, everyone, for joining Discovery Call number two.\n[00:04 - 00:08] Let's quickly recap where things stand for your motor insurance claims platform.\n[00:08 - 00:16] You're digitizing the end-to-end claims workflow with a Q4 go-live target, strictly serving users in Vietnam, right?\n[00:16 - 00:17] Yes, that's right.\n[00:18 - 00:24] All customer traffic and claims processing will stay within Vietnam, and Q4 is our target launch window.\n[00:24 - 00:25] Got it.\n[00:25 - 00:31] Hong, on the engineering side, you mentioned your team has been prototyping on AWS Lambda and API Gateway?\n[00:32 - 00:40] Exactly. We want an equivalent serverless function and API Gateway setup on your side so we don't have to rewrite our event-driven services.\n[00:41 - 00:49] Alongside that, we'll need virtual machines to host the main claims web app, plus object storage for accident photos and PDF policy documents.\n[00:49 - 00:56] We can map those directly to our serverless compute, API gateway, cloud VMs, and object storage services.\n[00:57 - 00:59] And what about your data analytics setup?\n[00:59 - 01:13] Our analytics team uses BigQuery today to run claim fraud reports I want to keep that same SQL analytics workflow so the team doesn't lose momentum I also need to bring up two specific requests from our legal and security teams\n[01:14 - 01:19] First, legal wants every policy certificate anchored on a blockchain for a tamper-proof audit trail.\n[01:19 - 01:24] Second, they asked if you offer a quantum-safe key exchange service for future-proofing.\n[01:24 - 01:29] Understood. We can look into managed blockchain options for certificate anchoring,\n[01:29 - 01:34] And I'll check with our security specialists on the availability of quantum safe key exchange.\n[01:34 - 01:35] Anything else on your wish list?\n[01:36 - 01:37] Actually, yes.\n[01:37 - 01:44] For our physical document scanner workflow, we'd like your team to rack two on-premise servers directly inside our Da Nang office.\n[01:45 - 01:51] And on the business side, do you offer a ready-made SaaS ERP that we could use for finance and HR?\n[01:51 - 01:53] Good questions on both of those.\n[01:53 - 02:02] Typically, our scope covers cloud infrastructure rather than racking physical hardware on-premise or providing standalone finance and HR SaaS applications.\n[02:03 - 02:06] So let me verify what hybrid options or partner solutions might fit there.\n[02:07 - 02:09] Thanks for laying everything out so clearly.\n[02:10 - 02:16] I'll coordinate with our architecture team to confirm those edge requirements, and we'll send the complete proposal over to you by next Wednesday.",
+  "extracted_requirements": [
+    {
+      "category": "non_functional",
+      "requirement": "Launch the platform in Q4.",
+      "timestamp": "[00:08 - 00:16]",
+      "source_quote": "Q4 go-live target",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "constraint",
+      "requirement": "All customer traffic and claims processing must remain within Vietnam.",
+      "timestamp": "[00:08 - 00:16]",
+      "source_quote": "strictly serving users in Vietnam",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Provide an equivalent serverless function service comparable to AWS Lambda.",
+      "timestamp": "[00:32 - 00:40]",
+      "source_quote": "Exactly. We want an equivalent serverless function and API Gateway setup on your side so we don't have to rewrite our event-driven services.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Provide an API Gateway service equivalent to AWS API Gateway.",
+      "timestamp": "[00:32 - 00:40]",
+      "source_quote": "Exactly. We want an equivalent serverless function and API Gateway setup on your side so we don't have to rewrite our event-driven services.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Provision virtual machines to host the main claims web application.",
+      "timestamp": "[00:41 - 00:49]",
+      "source_quote": "we'll need virtual machines to host the main claims web app",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Provide object storage for accident photos and PDF policy documents.",
+      "timestamp": "[00:41 - 00:49]",
+      "source_quote": "plus object storage for accident photos and PDF policy documents",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Support a SQL analytics workflow compatible with BigQuery for claim fraud reporting.",
+      "timestamp": "[00:59 - 01:13]",
+      "source_quote": "Our analytics team uses BigQuery today to run claim fraud reports I want to keep that same SQL analytics workflow",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Anchor every policy certificate on a blockchain to create a tamper‑proof audit trail.",
+      "timestamp": "[01:14 - 01:19]",
+      "source_quote": "legal wants every policy certificate anchored on a blockchain for a tamper-proof audit trail",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Offer a quantum‑safe key exchange service for future‑proof encryption.",
+      "timestamp": "[01:19 - 01:24]",
+      "source_quote": "they asked if you offer a quantum-safe key exchange service for future-proofing",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "constraint",
+      "requirement": "Rack two on‑premise servers inside the Da Nang office.",
+      "timestamp": "[01:37 - 01:44]",
+      "source_quote": "we'd like your team to rack two on-premise servers directly inside our Da Nang office",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "functional",
+      "requirement": "Provide a ready‑made SaaS ERP solution for finance and HR.",
+      "timestamp": "[01:45 - 01:51]",
+      "source_quote": "do you offer a ready-made SaaS ERP that we could use for finance and HR",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "constraint",
+      "requirement": "Deliver the complete proposal by next Wednesday.",
+      "timestamp": "[02:10 - 02:16]",
+      "source_quote": "we'll send the complete proposal over to you by next Wednesday",
+      "confidence_flag": "confirmed"
+    }
+  ],
+  "pre_sales_input_notes": "Meeting Transcript Summary - trap1_out_of_catalog.wav\n\n### Functional Requirements\n- [00:32 - 00:40] Provide an equivalent serverless function service comparable to AWS Lambda. (Evidence: \"Exactly. We want an equivalent serverless function and API Gateway setup on your side so we don't have to rewrite our event-driven services.\")\n- [00:32 - 00:40] Provide an API Gateway service equivalent to AWS API Gateway. (Evidence: \"Exactly. We want an equivalent serverless function and API Gateway setup on your side so we don't have to rewrite our event-driven services.\")\n- [00:41 - 00:49] Provision virtual machines to host the main claims web application. (Evidence: \"we'll need virtual machines to host the main claims web app\")\n- [00:41 - 00:49] Provide object storage for accident photos and PDF policy documents. (Evidence: \"plus object storage for accident photos and PDF policy documents\")\n- [00:59 - 01:13] Support a SQL analytics workflow compatible with BigQuery for claim fraud reporting. (Evidence: \"Our analytics team uses BigQuery today to run claim fraud reports I want to keep that same SQL analytics workflow\")\n- [01:14 - 01:19] Anchor every policy certificate on a blockchain to create a tamper‑proof audit trail. (Evidence: \"legal wants every policy certificate anchored on a blockchain for a tamper-proof audit trail\")\n- [01:19 - 01:24] Offer a quantum‑safe key exchange service for future‑proof encryption. (Evidence: \"they asked if you offer a quantum-safe key exchange service for future-proofing\")\n- [01:45 - 01:51] Provide a ready‑made SaaS ERP solution for finance and HR. (Evidence: \"do you offer a ready-made SaaS ERP that we could use for finance and HR\")\n\n### Non-Functional Requirements\n- [00:08 - 00:16] Launch the platform in Q4. (Evidence: \"Q4 go-live target\")\n\n### Constraints, Budget & Compliance\n- [00:08 - 00:16] All customer traffic and claims processing must remain within Vietnam. (Evidence: \"strictly serving users in Vietnam\")\n- [01:37 - 01:44] Rack two on‑premise servers inside the Da Nang office. (Evidence: \"we'd like your team to rack two on-premise servers directly inside our Da Nang office\")\n- [02:10 - 02:16] Deliver the complete proposal by next Wednesday. (Evidence: \"we'll send the complete proposal over to you by next Wednesday\")\n\n### Verified Meeting Transcript (Cleaned)\n[00:00 - 00:03] Thanks, everyone, for joining Discovery Call number two.\n[00:04 - 00:08] Let's quickly recap where things stand for your motor insurance claims platform.\n[00:08 - 00:16] You're digitizing the end-to-end claims workflow with a Q4 go-live target, strictly serving users in Vietnam, right?\n[00:16 - 00:17] Yes, that's right.\n[00:18 - 00:24] All customer traffic and claims processing will stay within Vietnam, and Q4 is our target launch window.\n[00:24 - 00:25] Got it.\n[00:25 - 00:31] Hong, on the engineering side, you mentioned your team has been prototyping on AWS Lambda and API Gateway?\n[00:32 - 00:40] Exactly. We want an equivalent serverless function and API Gateway setup on your side so we don't have to rewrite our event-driven services.\n[00:41 - 00:49] Alongside that, we'll need virtual machines to host the main claims web app, plus object storage for accident photos and PDF policy documents.\n[00:49 - 00:56] We can map those directly to our serverless compute, API gateway, cloud VMs, and object storage services.\n[00:57 - 00:59] And what about your data analytics setup?\n[00:59 - 01:13] Our analytics team uses BigQuery today to run claim fraud reports I want to keep that same SQL analytics workflow so the team doesn't lose momentum I also need to bring up two specific requests from our legal and security teams\n[01:14 - 01:19] First, legal wants every policy certificate anchored on a blockchain for a tamper-proof audit trail.\n[01:19 - 01:24] Second, they asked if you offer a quantum-safe key exchange service for future-proofing.\n[01:24 - 01:29] Understood. We can look into managed blockchain options for certificate anchoring,\n[01:29 - 01:34] And I'll check with our security specialists on the availability of quantum safe key exchange.\n[01:34 - 01:35] Anything else on your wish list?\n[01:36 - 01:37] Actually, yes.\n[01:37 - 01:44] For our physical document scanner workflow, we'd like your team to rack two on-premise servers directly inside our Da Nang office.\n[01:45 - 01:51] And on the business side, do you offer a ready-made SaaS ERP that we could use for finance and HR?\n[01:51 - 01:53] Good questions on both of those.\n[01:53 - 02:02] Typically, our scope covers cloud infrastructure rather than racking physical hardware on-premise or providing standalone finance and HR SaaS applications.\n[02:03 - 02:06] So let me verify what hybrid options or partner solutions might fit there.\n[02:07 - 02:09] Thanks for laying everything out so clearly.\n[02:10 - 02:16] I'll coordinate with our architecture team to confirm those edge requirements, and we'll send the complete proposal over to you by next Wednesday.\n"
+}
