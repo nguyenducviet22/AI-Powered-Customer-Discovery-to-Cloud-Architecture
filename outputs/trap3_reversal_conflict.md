@@ -1,61 +1,52 @@
 # Solution Architecture Proposal: trap3_reversal_conflict
 
 ## Executive Summary
-- **Client Context:** EdTech learning platform expanding to Thailand next year. CTO initially proposed Kafka and MongoDB but CEO mandated cost reduction to $300/month max, leading to simplified architecture with MySQL, simple queue, container service, and object storage. Requires Multi-AZ, DDoS protection, zero downtime during exams. CTO unavailable Thu-Fri.
-- **Domain:** EdTech / Online Learning Platform
-- **Detected Scale / Metrics:** No specific scale metrics discussed, Expanding to Thailand next year (growth indicator)
+- **Client Context:** EdTech Learning Platform providing online courses, planning expansion to Thailand next year. CTO Khoa and CEO Mai discussed architecture, cost constraints and availability requirements.
+- **Domain:** Education Technology (Online Learning Platform)
+- **Detected Scale / Metrics:** Budget $300 per month, Planned expansion to Thailand in the next year
 
-This proposal outlines a EdTech / Online Learning Platform architecture for EdTech learning platform expanding to Thailand next year. CTO initially proposed Kafka and MongoDB but CEO mandated cost reduction to $300/month max, leading to simplified architecture with MySQL, simple queue, container service, and object storage. Requires Multi-AZ, DDoS protection, zero downtime during exams. CTO unavailable Thu-Fri.. Based on the discovery notes, 8 catalog product(s) were mapped and 1 capability gap(s) were flagged for follow-up.
+This proposal outlines a Education Technology (Online Learning Platform) architecture for EdTech Learning Platform providing online courses, planning expansion to Thailand next year. CTO Khoa and CEO Mai discussed architecture, cost constraints and availability requirements.. Based on the discovery notes, 7 catalog product(s) were mapped and 1 capability gap(s) were flagged for follow-up.
 
 ## Extracted Requirements
 
 ### Functional Requirements
-- Container service for LMS backend
-- MySQL with replication for learner activity logs
-- Object storage for course videos
-- Simple queue for event streaming
-- Support for Thailand expansion
+- Containerized LMS backend
+- MySQL database with replication
+- Object storage for course video assets
+- Simple message queue for event handling
 
 ### Non-Functional Requirements
-- Multi-AZ deployment for high availability
+- Multi‑AZ deployment for high availability
 - DDoS protection
 - Zero downtime during exam season
-- Cost optimization with $300/month budget cap
+- Cost‑optimized solution within $300/month
 
 ### Constraints & Compliance
-- Budget capped at $300/month
-- Expansion to Thailand next year
-- CTO unavailable Thursday and Friday
+- Maximum monthly spend $300, no exceptions
+- Timeline: launch Thailand expansion within the next year
+- CTO unavailable Thursday and Friday for implementation discussions
 
 ## Recommended Architecture
 
 | Product ID | Cloud Service | Category | Role & Rationale |
 |---|---|---|---|
-| `tke` | Tencent Kubernetes Engine (TKE) | Compute / Containers | Container orchestration for LMS backend — Managed Kubernetes service (TKE) provides multi-AZ clusters, autoscaling, and serverless pods, meeting the requirement for a container service to run the LMS backend with high availability and zero-downtime deployments. |
-| `mysql` | TencentDB for MySQL | Database | Managed MySQL database with Multi-AZ replication for learner activity logs — TencentDB for MySQL offers managed MySQL with built-in Multi-AZ high availability, automated backups, and read replicas, directly satisfying the need for MySQL with replication for learner activity logs. |
-| `cos` | Cloud Object Storage (COS) | Storage | Object storage for course videos — Cloud Object Storage (COS) is highly durable, scalable object storage designed for unstructured data like video files, making it the appropriate choice for storing course videos. |
-| `edgeone` | Tencent Cloud EdgeOne | Edge / Security & Acceleration | DDoS protection and global edge acceleration for Thailand expansion — EdgeOne combines global anycast acceleration, WAF, and DDoS mitigation in a unified platform, providing the required DDoS protection and low-latency cross-border performance for the Thailand expansion. |
-| `vpc` | Virtual Private Cloud (VPC) | Networking | Network isolation and multi-AZ subnet foundation — Virtual Private Cloud (VPC) provides isolated private networking with multi-AZ subnet support, enabling the secure, highly available network foundation required for all other services. |
-| `clb` | Cloud Load Balancer (CLB) | Networking | High-availability load balancing for zero downtime — Cloud Load Balancer (CLB) distributes traffic across multi-AZ TKE clusters and CVM instances, ensuring high availability and zero downtime during exam seasons through health checks and seamless failover. |
-| `monitor` | Cloud Monitor | Observability | Real-time metrics and alerting for exam-season reliability — Cloud Monitor delivers real-time infrastructure and application metrics, dashboards, and alerting, enabling proactive detection and response to issues during critical exam periods. |
-| `cls` | Cloud Log Service (CLS) | Observability | Centralized logging for audit and debugging — Cloud Log Service (CLS) provides centralized log collection, indexing, and real-time search, supporting security audits, compliance retention, and application debugging across the architecture. |
+| `tke` | Tencent Kubernetes Engine (TKE) | Compute / Containers | Container orchestration for the LMS backend — Managed Kubernetes provides a native environment for containerized applications, supports multi-AZ clusters, auto‑scaling and zero‑downtime deployments, fitting the need for a containerized LMS. |
+| `mysql` | TencentDB for MySQL | Database | Managed MySQL database with replication — TencentDB for MySQL offers built‑in Multi‑AZ high availability and read replicas, satisfying the requirement for MySQL with replication. |
+| `cos` | Cloud Object Storage (COS) | Storage | Object storage for course video assets — Cloud Object Storage delivers durable, scalable storage for large video files at low cost, matching the need for video asset storage. |
+| `ckafka` | Cloud Kafka (CKafka) | Messaging / Streaming | Message queue for event handling — Cloud Kafka provides a managed messaging service that can be used as a reliable queue for decoupling events, covering the simple queue requirement. |
+| `clb` | Cloud Load Balancer (CLB) | Networking | Load balancing and HA across AZs — Cloud Load Balancer distributes traffic across TKE nodes in multiple AZs, ensuring high availability and enabling zero‑downtime deployments during peak exam periods. |
+| `antiddos` | Anti-DDoS Pro / Advanced | Security | DDoS protection — Anti‑DDoS Pro offers high‑capacity scrubbing and protection against volumetric attacks, fulfilling the DDoS mitigation requirement. |
+| `monitor` | Cloud Monitor | Observability | Observability and alerting — Cloud Monitor provides real‑time metrics, dashboards and alerts to track availability, performance and cost, helping achieve zero‑downtime and stay within budget. |
 
 ### Capability Gaps (Out-of-Catalog Requests)
-- **Simple queue for event streaming**: The catalog only includes CKafka (managed Apache Kafka), which is a high-throughput event streaming platform. The client explicitly moved away from Kafka due to cost and complexity, seeking a simpler, more cost-effective queue service (e.g., a managed message queue like SQS) that is not available in the catalog.
+- **Cost‑optimized solution within $300/month**: The catalog does not contain a dedicated cost‑management or budgeting service; cost control must be achieved through sizing and monitoring rather than a specific product.
 
 ## Architecture Diagram
 
 ```mermaid
 flowchart TB
-    subgraph Edge["Edge & Security"]
-        edgeone["EdgeOne"]
-    end
-    subgraph Network["Networking"]
-        vpc["VPC"]
-        clb["Cloud Load Balancer"]
-    end
-    subgraph Compute["Compute"]
-        tke["TKE"]
+    subgraph Compute["Compute / Containers"]
+        tke["Tencent Kubernetes Engine"]
     end
     subgraph Database["Database"]
         mysql["TencentDB for MySQL"]
@@ -63,29 +54,41 @@ flowchart TB
     subgraph Storage["Storage"]
         cos["Cloud Object Storage"]
     end
+    subgraph Messaging["Messaging / Streaming"]
+        ckafka["Cloud Kafka"]
+    end
+    subgraph Networking["Networking"]
+        clb["Cloud Load Balancer"]
+    end
+    subgraph Security["Security"]
+        antiddos["Anti-DDoS Pro"]
+    end
     subgraph Observability["Observability"]
         monitor["Cloud Monitor"]
-        cls["Cloud Log Service"]
     end
-
-    edgeone --> clb
-    vpc --> clb
-    vpc --> tke
-    vpc --> mysql
+    users["End Users"]
+    users --> clb
     clb --> tke
     tke --> mysql
     tke --> cos
-    tke --> monitor
-    tke --> cls
+    tke --> ckafka
+    antiddos --> clb
+    antiddos --> tke
+    monitor --> tke
+    monitor --> mysql
+    monitor --> cos
+    monitor --> ckafka
+    monitor --> clb
 ```
 
 ## Security & High Availability
-- **Network Isolation (`vpc`):** Segment public DMZ, private application, and isolated database subnets.
 - **Perimeter Defense:** Protect public endpoints against DDoS, OWASP Top 10, and automated bot traffic.
 - **Observability & Audit:** Centralize audit logs and real-time infrastructure alerting.
 
 ## Open Questions
-- What are the expected peak concurrent users and request rates during exam season to properly size the Multi-AZ deployment?
-- What is the current data volume and growth rate for learner activity logs and course videos to estimate MySQL and object storage costs within the $300/month budget?
-- Are there specific data residency or compliance requirements for the Thailand expansion that affect region selection and architecture?
-- What is the preferred implementation for the simple queue (e.g., cloud-managed queue service, Redis, RabbitMQ) and what throughput/latency SLAs are required?
+- What is the expected peak concurrent user count during exam periods?
+- Approximately how many terabytes of video content will be stored and what growth rate is anticipated?
+- Which cloud regions are preferred or required for data residency, especially for Thai users?
+- What level of RPO/RTO is required for the MySQL replication and backups?
+- Do you have any compliance or regulatory standards (e.g., GDPR, Thai PDPA) that must be met?
+- What simple queue technology are you comfortable with (e.g., AWS SQS, RabbitMQ, Azure Queue)?

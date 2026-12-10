@@ -100,8 +100,12 @@ def _is_segment_suspicious(
                     if 0.78 <= ratio < 1.0:
                         return True
 
-    # Known multi-word STT artifacts
-    if re.search(r"\bmulti\s+az\b", text, flags=re.IGNORECASE):
+    # Known multi-word STT artifacts or spoken expansions of standard cloud/media terms
+    if re.search(
+        r"\b(?:multi\s+az|multi[\s-]+transcoding|video[\s-]+on[\s-]+demand|one[\s-]+on[\s-]+one)\b",
+        text,
+        flags=re.IGNORECASE,
+    ):
         return True
 
     return False
@@ -154,8 +158,11 @@ def clean_transcript_segments(
         "Your job is to fix Speech-to-Text (STT) transcription errors in the target English segments "
         "using the provided domain glossary and the preceding context segment.\n\n"
         "RULES:\n"
-        "1. Fix clear STT typos/mishearings (examples: 'objet storage' -> 'object storage', "
-        "'CompletelyFreezes' -> 'completely freezes', 'BBC' -> 'VPC', 'multi AZ' -> 'Multi-AZ').\n"
+        "1. Fix clear STT typos/mishearings and normalize spoken cloud/media shorthand "
+        "(examples: 'objet storage' -> 'object storage', 'CompletelyFreezes' -> 'completely freezes', "
+        "'BBC' -> 'VPC', 'multi AZ' -> 'Multi-AZ', 'one-on-one' -> '1-on-1', "
+        "'multi transcoding' -> 'multi-bitrate transcoding', "
+        "'video-on-demand' -> 'video-on-demand (VOD)' when not already abbreviated).\n"
         "2. For garbled syllable bursts (e.g. 'Kafkaillance Aqfka Aqqivelant') where the intended "
         "glossary term is unmistakable from adjacent words in the same sentence, normalize to the "
         "clean phrase or remove duplicate garbled artifacts without altering the speaker's meaning.\n"

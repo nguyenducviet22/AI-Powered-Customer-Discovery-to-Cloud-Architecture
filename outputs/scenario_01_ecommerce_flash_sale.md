@@ -1,149 +1,131 @@
 # Solution Architecture Proposal: scenario_01_ecommerce_flash_sale
 
 ## Executive Summary
-- **Client Context:** ShopVN is an e-commerce platform experiencing site crashes during flash sales (11.11, 12.12) due to traffic spikes from ~5k CCU to 80k-100k CCU within 15 minutes. Currently on a single bare-metal server with MySQL. CTO Hung wants to migrate to microservices on managed Kubernetes (Dockerfiles ready). Ops Lan is concerned about negative inventory and MySQL write bottlenecks, proposing Redis cache and Kafka message queue. They have ~12TB of product images loading slowly in Central/Northern regions, needing object storage + CDN. They've suffered price-scraping bots and SQL injection, requiring WAF. Budget must optimize cost on normal days, scale aggressively during campaigns. Timeline: go-live before Lunar New Year (6 weeks). They are very worried about losing orders, so Multi-AZ DB needs confirmation. Attendees: Hung (CTO), Lan (Ops), Minh (PM).
-- **Domain:** E-commerce / Flash Sales Platform
-- **Detected Scale / Metrics:** Normal traffic: ~5,000 concurrent users (CCU), Flash sale peak: 80,000-100,000 CCU within 15 minutes, Product image library: ~12 TB of images and banners, Current infrastructure: 1 bare-metal server with co-located MySQL
+- **Client Context:** ShopVN is an e‑commerce platform experiencing severe crashes during flash‑sale events. They run on a single bare‑metal server with MySQL, see 5k concurrent users normally and 80‑100k during 15‑minute flash sales, and have a 12TB product image library. The team (CTO, Ops, PM) wants to move to managed Kubernetes microservices, add caching, queuing, object storage with CDN, and a WAF, while keeping costs low and launching within 6 weeks before Lunar New Year.
+- **Domain:** E-commerce / Online Retail
+- **Detected Scale / Metrics:** ~5,000 concurrent users (CCU) during normal operation, 80,000‑100,000 CCU spikes within 15 minutes during flash sales, 12 TB of product images and banners, Flash‑sale events on 11.11 and 12.12 causing site crashes
 
-This proposal outlines a E-commerce / Flash Sales Platform architecture for ShopVN is an e-commerce platform experiencing site crashes during flash sales (11.11, 12.12) due to traffic spikes from ~5k CCU to 80k-100k CCU within 15 minutes. Currently on a single bare-metal server with MySQL. CTO Hung wants to migrate to microservices on managed Kubernetes (Dockerfiles ready). Ops Lan is concerned about negative inventory and MySQL write bottlenecks, proposing Redis cache and Kafka message queue. They have ~12TB of product images loading slowly in Central/Northern regions, needing object storage + CDN. They've suffered price-scraping bots and SQL injection, requiring WAF. Budget must optimize cost on normal days, scale aggressively during campaigns. Timeline: go-live before Lunar New Year (6 weeks). They are very worried about losing orders, so Multi-AZ DB needs confirmation. Attendees: Hung (CTO), Lan (Ops), Minh (PM).. Based on the discovery notes, 15 catalog product(s) were mapped and 1 capability gap(s) were flagged for follow-up.
+This proposal outlines a E-commerce / Online Retail architecture for ShopVN is an e‑commerce platform experiencing severe crashes during flash‑sale events. They run on a single bare‑metal server with MySQL, see 5k concurrent users normally and 80‑100k during 15‑minute flash sales, and have a 12TB product image library. The team (CTO, Ops, PM) wants to move to managed Kubernetes microservices, add caching, queuing, object storage with CDN, and a WAF, while keeping costs low and launching within 6 weeks before Lunar New Year.. Based on the discovery notes, 12 catalog product(s) were mapped and 0 capability gap(s) were flagged for follow-up.
 
 ## Extracted Requirements
 
 ### Functional Requirements
-- Migrate to microservices architecture on managed Kubernetes (no self-managed control plane)
-- Implement in-memory cache (Redis) to handle concurrent checkout reads and prevent negative inventory
-- Introduce message queue (Kafka or equivalent) to buffer orders and decouple from direct MySQL writes
-- Offload static assets to object storage with CDN for improved latency in Central/Northern regions
-- Deploy Web Application Firewall (WAF) in front of load balancer to mitigate price-scraping bots and SQL injection
-- Enable auto-scaling that optimizes cost on normal days and scales aggressively during flash sale campaigns
+- Migrate monolithic app to microservices on a managed Kubernetes control plane
+- Deploy Redis (or similar) as an in‑memory cache for inventory checks
+- Implement a message queue (Kafka or equivalent) to buffer order writes
+- Use object storage for the 12 TB image library with CDN edge caching
+- Place a Web Application Firewall (WAF) in front of the load balancer
+- Provision a highly available MySQL (or compatible) database with Multi‑AZ replication
 
 ### Non-Functional Requirements
-- High availability: zero downtime during flash sales, no order loss
-- Data consistency: prevent overselling (negative inventory) under extreme concurrency
-- Low latency: fast image delivery across all regions (Central, Northern)
-- Security: protect against automated scraping and injection attacks
-- Scalability: handle 20x traffic spike within minutes
-- Cost efficiency: minimal baseline cost, pay-for-burst during campaigns
+- High availability with no order loss during spikes
+- Automatic scaling to handle 100k+ CCU during campaigns, but cost‑optimized on normal days
+- Low latency checkout experience
+- Security against bots, price‑scraping, and SQL injection (WAF)
+- Data durability and backup for order data
+- Compliance with regional data residency if required
 
 ### Constraints & Compliance
-- Go-live deadline: 6 weeks (before Lunar New Year)
-- Budget: optimize for normal-day cost, allow aggressive scaling only during campaigns
-- Existing Dockerfiles ready for microservices
-- Must use managed Kubernetes service (no control plane management)
-- Multi-AZ database deployment required? (client very worried about losing orders)
-- Compliance: likely need data residency in Vietnam regions
+- Budget must be optimized for baseline traffic; aggressive scaling only during campaigns
+- Go‑live deadline: 6 weeks before Lunar New Year
+- Do not self‑manage the Kubernetes control plane (use managed service)
+- Potential need for Multi‑AZ database deployment
+- Current infrastructure is a single bare‑metal server (migration window limited)
 
 ## Recommended Architecture
 
 | Product ID | Cloud Service | Category | Role & Rationale |
 |---|---|---|---|
-| `tke` | Tencent Kubernetes Engine (TKE) | Compute / Containers | Managed Kubernetes platform for microservices — Provides fully managed Kubernetes control plane, multi-AZ cluster deployment, horizontal pod autoscaling (HPA), and cluster autoscaler to handle 20x traffic spikes within minutes. Supports existing Dockerfiles and serverless pods for cost optimization on normal days. |
-| `cvm` | Cloud Virtual Machine (CVM) | Compute | Auto Scaling worker nodes for TKE cluster — Underlying compute instances for Kubernetes pods; supports Auto Scaling groups, spot/on-demand mix, and flexible CPU/memory configurations to optimize baseline cost and scale aggressively during flash sales. |
-| `redis` | TencentDB for Redis | Database / Cache | In-memory cache for inventory and session management — Sub-millisecond reads/writes with atomic operations (Lua scripts) to prevent negative inventory under extreme concurrency; supports replication and Multi-AZ for high availability during flash sales. |
-| `ckafka` | Cloud Kafka (CKafka) | Messaging / Streaming | Message queue for order buffering and async decoupling — Managed Apache Kafka with high throughput and durability to buffer order spikes, decouple microservices from direct MySQL writes, and ensure no order loss during traffic surges. |
-| `cos` | Cloud Object Storage (COS) | Storage | Object storage for product images and banners — Highly durable, scalable storage for 12 TB of static assets; integrates with CDN for edge caching and supports multi-region replication for data residency. |
-| `cdn` | Content Delivery Network (CDN) | Networking / Edge | Content Delivery Network for low-latency image delivery — Global edge caching network with nodes in Central/Northern Vietnam to accelerate static asset delivery, reduce origin load, and improve user experience during flash sales. |
-| `waf` | Web Application Firewall (WAF) | Security | Web Application Firewall for application-layer protection — Protects against OWASP Top 10, SQL injection, and price-scraping bots; deployed in front of load balancer to inspect and filter malicious traffic before it reaches microservices. |
-| `clb` | Cloud Load Balancer (CLB) | Networking | High-availability Layer 4/7 load balancer — Distributes traffic across TKE pods and CVM instances, provides SSL termination, health checks, and seamless scaling during traffic spikes; essential for zero-downtime flash sales. |
-| `vpc` | Virtual Private Cloud (VPC) | Networking | Isolated network foundation with multi-AZ subnets — Provides private network segmentation, route tables, NAT Gateway, and VPN/Direct Connect for hybrid/compliance needs; enables multi-AZ deployment for all managed services. |
-| `mysql` | TencentDB for MySQL | Database | Managed MySQL with Multi-AZ HA for order persistence — Offers automated Multi-AZ failover, read replicas for scaling reads, and ACID transactions to guarantee order consistency; addresses client's fear of losing orders. |
-| `monitor` | Cloud Monitor | Observability | Real-time metrics, dashboards, and alerting — Provides infrastructure and application metrics (CPU, memory, latency) to drive autoscaling policies, detect anomalies, and ensure SLA compliance during campaigns. |
-| `cls` | Cloud Log Service (CLS) | Observability | Centralized log collection and audit trail — Aggregates logs from all microservices, databases, and network components for security auditing, debugging, and compliance retention. |
-| `cam` | Cloud Access Management (CAM) | Security / Governance | Identity and access management for least-privilege control — Enables fine-grained RBAC, MFA, and policy-based access to cloud resources, reducing risk of unauthorized changes during high-pressure events. |
-| `kms` | Key Management Service (KMS) | Security | Managed cryptographic key lifecycle for data encryption — Secures sensitive data (PII, payment info) with envelope encryption, automatic key rotation, and compliance with data protection regulations. |
-| `antiddos` | Anti-DDoS Pro / Advanced | Security | Volumetric DDoS protection for flash sale availability — High-capacity scrubbing against SYN floods, CC attacks, and volumetric DDoS that could accompany flash sale traffic, ensuring network-layer availability. |
+| `tke` | Tencent Kubernetes Engine (TKE) | Compute / Containers | Managed Kubernetes control plane for microservices — Provides a fully managed K8s service with autoscaling, multi‑AZ clusters, and serverless pods, matching the requirement to migrate the monolith to microservices without self‑managing the control plane. |
+| `redis` | TencentDB for Redis | Database / Cache | In‑memory cache for inventory checks — TencentDB for Redis offers sub‑millisecond reads and write‑through capabilities, ideal for fast inventory look‑ups during flash‑sale spikes. |
+| `ckafka` | Cloud Kafka (CKafka) | Messaging / Streaming | Message queue for order buffering — Managed Apache Kafka service delivers high‑throughput, durable streaming queues to decouple order writes and absorb traffic bursts. |
+| `cos` | Cloud Object Storage (COS) | Storage | Object storage for 12 TB product image library — Cloud Object Storage provides virtually unlimited, highly durable storage for large binary assets such as product images. |
+| `cdn` | Content Delivery Network (CDN) | Networking / Edge | Edge CDN for caching product images — Global edge network accelerates delivery of static assets, reducing latency for end‑users and offloading bandwidth from origin storage. |
+| `waf` | Web Application Firewall (WAF) | Security | Web Application Firewall protecting inbound traffic — WAF shields the e‑commerce site from OWASP Top 10 attacks, bots, price‑scraping, and SQL injection, fulfilling the security requirement. |
+| `clb` | Cloud Load Balancer (CLB) | Networking | Load balancer distributing traffic to TKE nodes and integrating WAF — Cloud Load Balancer offers L4/L7 traffic distribution, SSL termination, and works with WAF to ensure high availability during flash‑sale spikes. |
+| `mysql` | TencentDB for MySQL | Database | Highly available MySQL database with Multi‑AZ replication — TencentDB for MySQL delivers managed, HA, multi‑AZ deployment with automated backups, meeting the need for durable order data storage. |
+| `monitor` | Cloud Monitor | Observability | Observability and autoscaling metrics — Cloud Monitor provides real‑time metrics, dashboards, and alerts that drive automatic scaling policies for both compute and database layers. |
+| `cls` | Cloud Log Service (CLS) | Observability | Centralized logging for audit and troubleshooting — Cloud Log Service aggregates application and infrastructure logs, supporting compliance, debugging, and incident response. |
+| `cam` | Cloud Access Management (CAM) | Security / Governance | Identity and access management for secure operations — CAM enables fine‑grained RBAC, MFA, and least‑privilege policies across all provisioned services. |
+| `kms` | Key Management Service (KMS) | Security | Encryption key management for data at rest — KMS manages encryption keys for COS, MySQL, and other services, ensuring data‑residency compliance and PCI‑DSS requirements. |
 
 ### Capability Gaps (Out-of-Catalog Requests)
-- **Compliance: likely need data residency in Vietnam regions**: Data residency is achieved by deploying resources in a Vietnam region; no specific product in the catalog enforces residency—it is a region selection and contractual matter.
+- None identified; all extracted requirements map to catalog capabilities.
 
 ## Architecture Diagram
 
 ```mermaid
 flowchart TB
-    subgraph SG_EDGE["Edge Security"]
-        antiddos["Anti-DDoS Pro Advanced"]
+    subgraph SG_Network["Networking"]
+        cdn["Content Delivery Network"]
         waf["Web Application Firewall"]
-    end
-    subgraph SG_NETWORK["Network Layer"]
         clb["Cloud Load Balancer"]
-        vpc["Virtual Private Cloud"]
     end
-    subgraph SG_COMPUTE["Compute Layer"]
+    subgraph SG_Compute["Compute"]
         tke["Tencent Kubernetes Engine"]
-        cvm["Cloud Virtual Machine"]
     end
-    subgraph SG_DATA["Data Layer"]
+    subgraph SG_Storage["Storage"]
+        cos["Cloud Object Storage"]
+    end
+    subgraph SG_Cache["Cache"]
         redis["TencentDB for Redis"]
+    end
+    subgraph SG_DB["Database"]
         mysql["TencentDB for MySQL"]
+    end
+    subgraph SG_Messaging["Messaging"]
         ckafka["Cloud Kafka"]
     end
-    subgraph SG_STORAGE["Storage & Delivery"]
-        cos["Cloud Object Storage"]
-        cdn["Content Delivery Network"]
-    end
-    subgraph SG_OBSERVABILITY["Observability"]
-        monitor["Cloud Monitor"]
-        cls["Cloud Log Service"]
-    end
-    subgraph SG_SECURITY["Security & Governance"]
+    subgraph SG_Security["Security"]
         cam["Cloud Access Management"]
         kms["Key Management Service"]
     end
+    subgraph SG_Observability["Observability"]
+        monitor["Cloud Monitor"]
+        cls["Cloud Log Service"]
+    end
 
-    User((User)) --> antiddos
-    antiddos --> waf
+    cdn --> waf
     waf --> clb
-    clb --> vpc
-    vpc --> tke
-    tke --> cvm
+    clb --> tke
     tke --> redis
     tke --> mysql
     tke --> ckafka
     tke --> cos
     cos --> cdn
-    cdn --> User
 
-    tke -.-> monitor
-    tke -.-> cls
-    redis -.-> monitor
-    redis -.-> cls
-    mysql -.-> monitor
-    mysql -.-> cls
-    ckafka -.-> monitor
-    ckafka -.-> cls
-    cos -.-> monitor
-    cos -.-> cls
-    cdn -.-> monitor
-    cdn -.-> cls
-    clb -.-> monitor
-    clb -.-> cls
-    vpc -.-> monitor
-    vpc -.-> cls
+    monitor --> tke
+    monitor --> mysql
+    monitor --> redis
+    monitor --> ckafka
+    monitor --> clb
+
+    cls --> tke
+    cls --> mysql
+    cls --> redis
+    cls --> ckafka
+    cls --> clb
 
     cam --> tke
-    cam --> redis
     cam --> mysql
+    cam --> redis
     cam --> ckafka
     cam --> cos
-    cam --> cdn
-    cam --> clb
-    cam --> vpc
-    kms --> redis
-    kms --> mysql
+
     kms --> cos
-    kms --> ckafka
-```
+    kms --> mysql
+    kms --> redis
 ```
 
 ## Security & High Availability
-- **Network Isolation (`vpc`):** Segment public DMZ, private application, and isolated database subnets.
 - **Perimeter Defense:** Protect public endpoints against DDoS, OWASP Top 10, and automated bot traffic.
 - **Identity & Encryption:** Enforce least-privilege access (`cam`) and cryptographic key management (`kms`).
 - **Observability & Audit:** Centralize audit logs and real-time infrastructure alerting.
 
 ## Open Questions
-- Which managed Kubernetes service do you prefer (e.g., EKS, GKE, AKS, or local provider) and what are the networking/VPC requirements?
-- For the order buffering queue: what are the acceptable latency and durability guarantees? Do you need exactly-once processing or at-least-once with idempotency?
-- Regarding Multi-AZ MySQL: is synchronous replication required, or is asynchronous with automated failover sufficient? What is the RPO/RTO target?
-- Which CDN provider and edge locations cover Central/Northern Vietnam adequately? Do you need signed URLs or token authentication for images?
-- What WAF rule sets and bot mitigation policies are needed beyond OWASP Top 10? Should we integrate with a threat intelligence feed?
+- Which cloud provider(s) are you evaluating or have existing contracts with?
+- What is the target order‑per‑second rate you need to sustain during the peak 15‑minute flash‑sale window?
+- Do you have a preferred CDN vendor, or are you open to the cloud provider’s native CDN service?
+- What is the maximum budget you can allocate for the managed Kubernetes and supporting services (e.g., Redis, Kafka, storage) over a year?
+- Do you have any regulatory or data‑residency requirements that would dictate specific regions or Multi‑AZ configurations for the database?
+- Are there existing CI/CD pipelines or tooling that need to integrate with the new Kubernetes environment?

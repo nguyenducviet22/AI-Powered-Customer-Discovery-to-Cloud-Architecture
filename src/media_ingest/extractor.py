@@ -137,13 +137,17 @@ def extract_verified_requirements(
         "one item (e.g. baseline CCU vs peak CCU, MySQL database vs Redis cache/inventory locking, "
         "Kafka message queue, 12 TB media size, object storage, CDN, load balancer, WAF, autoscaling, "
         "and Multi-AZ/failover MUST each be separate items).\n"
-        "4. NO DUPLICATES: Do NOT emit two items for the exact same requirement.\n\n"
+        "4. NO DUPLICATES: Do NOT emit two items for the exact same requirement.\n"
+        "5. PRESERVE EXACT TECHNICAL KEYWORDS: In each `requirement` statement, preserve exact "
+        "service names, acronyms, and domain keywords from the quote (such as `COS`, `VOD`, `TRTC`, "
+        "`CSS`, `livestream`, `replay`, `1-on-1`, `multi-bitrate`) instead of replacing them with "
+        "generic synonyms.\n\n"
         "STRICT ANTI-HALLUCINATION RULES:\n"
-        "5. Every requirement MUST include:\n"
+        "6. Every requirement MUST include:\n"
         "   - `timestamp`: exact `[MM:SS - MM:SS]` from the supporting line in the transcript.\n"
         "   - `source_quote`: an EXACT verbatim substring copied directly from `cleaned_transcript_text`.\n"
-        "6. Do NOT invent or infer requirements not explicitly stated in the transcript.\n"
-        "7. Set `confidence_flag` to 'needs_confirmation' if the supporting segment is uncertain or incomplete."
+        "7. Do NOT invent or infer requirements not explicitly stated in the transcript.\n"
+        "8. Set `confidence_flag` to 'needs_confirmation' if the supporting segment is uncertain or incomplete."
     )
 
     user_prompt = (

@@ -24,8 +24,8 @@ from .schemas import TranscriptSegment
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 STT_MODEL = "whisper-large-v3"
 
-DEFAULT_LLM_BASE_URL = "http://localhost:20128/v1"
-DEFAULT_LLM_MODEL = "openrouter/free"
+DEFAULT_LLM_BASE_URL = GROQ_BASE_URL
+DEFAULT_LLM_MODEL = "openai/gpt-oss-120b"
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -40,23 +40,23 @@ def format_mm_ss(seconds: float) -> str:
 def get_llm_client() -> tuple[OpenAI, str]:
     """Initialize OpenAI-compatible LLM client for cleaning & extraction.
 
-    Reads OPENAI_BASE_URL, OPENAI_API_KEY, and OPENAI_MODEL from environment
-    variables (compatible with PoC 1's 9router/OpenAI setup).
+    Defaults to Groq (`openai/gpt-oss-120b`) using GROQ_API_KEY, and supports
+    overrides via OPENAI_BASE_URL, OPENAI_API_KEY, and OPENAI_MODEL.
     """
     base_url = os.getenv("OPENAI_BASE_URL", "").strip() or DEFAULT_LLM_BASE_URL
     model = os.getenv("OPENAI_MODEL", "").strip() or DEFAULT_LLM_MODEL
-    api_key = os.getenv("OPENAI_API_KEY", "").strip()
+    api_key = os.getenv("OPENAI_API_KEY", "").strip() or os.getenv("GROQ_API_KEY", "").strip()
 
     hostname = (urlparse(base_url).hostname or "").lower()
     is_local = hostname in {"localhost", "127.0.0.1"}
 
     if not api_key:
         if is_local:
-            api_key = "9router"
+            api_key = "local-router"
         else:
             raise RuntimeError(
-                "OPENAI_API_KEY environment variable is not set for remote endpoint. "
-                "Set OPENAI_API_KEY or point OPENAI_BASE_URL to local 9router."
+                "GROQ_API_KEY (or OPENAI_API_KEY) environment variable is not set for remote endpoint. "
+                "Set GROQ_API_KEY or override OPENAI_BASE_URL / OPENAI_API_KEY."
             )
 
     return OpenAI(api_key=api_key, base_url=base_url, timeout=60.0, max_retries=1), model

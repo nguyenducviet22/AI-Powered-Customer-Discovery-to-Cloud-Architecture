@@ -1,155 +1,132 @@
 # Solution Architecture Proposal: scenario_03_livestream_edtech
 
 ## Executive Summary
-- **Client Context:** EduLive is a K-12 online learning platform running two classroom models: small group interactive classes (1-on-1 or 1-on-6) requiring ultra-low latency real-time audio/video, and mass lecture livestreams (1 teacher to 5,000+ students) with multi-bitrate transcoding and CDN. They need automated VOD recording with DRM, object storage for assets, and a containerized backend on Kubernetes with MySQL. Peak traffic occurs 19:30-21:30 daily, with weekends 3x higher. Current self-hosted Jitsi fails at >200 concurrent rooms.
-- **Domain:** EdTech / Online Education / Real-time Video Streaming
-- **Detected Scale / Metrics:** Small group classes: 1-on-1 or 1-on-6, Mass lecture classes: 1 teacher to 5,000+ students, Peak hours: 19:30 - 21:30 daily, weekends 3x weekday traffic, Current pain point: self-hosted Jitsi drops connections when >200 rooms run concurrently, Ultra-low latency requirement: <300ms for interactive classes
+- **Client Context:** EduLive is a K-12 online learning platform offering small group live classes and large lecture livestreams. They need ultra‑low latency interactive video, high‑scale livestream with CDN, automatic VOD with DRM, and a containerized backend on Kubernetes with MySQL, replacing their self‑hosted Jitsi solution.
+- **Domain:** Education Technology / Online Learning
+- **Detected Scale / Metrics:** Latency requirement <300ms for small group classes, Live lecture audience up to 5,000+ concurrent students, Peak usage 19:30‑21:30 daily, 7 days a week, Weekend traffic 3x higher than weekdays, Current failure point at >200 concurrent Jitsi rooms
 
-This proposal outlines a EdTech / Online Education / Real-time Video Streaming architecture for EduLive is a K-12 online learning platform running two classroom models: small group interactive classes (1-on-1 or 1-on-6) requiring ultra-low latency real-time audio/video, and mass lecture livestreams (1 teacher to 5,000+ students) with multi-bitrate transcoding and CDN. They need automated VOD recording with DRM, object storage for assets, and a containerized backend on Kubernetes with MySQL. Peak traffic occurs 19:30-21:30 daily, with weekends 3x higher. Current self-hosted Jitsi fails at >200 concurrent rooms.. Based on the discovery notes, 17 catalog product(s) were mapped and 1 capability gap(s) were flagged for follow-up.
+This proposal outlines a Education Technology / Online Learning architecture for EduLive is a K-12 online learning platform offering small group live classes and large lecture livestreams. They need ultra‑low latency interactive video, high‑scale livestream with CDN, automatic VOD with DRM, and a containerized backend on Kubernetes with MySQL, replacing their self‑hosted Jitsi solution.. Based on the discovery notes, 14 catalog product(s) were mapped and 0 capability gap(s) were flagged for follow-up.
 
 ## Extracted Requirements
 
 ### Functional Requirements
-- Real-time audio/video for small group classes (1-on-1, 1-on-6) with ultra-low latency (<300ms) and no jitter
-- Livestreaming for mass lectures (1-to-5000+) with multi-bitrate transcoding (360p/720p/1080p) and CDN delivery
-- Q&A chat during mass lectures
-- Automatic session recording saved as VOD for student replay
-- DRM protection for VOD content to prevent unauthorized downloads
-- Object storage (COS) for lecture PDFs, user avatars, raw video files
-- Student portal, scheduling, tuition payment backend
-- Containerized backend on Kubernetes with MySQL for student profiles and orders
+- Real‑time audio/video with ultra‑low latency and no jitter for 1‑on‑1 to 1‑on‑6 classes (WebRTC/TRTC)
+- Mass lecture livestream with multi‑bitrate transcoding (360p/720p/1080p)
+- CDN delivery for livestream to reduce lag and bandwidth
+- Automatic recording of each session and VOD storage
+- DRM protection for recorded videos
+- Object storage for PDFs, avatars, raw video files
+- Containerized student portal, scheduling, and payment services on Kubernetes
+- MySQL database for student profiles and orders
 
 ### Non-Functional Requirements
-- Ultra-low latency <300ms for interactive classes
-- No jitter even in rural provinces
-- High availability for peak hours (19:30-21:30 daily, weekends 3x traffic)
-- Scalability to handle >200 concurrent rooms (current Jitsi limit)
-- CDN delivery to reduce lag and save bandwidth for mass lectures
-- DRM for content protection
-- Operational simplicity (reduce heavy ops burden from self-hosted Jitsi)
+- Ultra‑low latency (<300ms) and jitter‑free experience even in rural provinces
+- Scalable to handle 5,000+ concurrent viewers and >200 simultaneous classrooms
+- High availability and reduced operational overhead compared to self‑hosted Jitsi
+- Secure DRM and data protection for K‑12 content
+- Compliance with education data privacy regulations (e.g., COPPA, GDPR if applicable)
+- Efficient bandwidth usage via adaptive bitrate and CDN
 
 ### Constraints & Compliance
-- Peak traffic pattern: 19:30-21:30 daily, weekends 3x weekdays
-- Existing self-hosted Jitsi infrastructure causing connection drops at >200 concurrent rooms
-- Dev team preference: containers on Kubernetes + MySQL
-- Object storage (COS) for static assets
-- Need DRM for VOD (compliance/piracy prevention)
-- Rural province network conditions (latency/jitter sensitivity)
+- Solution must operate reliably over limited/bandwidth‑constrained rural networks
+- Must replace existing self‑hosted Jitsi with a managed service
+- Limited ops staff – preference for managed services with minimal maintenance
+- Potential regional data residency requirements for student data
 
 ## Recommended Architecture
 
 | Product ID | Cloud Service | Category | Role & Rationale |
 |---|---|---|---|
-| `trtc` | Tencent Real-Time Communication (TRTC) | Media & RTC | Real-time Communication for Interactive Classes — Provides ultra-low latency (<300ms) audio/video with global network for 1-on-1 and 1-on-6 classes, solving Jitsi's concurrency limit (>200 rooms) and jitter issues, especially in rural provinces. |
-| `css` | Cloud Streaming Services (CSS) | Media & RTC | Live Streaming for Mass Lectures — Handles live video ingestion, multi-bitrate transcoding (360p/720p/1080p), and low-latency broadcast delivery to 5,000+ concurrent viewers for one-to-many lectures. |
-| `cdn` | Content Delivery Network (CDN) | Networking / Edge | Content Delivery Network for Live and VOD — Accelerates delivery of live streams (via CSS) and VOD playback globally, reducing latency and bandwidth costs, critical for rural province network conditions. |
-| `vod` | Video on Demand (VOD) | Media & RTC | Video on Demand with DRM — Provides automated recording of live sessions, transcoding, DRM encryption (Widevine/FairPlay/PlayReady), and playback acceleration for student replay, meeting compliance and piracy prevention needs. |
-| `cos` | Cloud Object Storage (COS) | Storage | Object Storage for Static Assets — Stores lecture PDFs, user avatars, raw video files, and VOD source files with high durability and scalability, as explicitly required (COS). |
-| `tke` | Tencent Kubernetes Engine (TKE) | Compute / Containers | Managed Kubernetes for Containerized Backend — Runs the student portal, scheduling, and payment backend as containers with auto-scaling for peak traffic (19:30-21:30 daily, weekends 3x), matching dev team's Kubernetes preference and reducing ops burden. |
-| `mysql` | TencentDB for MySQL | Database | Managed MySQL for Relational Data — Provides Multi-AZ HA, automated backups, and read replicas for student profiles, orders, and scheduling data, aligning with dev team's MySQL requirement. |
-| `vpc` | Virtual Private Cloud (VPC) | Networking | Network Isolation and Security — Provides isolated private network for TKE clusters, MySQL, and other resources, enabling secure communication and compliance segmentation. |
-| `clb` | Cloud Load Balancer (CLB) | Networking | Load Balancing for High Availability — Distributes traffic across TKE pods and other services, provides SSL termination, and ensures HA during peak hours. |
-| `apigw` | API Gateway | Networking / API | API Gateway for Backend Services — Manages APIs for student portal, scheduling, and payment with rate limiting, authentication, and throttling. |
-| `edgeone` | Tencent Cloud EdgeOne | Edge / Security & Acceleration | Edge Acceleration and Security — Enhances global acceleration for real-time and streaming traffic, provides WAF and DDoS protection at edge, improving rural province performance and security. |
-| `monitor` | Cloud Monitor | Observability | Observability and Alerting — Provides real-time metrics, dashboards, and alerts for infrastructure and applications to ensure SLA during peak. |
-| `cls` | Cloud Log Service (CLS) | Observability | Centralized Logging — Collects and indexes logs from all services for debugging, audit, and compliance retention. |
-| `waf` | Web Application Firewall (WAF) | Security | Web Application Firewall — Protects student portal and APIs against OWASP Top 10 attacks, contributing to operational simplicity and security. |
-| `antiddos` | Anti-DDoS Pro / Advanced | Security | DDoS Protection — Safeguards against volumetric attacks during high-traffic peak hours, ensuring availability. |
-| `kms` | Key Management Service (KMS) | Security | Key Management for DRM and Encryption — Manages encryption keys for VOD DRM and other sensitive data encryption, supporting compliance. |
-| `cam` | Cloud Access Management (CAM) | Security / Governance | Identity and Access Management — Enables fine-grained RBAC, MFA, and least-privilege access for admin and dev teams, supporting governance. |
+| `trtc` | Tencent Real-Time Communication (TRTC) | Media & RTC | Ultra‑low‑latency real‑time audio/video engine for interactive 1‑on‑1 to 1‑on‑6 classes — Provides <300 ms latency and jitter‑free WebRTC communication, directly replacing Jitsi for classroom sessions. |
+| `css` | Cloud Streaming Services (CSS) | Media & RTC | Live streaming ingestion and multi‑bitrate transcoding for large lecture broadcasts — Supports one‑to‑many livestream with adaptive bitrate (360p/720p/1080p) and low‑latency broadcast to thousands of viewers. |
+| `cdn` | Content Delivery Network (CDN) | Networking / Edge | Edge content delivery network for livestream distribution — Caches live streams at global edge nodes, reducing lag, bandwidth consumption, and improving viewer experience in rural areas. |
+| `vod` | Video on Demand (VOD) | Media & RTC | Automatic recording, VOD storage, and DRM protection for session videos — Records each class, stores the media, applies DRM encryption, and provides on‑demand playback. |
+| `kms` | Key Management Service (KMS) | Security | Key management for DRM encryption and data‑at‑rest protection — Manages cryptographic keys used by VOD DRM and secures sensitive educational content to meet privacy regulations. |
+| `cos` | Cloud Object Storage (COS) | Storage | Object storage for PDFs, avatars, raw video files and other static assets — Highly durable, scalable storage for unstructured media and documents required by the platform. |
+| `tke` | Tencent Kubernetes Engine (TKE) | Compute / Containers | Managed Kubernetes platform for containerized student portal, scheduling, and payment services — Runs microservices with autoscaling, high availability, and minimal operational overhead, replacing self‑hosted infrastructure. |
+| `mysql` | TencentDB for MySQL | Database | Managed MySQL database for student profiles, orders, and transactional data — Provides a reliable, HA relational database with automated backups and read replicas. |
+| `clb` | Cloud Load Balancer (CLB) | Networking | Cloud Load Balancer for high‑availability traffic distribution to TKE services — Distributes incoming requests across Kubernetes nodes, ensuring resilience during peak traffic periods. |
+| `vpc` | Virtual Private Cloud (VPC) | Networking | Virtual Private Cloud for network isolation and secure inter‑service communication — Creates a private network boundary, supporting compliance and data‑residency requirements. |
+| `cam` | Cloud Access Management (CAM) | Security / Governance | Cloud Access Management for fine‑grained IAM and compliance auditing — Enables role‑based access control, MFA, and audit trails to satisfy COPPA/GDPR governance. |
+| `monitor` | Cloud Monitor | Observability | Cloud Monitor for real‑time metrics, latency alerts, and autoscaling triggers — Tracks performance indicators (e.g., <300 ms latency) and drives automatic scaling of services. |
+| `cls` | Cloud Log Service (CLS) | Observability | Cloud Log Service for centralized logging and regulatory audit retention — Collects application and security logs, supporting incident investigation and compliance reporting. |
+| `edgeone` | Tencent Cloud EdgeOne | Edge / Security & Acceleration | EdgeOne global acceleration and security layer for users on limited/bandwidth‑constrained networks — Improves connectivity and reduces latency for rural provinces while providing DDoS protection. |
 
 ### Capability Gaps (Out-of-Catalog Requests)
-- **Q&A chat during mass lectures**: No dedicated real-time chat service in catalog; can be implemented at application layer using TKE backend with Redis (available) or WebSocket.
+- None identified; all extracted requirements map to catalog capabilities.
 
 ## Architecture Diagram
 
 ```mermaid
 flowchart TB
-    subgraph SG_EdgeSecurity["Edge Security and Acceleration"]
+    user["Student / Teacher"]
+    
+    subgraph SG_EDGE["Edge / Acceleration"]
         edgeone["Tencent Cloud EdgeOne"]
-        waf["Web Application Firewall"]
-        antiddos["Anti-DDoS Pro Advanced"]
-        kms["Key Management Service"]
-        cam["Cloud Access Management"]
     end
-
-    subgraph SG_Networking["Networking Layer"]
-        vpc["Virtual Private Cloud"]
+    
+    subgraph SG_NETWORK["Networking / Edge"]
+        cdn["Content Delivery Network"]
         clb["Cloud Load Balancer"]
-        apigw["API Gateway"]
+        vpc["Virtual Private Cloud"]
     end
-
-    subgraph SG_Compute["Compute Layer"]
-        tke["Tencent Kubernetes Engine"]
-    end
-
-    subgraph SG_Data["Data Layer"]
-        mysql["TencentDB for MySQL"]
-        cos["Cloud Object Storage"]
-    end
-
-    subgraph SG_Media["Media and Streaming Services"]
+    
+    subgraph SG_MEDIA["Media & RTC"]
         trtc["Tencent Real-Time Communication"]
         css["Cloud Streaming Services"]
         vod["Video on Demand"]
-        cdn["Content Delivery Network"]
     end
-
-    subgraph SG_Observability["Observability"]
+    
+    subgraph SG_STORAGE["Storage"]
+        cos["Cloud Object Storage"]
+    end
+    
+    subgraph SG_SECURITY["Security"]
+        kms["Key Management Service"]
+        cam["Cloud Access Management"]
+    end
+    
+    subgraph SG_COMPUTE["Compute / Containers"]
+        tke["Tencent Kubernetes Engine"]
+    end
+    
+    subgraph SG_DATABASE["Database"]
+        mysql["TencentDB for MySQL"]
+    end
+    
+    subgraph SG_OBSERV["Observability"]
         monitor["Cloud Monitor"]
         cls["Cloud Log Service"]
     end
-
-    %% User traffic entry
-    User["End Users"] --> edgeone
-    edgeone --> waf
-    waf --> antiddos
-    antiddos --> clb
-    clb --> apigw
-    apigw --> tke
-
-    %% Backend interactions
+    
+    user --> edgeone
+    edgeone --> cdn
+    cdn --> trtc
+    cdn --> css
+    trtc --> vod
+    css --> vod
+    vod --> cos
+    vod --> kms
+    
+    edgeone --> clb
+    clb --> tke
     tke --> mysql
     tke --> cos
-    tke --> trtc
-    tke --> css
-    tke --> vod
-
-    %% Media delivery
-    trtc --> cdn
-    css --> cdn
-    vod --> cdn
-    cdn --> edgeone
-
-    %% Security integration
-    kms -.-> vod
-    kms -.-> trtc
-    cam -.-> tke
-    cam -.-> apigw
-
-    %% Observability
     tke --> monitor
     tke --> cls
-    trtc --> monitor
-    css --> monitor
-    vod --> monitor
-    edgeone --> monitor
-    clb --> monitor
-    apigw --> monitor
-    mysql --> monitor
-    cos --> monitor
-
-    %% Logging
-    tke --> cls
-    trtc --> cls
-    css --> cls
-    vod --> cls
-    edgeone --> cls
-    clb --> cls
-    apigw --> cls
-    mysql --> cls
-    cos --> cls
-```
+    
+    vpc --> tke
+    vpc --> mysql
+    vpc --> cos
+    
+    cam --> edgeone
+    cam --> clb
+    cam --> tke
+    cam --> mysql
+    cam --> cos
+    cam --> kms
+    cam --> monitor
+    cam --> cls
 ```
 
 ## Security & High Availability
@@ -159,8 +136,9 @@ flowchart TB
 - **Observability & Audit:** Centralize audit logs and real-time infrastructure alerting.
 
 ## Open Questions
-- What is the expected maximum concurrent small-group rooms during peak hours, and what is the target room concurrency for the new solution?
-- What are the specific DRM requirements (e.g., Widevine, FairPlay, PlayReady) and do you need offline playback support for VOD?
-- What is the current Kubernetes environment (managed service like EKS/GKE/AKS or self-managed), and what are the scaling policies for peak traffic?
-- What is the estimated storage volume and retention period for VOD recordings and raw video files in COS?
-- Are there any data residency or compliance requirements (e.g., student data privacy laws) that dictate region selection for services?
+- What is the expected growth rate for concurrent classrooms and viewers over the next 12‑24 months?
+- Which DRM technology or vendor preferences do you have for protecting VOD content?
+- Do you have specific cloud region or data residency mandates for storing student data and recordings?
+- What is the retention period for recorded sessions and other media in object storage?
+- Are there existing authentication/identity providers that the new video solution must integrate with?
+- Do you have a target timeline or budget range for migrating from Jitsi to a managed solution?

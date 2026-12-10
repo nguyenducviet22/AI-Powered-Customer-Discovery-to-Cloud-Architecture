@@ -1,93 +1,111 @@
 # Solution Architecture Proposal: trap4_mermaid_special_chars
 
 ## Executive Summary
-- **Client Context:** Regional bank modernizing retail banking front-end to cloud over a 12-month phased migration, integrating with on-prem Core Banking (v2.1) via dedicated line to Hà Nội DC, Card Switch (Visa/MC) Gateway #2, and legacy Report Engine (Crystal 8.5). Customer app backend uses containerized microservices with relational DB auto-failover, web tier behind WAF, audit logs to object storage with retention.
-- **Domain:** Retail Banking / Financial Services
-- **Detected Scale / Metrics:** To be sized
+- **Client Context:** Regional Bank is modernizing its retail banking front‑end by migrating it to the cloud over a 12‑month phased program. The solution must integrate with on‑prem Core Banking (v2.1) via a dedicated line to the Hanoi data centre, connect to a Visa/MC Card Switch gateway, and consume a legacy nightly Crystal Reports engine. The backend consists of containerised microservices and a relational database with auto‑failover. The web tier must sit behind a WAF and audit logs are required to be stored in object storage with retention.
+- **Domain:** Banking / Retail Financial Services
+- **Detected Scale / Metrics:** 12‑month phased migration timeline, nightly batch jobs for legacy report engine, dedicated line connectivity to Hanoi DC, containerised microservices (unspecified count), relational DB with auto‑failover
 
-This proposal outlines a Retail Banking / Financial Services architecture for Regional bank modernizing retail banking front-end to cloud over a 12-month phased migration, integrating with on-prem Core Banking (v2.1) via dedicated line to Hà Nội DC, Card Switch (Visa/MC) Gateway #2, and legacy Report Engine (Crystal 8.5). Customer app backend uses containerized microservices with relational DB auto-failover, web tier behind WAF, audit logs to object storage with retention.. Based on the discovery notes, 8 catalog product(s) were mapped and 5 capability gap(s) were flagged for follow-up.
+This proposal outlines a Banking / Retail Financial Services architecture for Regional Bank is modernizing its retail banking front‑end by migrating it to the cloud over a 12‑month phased program. The solution must integrate with on‑prem Core Banking (v2.1) via a dedicated line to the Hanoi data centre, connect to a Visa/MC Card Switch gateway, and consume a legacy nightly Crystal Reports engine. The backend consists of containerised microservices and a relational database with auto‑failover. The web tier must sit behind a WAF and audit logs are required to be stored in object storage with retention.. Based on the discovery notes, 10 catalog product(s) were mapped and 1 capability gap(s) were flagged for follow-up.
 
 ## Extracted Requirements
 
 ### Functional Requirements
-- Migrate retail banking front-end to cloud in phased approach over 12 months
-- Integrate with Core Banking v2.1 (on-prem) via API-GW in Hà Nội DC over dedicated line
-- Connect to Card Switch (Visa/MC) Gateway #2
-- Integrate with legacy Report Engine (Crystal 8.5) for batch/nightly processing
-- Deploy customer app backend as containerized microservices with relational database auto-failover
-- Place web tier behind Web Application Firewall (WAF)
-- Handle partner callback URL: https://partner.example.vn/cb?id=1&type=A|B
-- Send audit logs to object storage with retention policy
+- Migrate retail banking front‑end to cloud
+- Integrate with on‑prem Core Banking v2.1 via API‑GW over dedicated line
+- Connect to Card Switch (Visa/MC) gateway
+- Consume legacy Crystal Reports 8.5 batch engine (nightly)
+- Deploy containerised microservices backend
+- Provide relational database with automatic failover
+- Place web tier behind a Web Application Firewall (WAF)
+- Support partner callback URL https://partner.example.vn/cb?id=1&type=A|B
+- Ship audit logs to object storage with defined retention
 
 ### Non-Functional Requirements
-- High availability: relational DB with auto-failover
-- Security: WAF protection for web tier
-- Security/compliance: audit logs stored in object storage with retention
-- Network: dedicated line for Core Banking integration to Hà Nội DC
-- Phased migration timeline: 12 months
-- Security review required before sharing network diagram
+- High availability for database (auto‑failover)
+- Security: WAF, dedicated line, audit logging, compliance with banking regulations
+- Data residency: logs and data stored in Vietnam region
+- Scalability of microservices to handle peak retail traffic
+- Retention policy for audit logs (duration to be defined)
+- Low latency for API calls to Core Banking and Card Switch
 
 ### Constraints & Compliance
-- 12-month phased migration timeline
-- Core Banking remains on-prem in Hà Nội DC (region constraint)
-- Dedicated line required for Core Banking connectivity
-- Security review gating network diagram sharing
-- Compliance: audit log retention requirements
+- Migration must be completed within 12 months
+- Integration uses dedicated line to Hanoi data centre
+- All data and logs must remain within Vietnam jurisdiction
+- Compliance with local banking security standards
 
 ## Recommended Architecture
 
 | Product ID | Cloud Service | Category | Role & Rationale |
 |---|---|---|---|
-| `tke` | Tencent Kubernetes Engine (TKE) | Compute / Containers | Container orchestration platform for customer app backend microservices — Managed Kubernetes service supporting containerized microservices, autoscaling, multi-AZ HA, and rolling updates for phased migration. |
-| `mysql` | TencentDB for MySQL | Database | Managed relational database with auto-failover for customer app backend — Provides Multi-AZ high availability, automated backups, and read replicas meeting relational DB auto-failover requirement. |
-| `waf` | Web Application Firewall (WAF) | Security | Web Application Firewall protecting web tier — Protects against OWASP Top 10, SQL injection, XSS, and credential stuffing, satisfying WAF requirement for web tier security. |
-| `apigw` | API Gateway | Networking / API | API Gateway for external integrations — Manages API routing, rate limiting, authentication, and throttling for Core Banking API-GW, Card Switch Gateway, and partner callback URLs. |
-| `vpc` | Virtual Private Cloud (VPC) | Networking | Network isolation and hybrid connectivity — Provides private virtual network with subnets, route tables, and Direct Connect/VPN support for dedicated line to Hà Nội DC on-prem Core Banking. |
-| `cos` | Cloud Object Storage (COS) | Storage | Object storage for audit logs with retention — Highly durable, scalable object storage supporting retention policies for compliance audit log storage. |
-| `cls` | Cloud Log Service (CLS) | Observability | Centralized log collection and audit trail retention — Collects, indexes, and retains audit logs in real-time; can ship logs to COS for long-term retention and compliance. |
-| `clb` | Cloud Load Balancer (CLB) | Networking | Load balancer for web tier high availability — Distributes traffic across web tier instances, provides SSL termination and high availability for the web tier behind WAF. |
+| `tke` | Tencent Kubernetes Engine (TKE) | Compute / Containers | Managed Kubernetes platform to run the containerised microservices backend, providing autoscaling and multi-AZ high availability. — TKE directly supports microservices deployment, autoscaling, and high availability required for the retail banking backend. |
+| `tdsql` | TDSQL (Distributed MySQL) | Database | Managed distributed relational database with automatic failover for core transactional data. — TDSQL offers financial‑grade HA and multi‑AZ replication, matching the requirement for a relational DB with auto‑failover. |
+| `cvm` | Cloud Virtual Machine (CVM) | Compute | Virtual machines to host the front‑end web tier and to execute the nightly Crystal Reports 8.5 batch jobs. — CVM provides flexible compute for legacy Windows‑based batch workloads and can serve as the web servers behind the load balancer. |
+| `clb` | Cloud Load Balancer (CLB) | Networking | Layer‑7 load balancer to distribute traffic to the CVM‑based web tier and terminate SSL. — CLB ensures high‑availability traffic distribution and works together with WAF for inbound web traffic. |
+| `waf` | Web Application Firewall (WAF) | Security | Web Application Firewall protecting the web tier and APIs against OWASP Top 10 attacks and supporting PCI‑DSS compliance. — WAF satisfies the security requirement to place the web tier behind a firewall and meet banking security standards. |
+| `apigw` | API Gateway | Networking / API | API Gateway to expose APIs to the on‑prem Core Banking system, the Visa/MC Card Switch, and to handle the partner callback URL. — APIGW provides routing, authentication, rate limiting, and can be configured over the dedicated line for secure integration. |
+| `vpc` | Virtual Private Cloud (VPC) | Networking | Isolated virtual network with Direct Connect/VPN to establish the dedicated line to the Hanoi data centre and to keep all traffic within the Vietnam region. — VPC enables hybrid connectivity, network isolation, and compliance with data‑residency constraints. |
+| `cos` | Cloud Object Storage (COS) | Storage | Object storage bucket for persisting audit logs with durability and regional storage in Vietnam. — COS meets the requirement to ship audit logs to object storage and retain them according to policy. |
+| `cls` | Cloud Log Service (CLS) | Observability | Centralized log service to collect, index, and retain audit logs from WAF, APIGW, and application components. — CLS provides searchable audit trails and configurable retention, fulfilling the logging and compliance need. |
+| `kms` | Key Management Service (KMS) | Security | Key Management Service to encrypt data at rest in COS and CLS and to manage cryptographic keys for compliance. — KMS adds encryption capability required for banking‑grade data protection and supports PCI‑DSS key‑rotation. |
 
 ### Capability Gaps (Out-of-Catalog Requests)
-- **Migrate retail banking front-end to cloud in phased approach over 12 months**: This is a project management timeline requirement; no product in catalog provides migration planning or phased migration orchestration.
-- **Integrate with legacy Report Engine (Crystal 8.5) for batch/nightly processing**: No product in catalog specifically supports integration with legacy Crystal Reports 8.5; may require custom integration via file transfer, database replication, or on-premises connectivity not covered by catalog products.
-- **Phased migration timeline: 12 months**: Project timeline constraint, not a product capability.
-- **Security review required before sharing network diagram**: Governance process requirement; no product in catalog enforces security review workflows for diagram sharing.
-- **Security review gating network diagram sharing**: Governance process requirement; no product in catalog enforces security review workflows for diagram sharing.
+- **Compliance certifications (e.g., ISO 27001, PCI DSS) that the solution must satisfy**: Catalog lists services that may be certified, but there is no separate product representing the certification itself.
 
 ## Architecture Diagram
 
 ```mermaid
 flowchart TB
-  subgraph Edge["Edge Services"]
-    waf["Web Application Firewall"]
-    apigw["API Gateway"]
-  end
+    subgraph vpc["Virtual Private Cloud"]
+        vpc["Virtual Private Cloud"]
+        subgraph compute["Compute"]
+            cvm["Cloud Virtual Machine"]
+            tke["Tencent Kubernetes Engine"]
+        end
+        subgraph database["Database"]
+            tdsql["TDSQL Distributed MySQL"]
+        end
+        subgraph networking["Networking"]
+            clb["Cloud Load Balancer"]
+            apigw["API Gateway"]
+        end
+        subgraph security["Security"]
+            waf["Web Application Firewall"]
+            kms["Key Management Service"]
+        end
+        subgraph storage["Storage"]
+            cos["Cloud Object Storage"]
+        end
+        subgraph observability["Observability"]
+            cls["Cloud Log Service"]
+        end
+    end
 
-  subgraph VPC["Virtual Private Cloud"]
-    clb["Cloud Load Balancer"]
-    tke["Tencent Kubernetes Engine"]
-    mysql["TencentDB for MySQL"]
-    cos["Cloud Object Storage"]
-    cls["Cloud Log Service"]
-  end
-
-  waf --> clb
-  apigw --> tke
-  clb --> tke
-  tke --> mysql
-  tke --> cos
-  tke --> cls
-  cls --> cos
+    user["Internet User"] --> waf
+    waf --> clb
+    clb --> cvm
+    clb --> tke
+    apigw --> tke
+    apigw --> tdsql
+    tke --> tdsql
+    cvm --> tdsql
+    waf --> cls
+    apigw --> cls
+    tke --> cls
+    cos --> cls
+    kms --> cos
+    kms --> cls
 ```
 
 ## Security & High Availability
 - **Network Isolation (`vpc`):** Segment public DMZ, private application, and isolated database subnets.
 - **Perimeter Defense:** Protect public endpoints against DDoS, OWASP Top 10, and automated bot traffic.
+- **Identity & Encryption:** Enforce least-privilege access (`cam`) and cryptographic key management (`kms`).
 - **Observability & Audit:** Centralize audit logs and real-time infrastructure alerting.
 
 ## Open Questions
-- What are the expected transaction volumes and peak loads for the retail banking front-end to size cloud resources?
-- What are the specific latency and bandwidth requirements for the dedicated line to Core Banking API-GW in Hà Nội DC?
-- What are the data residency and regulatory compliance requirements for audit logs stored in object storage?
-- How will the legacy Report Engine (Crystal 8.5) batch/nightly integration be architected in the cloud environment?
-- What are the disaster recovery and RPO/RTO requirements for the containerized microservices and relational database?
+- What is the expected peak transaction volume (TPS) for the front‑end and API calls?
+- What specific retention period is required for audit logs in object storage?
+- Which authentication/authorization mechanisms are required for the API‑GW and Card Switch integration?
+- Are there any bandwidth or latency SLAs for the dedicated line to the Hanoi DC?
+- What are the compliance certifications (e.g., ISO 27001, PCI DSS) that the solution must satisfy?

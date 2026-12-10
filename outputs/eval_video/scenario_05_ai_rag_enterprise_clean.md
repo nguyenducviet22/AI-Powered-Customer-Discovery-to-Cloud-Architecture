@@ -1,140 +1,103 @@
 # Solution Architecture Proposal: scenario_05_ai_rag_enterprise
 
 ## Executive Summary
-- **Client Context:** Enterprise Group B is planning an internal AI assistant/RAG knowledge base for about 3,000 employees to search across HR policies, engineering documents, and contracts (~50,000 files). Meeting included IT Director and Data Lead to outline architecture, security, and technology choices.
-- **Domain:** Enterprise Knowledge Management / AI‑augmented Document Search
-- **Detected Scale / Metrics:** ~3,000 internal users, ~50,000 source documents (PDF, DOCX, Excel), Document lake stored in object storage, GPU resources to be determined (model size 7B‑70B)
+- **Client Context:** Enterprise Group B is planning an internal AI assistant/RAG knowledge base for about 3,000 employees to search HR policies, engineering documents and contracts across ~50,000 PDFs, DOCX and Excel files. The meeting involved the IT Director and Data Lead and focused on architecture, security and resource requirements.
+- **Domain:** Enterprise Knowledge Management / Internal AI Assistant
+- **Detected Scale / Metrics:** ~3,000 employees, ~50,000 source documents, GPU count TBD (depends on 7B vs 70B model)
 
-This proposal outlines a Enterprise Knowledge Management / AI‑augmented Document Search architecture for Enterprise Group B is planning an internal AI assistant/RAG knowledge base for about 3,000 employees to search across HR policies, engineering documents, and contracts (~50,000 files). Meeting included IT Director and Data Lead to outline architecture, security, and technology choices.. Based on the discovery notes, 12 catalog product(s) were mapped and 0 capability gap(s) were flagged for follow-up.
+This proposal outlines a Enterprise Knowledge Management / Internal AI Assistant architecture for Enterprise Group B is planning an internal AI assistant/RAG knowledge base for about 3,000 employees to search HR policies, engineering documents and contracts across ~50,000 PDFs, DOCX and Excel files. The meeting involved the IT Director and Data Lead and focused on architecture, security and resource requirements.. Based on the discovery notes, 9 catalog product(s) were mapped and 2 capability gap(s) were flagged for follow-up.
 
 ## Extracted Requirements
 
 ### Functional Requirements
-- Ingest and store HR, engineering, and contract documents in encrypted object storage
-- Generate embeddings and fine‑tune internal LLMs on a private GPU platform (TI‑ONE)
-- Persist vectors and metadata in PostgreSQL with pgvector extension
-- Expose search functionality via internal API gateway for Teams/Slack bot and intranet portal
+- Ingest and store PDF/DOCX/Excel documents in encrypted object storage
+- Generate embeddings and fine‑tune internal open‑weight LLMs
+- Serve LLM inference on a GPU‑accelerated platform (TI‑ONE)
+- Persist vectors and metadata in PostgreSQL with pgvector
+- Expose search via internal API gateway for Teams/Slack bot and intranet portal
 - Implement quota management, rate limiting and authentication at the API layer
-- Maintain all components inside a private VPC with VPN/Direct Connect access
 
 ### Non-Functional Requirements
-- Zero data exfiltration – system must never reach public internet
-- At‑rest encryption using KMS for object storage and database
-- Strict IAM/CAM policies for least‑privilege access
-- High availability within the private VPC
-- Low‑latency response for interactive chat queries
-- Compliance with internal data protection policies
+- All components must reside in a private VPC with no public internet egress
+- Data at rest encrypted with KMS; strict IAM/CAM controls
+- Connectivity from offices via VPN or Direct Connect
+- Zero‑trust security posture to prevent data leakage
+- High availability within the VPC (multi‑AZ)
+- Low latency response for interactive chat use‑cases
 
 ### Constraints & Compliance
-- All services must reside in a private VPC with no internet egress
-- Use TI‑ONE GPU platform for model inference and training
-- Document storage encrypted with KMS
-- Access via VPN or Direct Connect only
-- Model size and peak GPU count are undecided pending data‑team input
+- System must never expose internal data to the public internet
+- Deployment limited to private VPC and on‑prem connectivity
+- Compliance with internal data protection policies (no external data transfer)
+- Potential budget/timeline constraints not yet defined
 
 ## Recommended Architecture
 
 | Product ID | Cloud Service | Category | Role & Rationale |
 |---|---|---|---|
-| `vpc` | Virtual Private Cloud (VPC) | Networking | Private network isolation with subnets, VPN and Direct Connect, ensuring no internet egress — All components must run inside a private VPC per constraints; VPC provides isolated network, VPN/Direct Connect access. |
-| `cos` | Cloud Object Storage (COS) | Storage | Encrypted object storage for document lake — Stores HR, engineering, and contract documents (~50,000 files) in durable object storage; integrates with KMS for at‑rest encryption. |
-| `kms` | Key Management Service (KMS) | Security | Key management for at‑rest encryption of COS and PostgreSQL — Provides envelope encryption keys to satisfy KMS requirement for data protection across storage and database. |
-| `postgresql` | TencentDB for PostgreSQL | Database | Managed PostgreSQL with pgvector for vector embeddings and metadata — Supports pgvector extension needed to store embeddings; managed service offers HA, backups, and compliance features. |
-| `tione` | TI-ONE (AI Platform) | AI & Machine Learning | AI platform for embedding generation, LLM fine‑tuning and GPU‑accelerated inference — TI‑ONE is the designated private GPU platform for model training, fine‑tuning, and low‑latency inference. |
-| `apigw` | API Gateway | Networking / API | API Gateway exposing search endpoints, handling rate limiting and authentication — Provides internal API management, throttling, and integrates with CAM for authentication and quota enforcement. |
-| `cam` | Cloud Access Management (CAM) | Security / Governance | Fine‑grained IAM for least‑privilege access to all services — Ensures strict IAM/CAM policies and integrates with API Gateway for authentication and authorization. |
-| `redis` | TencentDB for Redis | Database / Cache | In‑memory store for quota and rate‑limit counters — Provides fast counter storage to implement per‑user quota management and real‑time rate limiting. |
-| `tke` | Tencent Kubernetes Engine (TKE) | Compute / Containers | Managed Kubernetes for hosting API services and ensuring high availability — Runs stateless API components with auto‑scaling across multiple AZs within the VPC, meeting HA and low‑latency requirements. |
-| `clb` | Cloud Load Balancer (CLB) | Networking | Load balancer distributing traffic to API services — Ensures high‑availability and low‑latency routing of internal API requests within the private VPC. |
-| `cls` | Cloud Log Service (CLS) | Observability | Centralized logging for audit and compliance — Collects logs from all components to satisfy compliance, security audit, and troubleshooting needs. |
-| `monitor` | Cloud Monitor | Observability | Metrics and alerting for performance and SLA monitoring — Provides real‑time observability of latency, GPU utilization, and service health to meet SLA and HA goals. |
+| `cos` | Cloud Object Storage (COS) | Storage | Encrypted object storage for ingesting and storing PDFs, DOCX, and Excel files — Provides durable, scalable object storage; can be encrypted at rest using KMS to satisfy data protection requirements. |
+| `tione` | TI-ONE (AI Platform) | AI & Machine Learning | GPU‑accelerated AI platform for embedding generation, LLM fine‑tuning, and inference serving — TI‑ONE is the managed AI/ML service that supports training, fine‑tuning of open‑weight models and high‑performance GPU inference, matching the core AI workload. |
+| `postgresql` | TencentDB for PostgreSQL | Database | Managed PostgreSQL with pgvector for persisting embeddings and metadata — PostgreSQL service includes the pgvector extension, enabling efficient vector similarity search required for RAG. |
+| `apigw` | API Gateway | Networking / API | Internal API Gateway exposing search endpoints and handling rate limiting, quota management, and authentication — API Gateway provides request routing, throttling, and integrates with CAM for authentication, fulfilling the API‑layer functional and non‑functional needs. |
+| `vpc` | Virtual Private Cloud (VPC) | Networking | Isolated private network ensuring no public internet egress and supporting VPN/Direct Connect connectivity — VPC creates private subnets, route tables, and VPN/Direct Connect links, satisfying network isolation and hybrid connectivity constraints. |
+| `kms` | Key Management Service (KMS) | Security | Key Management Service for encrypting data at rest in COS, CVM disks, and PostgreSQL — KMS supplies envelope‑encryption keys, meeting the requirement for KMS‑based data‑at‑rest encryption. |
+| `cam` | Cloud Access Management (CAM) | Security / Governance | Fine‑grained IAM/zero‑trust access control for all services — CAM provides RBAC, MFA, and policy enforcement to implement zero‑trust and strict access controls. |
+| `tke` | Tencent Kubernetes Engine (TKE) | Compute / Containers | Managed Kubernetes cluster to host API services and inference containers with multi‑AZ high availability — TKE offers container orchestration, auto‑scaling, and multi‑AZ deployment, delivering HA and low‑latency response for internal APIs. |
+| `clb` | Cloud Load Balancer (CLB) | Networking | Internal load balancer distributing traffic to TKE pods and CVM instances — Provides high‑availability Layer 4/7 load balancing within the VPC, ensuring reliable request routing. |
 
 ### Capability Gaps (Out-of-Catalog Requests)
-- None identified; all extracted requirements map to catalog capabilities.
+- **Backup/DR strategy for the PostgreSQL vector store and object storage**: Catalog does not contain a dedicated backup or disaster‑recovery service; existing products (COS, PostgreSQL) have built‑in backup features but no separate product is listed.
+- **Potential budget/timeline constraints not yet defined**: These are planning considerations rather than a technical capability covered by any catalog product.
 
 ## Architecture Diagram
 
 ```mermaid
 flowchart TB
-    subgraph sg_network["Networking"]
+    subgraph SG_VPC["Virtual Private Cloud"]
         vpc["Virtual Private Cloud"]
-        clb["Cloud Load Balancer"]
-        apigw["API Gateway"]
+        subgraph SG_Security["Security"]
+            kms["Key Management Service"]
+            cam["Cloud Access Management"]
+        end
+        subgraph SG_Storage["Storage"]
+            cos["Cloud Object Storage"]
+        end
+        subgraph SG_DB["Database"]
+            postgresql["TencentDB for PostgreSQL"]
+        end
+        subgraph SG_AI["AI & Machine Learning"]
+            tione["TI-ONE AI Platform"]
+        end
+        subgraph SG_Compute["Compute / Containers"]
+            tke["Tencent Kubernetes Engine"]
+            clb["Cloud Load Balancer"]
+        end
+        subgraph SG_Network["Networking / API"]
+            apigw["API Gateway"]
+        end
     end
 
-    subgraph sg_security["Security & Governance"]
-        cam["Cloud Access Management"]
-        kms["Key Management Service"]
-    end
-
-    subgraph sg_storage["Storage"]
-        cos["Cloud Object Storage"]
-    end
-
-    subgraph sg_database["Database"]
-        postgresql["TencentDB for PostgreSQL"]
-        redis["TencentDB for Redis"]
-    end
-
-    subgraph sg_ai["AI & Machine Learning"]
-        tione["TI-ONE AI Platform"]
-    end
-
-    subgraph sg_compute["Compute"]
-        tke["Tencent Kubernetes Engine"]
-    end
-
-    subgraph sg_observability["Observability"]
-        cls["Cloud Log Service"]
-        monitor["Cloud Monitor"]
-    end
-
-    vpc --> clb
-    clb --> apigw
-    apigw --> tke
-
-    tke --> postgresql
-    tke --> redis
-    tke --> cos
-    tke --> tione
-
-    cam --> vpc
-    cam --> clb
-    cam --> apigw
-    cam --> tke
-    cam --> postgresql
-    cam --> redis
-    cam --> cos
-    cam --> tione
-    cam --> cls
-    cam --> monitor
-
-    kms --> cos
-    kms --> postgresql
-
-    tke --> cls
-    tke --> monitor
-    apigw --> cls
-    apigw --> monitor
-    postgresql --> cls
-    redis --> cls
-    cos --> cls
-    tione --> cls
-
-    postgresql --> monitor
-    redis --> monitor
-    cos --> monitor
-    tione --> monitor
+    cos -->|encrypted by| kms
+    cos -->|source for| tione
+    tione -->|stores embeddings in| postgresql
+    apigw -->|queries| postgresql
+    apigw -->|routes to| clb
+    clb -->|balances to| tke
+    cam -->|governs access to| vpc
+    cam -->|governs access to| cos
+    cam -->|governs access to| postgresql
+    cam -->|governs access to| tione
+    cam -->|governs access to| tke
+    cam -->|governs access to| clb
 ```
 
 ## Security & High Availability
 - **Network Isolation (`vpc`):** Segment public DMZ, private application, and isolated database subnets.
 - **Identity & Encryption:** Enforce least-privilege access (`cam`) and cryptographic key management (`kms`).
-- **Observability & Audit:** Centralize audit logs and real-time infrastructure alerting.
 
 ## Open Questions
-- What is the target LLM size (e.g., 7B vs 70B) and associated GPU memory/throughput requirements?
-- What are the expected concurrent query volume and latency Service Level Objectives for the assistant?
-- Will the organization use existing identity providers (e.g., Azure AD, Okta) for API authentication and IAM integration?
-- What backup, disaster‑recovery, and data retention policies must be applied to the document lake and vector store?
-- Are there any specific compliance certifications (e.g., ISO 27001, SOC 2) that the solution must satisfy?
+- What is the final LLM model size (e.g., 7B, 13B, 70B) and associated GPU memory requirements?
+- What is the expected peak concurrent query load and latency SLA for the assistant?
+- Which identity provider or SSO solution should the API gateway integrate with for authentication?
+- Do you have a preferred backup/DR strategy for the PostgreSQL vector store and object storage?
+- Are there any cost or timeline targets that will influence the choice of GPU instances or model size?

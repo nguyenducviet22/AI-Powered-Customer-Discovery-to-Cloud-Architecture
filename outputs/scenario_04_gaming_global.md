@@ -1,48 +1,49 @@
 # Solution Architecture Proposal: scenario_04_gaming_global
 
 ## Executive Summary
-- **Client Context:** Game Studio X is launching a new real-time PvP mobile action game across Southeast Asia (Vietnam, Thailand, Indonesia, Philippines). The producer and tech lead are concerned about cross-border latency, DDoS attacks on launch day, and need auto-scaling Kubernetes orchestration with ultra-low latency data stores.
-- **Domain:** Gaming / Real-time Multiplayer Mobile Game
-- **Detected Scale / Metrics:** 150k DAU expected on launch day, Sub-millisecond Redis latency requirement, Auto-scaling by active match/room count
+- **Client Context:** Game Studio X is launching a real-time multiplayer action mobile game in Southeast Asia (Vietnam, Thailand, Indonesia, Philippines). The producer and tech lead discussed requirements for low latency, edge acceleration, DDoS protection, containerized backend on Kubernetes, fast data stores, centralized logging, and monitoring.
+- **Domain:** Gaming / Multiplayer Mobile Game
+- **Detected Scale / Metrics:** 150,000 daily active users expected on launch day, Real-time PvP across 4 SEA countries, Sub-millisecond latency required for Redis operations
 
-This proposal outlines a Gaming / Real-time Multiplayer Mobile Game architecture for Game Studio X is launching a new real-time PvP mobile action game across Southeast Asia (Vietnam, Thailand, Indonesia, Philippines). The producer and tech lead are concerned about cross-border latency, DDoS attacks on launch day, and need auto-scaling Kubernetes orchestration with ultra-low latency data stores.. Based on the discovery notes, 7 catalog product(s) were mapped and 0 capability gap(s) were flagged for follow-up.
+This proposal outlines a Gaming / Multiplayer Mobile Game architecture for Game Studio X is launching a real-time multiplayer action mobile game in Southeast Asia (Vietnam, Thailand, Indonesia, Philippines). The producer and tech lead discussed requirements for low latency, edge acceleration, DDoS protection, containerized backend on Kubernetes, fast data stores, centralized logging, and monitoring.. Based on the discovery notes, 9 catalog product(s) were mapped and 0 capability gap(s) were flagged for follow-up.
 
 ## Extracted Requirements
 
 ### Functional Requirements
-- Real-time PvP matchmaking across SEA regions
-- Global network acceleration (EdgeOne) for low latency
-- DDoS protection (Anti-DDoS) for launch day
-- Kubernetes orchestration (TKE) with auto-scaling based on active matches/rooms
-- Ultra-fast Redis for leaderboards, matchmaking queues, session tokens
-- MongoDB for player inventory, profiles, match history with flexible JSON schemas
-- Centralized log collection (CLS) for debugging
-- Cloud monitoring with alerts via Telegram/Slack
+- Global edge network acceleration to minimise cross‑border ping
+- DDoS protection for launch day traffic spikes
+- Dockerized game server backend orchestrated by Kubernetes (TKE) with auto‑scaling based on active match/room count
+- Ultra‑fast Redis for leaderboards, matchmaking queues, and session tokens
+- MongoDB for player inventory, profiles, and match history with evolving JSON schemas
+- Centralized log collection (CLS) for crash debugging
+- Cloud monitoring with alerts (CPU, RAM, network) delivered via Telegram/Slack
 
 ### Non-Functional Requirements
-- Low latency (sub-ms for Redis, cross-border ping reduction)
-- High availability and DDoS resilience
-- Auto-scaling based on match/room count
-- Centralized logging and monitoring with alerting
-- Schema flexibility for seasonal changes
+- High availability and rapid failover across SEA edge nodes
+- Sub‑ms response time for latency‑sensitive data (Redis)
+- Scalable infrastructure to handle sudden traffic spikes and DDoS attacks
+- Secure handling of session tokens and player data
+- Compliance with regional data residency rules (if any) for player information
 
 ### Constraints & Compliance
-- Launch timeline with mandatory DDoS protection on day one
-- Geographic regions: Vietnam, Thailand, Indonesia, Philippines
-- Mandatory Anti-DDoS and EdgeOne services
-- Preference for Tencent Cloud services (TKE, CLS, Cloud Monitor)
+- Must deploy edge acceleration solution (e.g., EdgeOne) and anti‑DDoS service
+- Launch timeline is fixed; services must be production‑ready by launch day
+- Primary cloud platform is Tencent Kubernetes Engine (TKE) or equivalent
+- Operations limited to Southeast Asian regions (VN, TH, ID, PH)
 
 ## Recommended Architecture
 
 | Product ID | Cloud Service | Category | Role & Rationale |
 |---|---|---|---|
-| `tke` | Tencent Kubernetes Engine (TKE) | Compute / Containers | Managed Kubernetes orchestration for game servers with auto-scaling based on active match/room count — Client requires Kubernetes orchestration (TKE) with auto-scaling triggered by active matches/rooms. TKE provides managed Kubernetes, multi-AZ clusters, and supports custom metrics autoscaling for game server workloads. |
-| `edgeone` | Tencent Cloud EdgeOne | Edge / Security & Acceleration | Global edge acceleration and integrated WAF/DDoS mitigation for cross-border latency reduction — Client mandates EdgeOne for global network acceleration across SEA regions (Vietnam, Thailand, Indonesia, Philippines) to reduce cross-border ping and provide low-latency routing for real-time PvP traffic. |
-| `antiddos` | Anti-DDoS Pro / Advanced | Security | Dedicated high-capacity DDoS scrubbing for launch day protection — Client requires mandatory Anti-DDoS protection on launch day to defend against volumetric, SYN flood, and CC attacks. Anti-DDoS Pro/Advanced provides high-capacity scrubbing separate from EdgeOne's integrated mitigation. |
-| `redis` | TencentDB for Redis | Database / Cache | Ultra-low-latency in-memory store for leaderboards, matchmaking queues, session tokens — Client needs sub-millisecond Redis latency for leaderboards, matchmaking queues, and session tokens. TencentDB for Redis delivers in-memory key-value storage with sub-millisecond reads, fitting real-time gaming requirements. |
-| `mongodb` | TencentDB for MongoDB | Database / NoSQL | Flexible schema document database for player inventory, profiles, match history — Client requires MongoDB for player inventory, profiles, and match history with flexible JSON schemas to accommodate seasonal content changes. TencentDB for MongoDB offers managed replica sets and sharding for scalable document storage. |
-| `cls` | Cloud Log Service (CLS) | Observability | Centralized log collection, indexing, and real-time search for debugging — Client needs centralized log collection (CLS) for debugging across distributed game services. Cloud Log Service provides real-time log ingestion, indexing, and retention for audit and troubleshooting. |
-| `monitor` | Cloud Monitor | Observability | Real-time metrics, dashboards, and alerting (including Telegram/Slack) for infrastructure and applications — Client requires cloud monitoring with alerts via Telegram/Slack. Cloud Monitor delivers metrics, dashboards, and alerting with webhook integrations for third-party notification channels. |
+| `edgeone` | Tencent Cloud EdgeOne | Edge / Security & Acceleration | Global edge acceleration and integrated DDoS mitigation for cross‑border gaming traffic — EdgeOne provides anycast acceleration across Southeast Asia and includes built‑in DDoS protection, meeting the low‑latency and security constraints. |
+| `antiddos` | Anti-DDoS Pro / Advanced | Security | Dedicated DDoS protection for launch‑day traffic spikes — Anti‑DDoS Pro offers high‑capacity scrubbing to absorb volumetric attacks, complementing EdgeOne and ensuring service availability. |
+| `tke` | Tencent Kubernetes Engine (TKE) | Compute / Containers | Managed Kubernetes platform for containerized game servers with auto‑scaling — TKE supports Dockerized workloads, horizontal pod autoscaling based on match/room count, and multi‑AZ deployment for high availability. |
+| `redis` | TencentDB for Redis | Database / Cache | Ultra‑fast in‑memory store for leaderboards, matchmaking queues, and session tokens — TencentDB for Redis delivers sub‑millisecond read/write latency, ideal for latency‑sensitive game data. |
+| `mongodb` | TencentDB for MongoDB | Database / NoSQL | Document database for player inventory, profiles, and match history — TencentDB for MongoDB handles flexible JSON schemas, sharding, and replica sets, fitting evolving game data models. |
+| `cls` | Cloud Log Service (CLS) | Observability | Centralized log collection and analysis for crash debugging — Cloud Log Service aggregates logs from all services, provides real‑time search and retention needed for debugging. |
+| `monitor` | Cloud Monitor | Observability | Infrastructure and application monitoring with alerting to Telegram/Slack — Cloud Monitor offers metric collection, dashboards, and webhook‑based alerts for CPU, RAM, network, etc. |
+| `kms` | Key Management Service (KMS) | Security | Encryption of session tokens and player data at rest and in transit — Key Management Service manages cryptographic keys for envelope encryption, ensuring secure handling of sensitive data. |
+| `cam` | Cloud Access Management (CAM) | Security / Governance | Access control and compliance governance for regional data residency — Cloud Access Management provides fine‑grained RBAC, MFA, and policy enforcement to meet data residency and compliance requirements. |
 
 ### Capability Gaps (Out-of-Catalog Requests)
 - None identified; all extracted requirements map to catalog capabilities.
@@ -51,45 +52,51 @@ This proposal outlines a Gaming / Real-time Multiplayer Mobile Game architecture
 
 ```mermaid
 flowchart TB
-    subgraph SG_EdgeSecurity["Edge & Security"]
-        EdgeOne["Tencent Cloud EdgeOne"]
-        AntiDDoS["Anti-DDoS Pro Advanced"]
-    end
-    subgraph SG_Compute["Compute"]
-        TKE["Tencent Kubernetes Engine"]
-    end
-    subgraph SG_Data["Data Layer"]
-        Redis["TencentDB for Redis"]
-        MongoDB["TencentDB for MongoDB"]
-    end
-    subgraph SG_Observability["Observability"]
-        CLS["Cloud Log Service"]
-        Monitor["Cloud Monitor"]
+    subgraph EdgeSecurity["Edge & Security"]
+        antiddos["Anti-DDoS Pro / Advanced"]
+        edgeone["Tencent Cloud EdgeOne"]
     end
 
-    Client["Mobile Players"] --> EdgeOne
-    EdgeOne --> AntiDDoS
-    AntiDDoS --> TKE
-    TKE --> Redis
-    TKE --> MongoDB
-    TKE --> CLS
-    TKE --> Monitor
-    Redis --> CLS
-    Redis --> Monitor
-    MongoDB --> CLS
-    MongoDB --> Monitor
-    EdgeOne --> CLS
-    EdgeOne --> Monitor
-    AntiDDoS --> CLS
-    AntiDDoS --> Monitor
+    subgraph Compute["Compute"]
+        tke["Tencent Kubernetes Engine (TKE)"]
+    end
+
+    subgraph Database["Database"]
+        redis["TencentDB for Redis"]
+        mongodb["TencentDB for MongoDB"]
+    end
+
+    subgraph Observability["Observability"]
+        cls["Cloud Log Service (CLS)"]
+        monitor["Cloud Monitor"]
+    end
+
+    subgraph Governance["Governance"]
+        kms["Key Management Service (KMS)"]
+        cam["Cloud Access Management (CAM)"]
+    end
+
+    antiddos --> edgeone
+    edgeone --> tke
+    tke --> redis
+    tke --> mongodb
+    redis --> kms
+    mongodb --> kms
+    tke --> monitor
+    tke --> cls
+    monitor --> cam
+    cls --> cam
+    kms --> cam
 ```
 
 ## Security & High Availability
 - **Perimeter Defense:** Protect public endpoints against DDoS, OWASP Top 10, and automated bot traffic.
+- **Identity & Encryption:** Enforce least-privilege access (`cam`) and cryptographic key management (`kms`).
 - **Observability & Audit:** Centralize audit logs and real-time infrastructure alerting.
 
 ## Open Questions
-- What is the expected peak concurrent users (PCU) during launch, and what is the target matchmaking latency SLA?
-- Are there any data residency or compliance requirements for player data in each SEA country (VN, TH, ID, PH)?
-- How will you handle cross-region matchmaking and server allocation to minimize ping for players in different countries?
-- What is the current CI/CD pipeline and container image registry strategy for deploying to TKE?
+- What is the maximum acceptable end‑to‑end latency for player actions (e.g., 50 ms, 100 ms)?
+- What is the expected peak number of concurrent matches/rooms during launch peak?
+- Do you have any data residency or compliance requirements for player inventory and match history storage?
+- What is the desired retention period for logs and monitoring data?
+- Are there any existing cloud services or vendor contracts that must be leveraged (e.g., specific CDN, DDoS provider)?

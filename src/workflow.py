@@ -25,8 +25,8 @@ from pydantic import BaseModel, Field
 
 T = TypeVar("T", bound=BaseModel)
 
-DEFAULT_BASE_URL = "http://localhost:20128/v1"
-DEFAULT_MODEL = "openrouter/free"
+DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
+DEFAULT_MODEL = "openai/gpt-oss-120b"
 
 
 # ---------------------------------------------------------------------------
@@ -72,20 +72,20 @@ def load_catalog(catalog_path: str | Path) -> list[dict[str, Any]]:
 
 
 def _get_llm_client() -> tuple[OpenAI, str]:
-    """Initialize OpenAI-compatible client (defaults to local 9router)."""
+    """Initialize OpenAI-compatible client (defaults to Groq openai/gpt-oss-120b)."""
     base_url = os.getenv("OPENAI_BASE_URL", "").strip() or DEFAULT_BASE_URL
     model = os.getenv("OPENAI_MODEL", "").strip() or DEFAULT_MODEL
-    api_key = os.getenv("OPENAI_API_KEY", "").strip()
+    api_key = os.getenv("OPENAI_API_KEY", "").strip() or os.getenv("GROQ_API_KEY", "").strip()
 
     hostname = (urlparse(base_url).hostname or "").lower()
     is_local = hostname in {"localhost", "127.0.0.1"}
 
     if not api_key:
         if is_local:
-            api_key = "9router"
+            api_key = "local-router"
         else:
             raise RuntimeError(
-                "OPENAI_API_KEY environment variable is not set for remote endpoint. "
+                "GROQ_API_KEY (or OPENAI_API_KEY) environment variable is not set for remote endpoint. "
                 "No fallback/fake data is permitted."
             )
 

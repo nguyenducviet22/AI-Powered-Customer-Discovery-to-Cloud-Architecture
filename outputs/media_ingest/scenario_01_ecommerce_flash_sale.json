@@ -151,10 +151,10 @@
       "end_sec": 85.87653,
       "timestamp": "[01:08 - 01:26]",
       "raw_text": "Instead of writing straight to MySQL during concurrent checkouts we want an in cache like Redis in front to handle inventory locking paired with a message queue like Kafka or an equivalent to buffer order smoothly Got it Decoupling the checkout flow will take that pressure right off the database",
-      "cleaned_text": "Instead of writing straight to MySQL during concurrent checkouts we want an in‑cache like Redis in front to handle inventory locking paired with a message queue like Kafka or an equivalent to buffer order smoothly. Decoupling the checkout flow will take that pressure right off the database.",
+      "cleaned_text": "Instead of writing straight to MySQL during concurrent checkouts we want an in‑cache like Redis in front to handle inventory locking paired with a message queue like Kafka or an equivalent to buffer orders smoothly. Decoupling the checkout flow will take that pressure right off the database.",
       "corrections": [
         "in cache like Redis -> in‑cache like Redis",
-        "Removed extraneous \"Got it\""
+        "buffer order smoothly Got it Decoupling -> buffer orders smoothly. Decoupling"
       ],
       "confidence_flag": "confirmed",
       "uncertainty_note": null
@@ -201,7 +201,7 @@
       "cleaned_text": "We need up delivery nationwide. Plus, we'll put a WAF directly in front of the load balancer to stop the price-scraping bots and SQL injection attacks you've been hit with.",
       "corrections": [],
       "confidence_flag": "needs_confirmation",
-      "uncertainty_note": "The phrase \"We need up delivery nationwide\" is unclear and cannot be confidently resolved from the glossary or context."
+      "uncertainty_note": "The phrase 'We need up delivery nationwide' is garbled and cannot be confidently resolved from context."
     },
     {
       "index": 19,
@@ -303,11 +303,18 @@
       "uncertainty_note": null
     }
   ],
-  "cleaned_transcript_text": "[00:00 - 00:03] Alright, thanks everyone for jumping on.\n[00:03 - 00:08] Before we finalize the architecture blueprint, let's quickly recap what we're solving for.\n[00:09 - 00:15] Right now, the entire application and the MySQL database are running on a single bare-metal server.\n[00:15 - 00:20] It handles normal traffic at around 5,000 CCU without any issues,\n[00:20 - 00:30] but during 11.11 and 12.12 flash sales, traffic spikes to 80,000 or even 100,000 CCU within 15 minutes at midnight.\n[00:30 - 00:32] And checkout completely freezes.\n[00:33 - 00:37] Exactly. That's why we want to migrate to microservices on Kubernetes.\n[00:38 - 00:42] Our Docker files are already good to go, so the containerization side is ready.\n[00:42 - 00:48] We just really don't want the operational overhead of self-managing the Kubernetes control plane.\n[00:48 - 00:52] We need a managed service so our team can focus on shipping code.\n[00:52 - 00:54] Makes total sense.\n[00:54 - 01:02] And Lon, on the checkout and data side, your biggest priority is preventing negative inventory and eliminating those MySQL write bottlenecks, right?\n[01:03 - 01:07] Yes. Overselling during a flash sale is a huge headache for us.\n[01:08 - 01:26] Instead of writing straight to MySQL during concurrent checkouts we want an in‑cache like Redis in front to handle inventory locking paired with a message queue like Kafka or an equivalent to buffer order smoothly. Decoupling the checkout flow will take that pressure right off the database.\n[01:27 - 01:32] Next, for your media assets, you've got roughly 12 terabytes of product images and banners,\n[01:32 - 01:36] and users in the central and northern regions are experiencing slow load times.\n[01:37 - 01:42] Moving that library to object storage behind a CDN will offload your origin servers and speed\n[01:42 - 01:51] We need up delivery nationwide. Plus, we'll put a WAF directly in front of the load balancer to stop the price-scraping bots and SQL injection attacks you've been hit with.\n[01:52 - 02:01] That covers all our pain points. Just keep in mind our timeline is pretty tight. We have six weeks to go live before the Lunar New Year campaign kicks off.\n[02:01 - 02:09] And on the budget side, we need to optimize costs on regular 5K CCU days and only scale out aggressively during campaign windows.\n[02:09 - 02:14] Definitely. Proper autoscaling policies will keep your baseline lean.\n[02:14 - 02:17] One quick thing I want to double-check before we wrap up.\n[02:17 - 02:20] Since you're very worried about losing orders during peak traffic,\n[02:21 - 02:25] do we want to configure the database with Multi-AZ for high availability and automatic failover?\n[02:26 - 02:32] Oh, 100%. Losing an order is not an option for us, so let's definitely include Multi-AZ.\n[02:33 - 02:36] Perfect. I'll factor that into the sizing and cost estimate,\n[02:36 - 02:39] And I'll share the updated architecture diagram with you both tomorrow.",
+  "cleaned_transcript_text": "[00:00 - 00:03] Alright, thanks everyone for jumping on.\n[00:03 - 00:08] Before we finalize the architecture blueprint, let's quickly recap what we're solving for.\n[00:09 - 00:15] Right now, the entire application and the MySQL database are running on a single bare-metal server.\n[00:15 - 00:20] It handles normal traffic at around 5,000 CCU without any issues,\n[00:20 - 00:30] but during 11.11 and 12.12 flash sales, traffic spikes to 80,000 or even 100,000 CCU within 15 minutes at midnight.\n[00:30 - 00:32] And checkout completely freezes.\n[00:33 - 00:37] Exactly. That's why we want to migrate to microservices on Kubernetes.\n[00:38 - 00:42] Our Docker files are already good to go, so the containerization side is ready.\n[00:42 - 00:48] We just really don't want the operational overhead of self-managing the Kubernetes control plane.\n[00:48 - 00:52] We need a managed service so our team can focus on shipping code.\n[00:52 - 00:54] Makes total sense.\n[00:54 - 01:02] And Lon, on the checkout and data side, your biggest priority is preventing negative inventory and eliminating those MySQL write bottlenecks, right?\n[01:03 - 01:07] Yes. Overselling during a flash sale is a huge headache for us.\n[01:08 - 01:26] Instead of writing straight to MySQL during concurrent checkouts we want an in‑cache like Redis in front to handle inventory locking paired with a message queue like Kafka or an equivalent to buffer orders smoothly. Decoupling the checkout flow will take that pressure right off the database.\n[01:27 - 01:32] Next, for your media assets, you've got roughly 12 terabytes of product images and banners,\n[01:32 - 01:36] and users in the central and northern regions are experiencing slow load times.\n[01:37 - 01:42] Moving that library to object storage behind a CDN will offload your origin servers and speed\n[01:42 - 01:51] We need up delivery nationwide. Plus, we'll put a WAF directly in front of the load balancer to stop the price-scraping bots and SQL injection attacks you've been hit with.\n[01:52 - 02:01] That covers all our pain points. Just keep in mind our timeline is pretty tight. We have six weeks to go live before the Lunar New Year campaign kicks off.\n[02:01 - 02:09] And on the budget side, we need to optimize costs on regular 5K CCU days and only scale out aggressively during campaign windows.\n[02:09 - 02:14] Definitely. Proper autoscaling policies will keep your baseline lean.\n[02:14 - 02:17] One quick thing I want to double-check before we wrap up.\n[02:17 - 02:20] Since you're very worried about losing orders during peak traffic,\n[02:21 - 02:25] do we want to configure the database with Multi-AZ for high availability and automatic failover?\n[02:26 - 02:32] Oh, 100%. Losing an order is not an option for us, so let's definitely include Multi-AZ.\n[02:33 - 02:36] Perfect. I'll factor that into the sizing and cost estimate,\n[02:36 - 02:39] And I'll share the updated architecture diagram with you both tomorrow.",
   "extracted_requirements": [
     {
-      "category": "non_functional",
-      "requirement": "Use a managed Kubernetes service to avoid self-managing the control plane.",
+      "category": "functional",
+      "requirement": "Migrate the application to microservices on Kubernetes.",
+      "timestamp": "[00:33 - 00:37]",
+      "source_quote": "we want to migrate to microservices on Kubernetes.",
+      "confidence_flag": "confirmed"
+    },
+    {
+      "category": "constraint",
+      "requirement": "Use a managed Kubernetes control plane to avoid operational overhead of self‑managing.",
       "timestamp": "[00:42 - 00:48]",
       "source_quote": "We just really don't want the operational overhead of self-managing the Kubernetes control plane.",
       "confidence_flag": "confirmed"
@@ -316,35 +323,35 @@
       "category": "functional",
       "requirement": "Deploy Redis as an in‑cache layer for inventory locking during checkout.",
       "timestamp": "[01:08 - 01:26]",
-      "source_quote": "instead of writing straight to MySQL during concurrent checkouts we want an in‑cache like Redis in front to handle inventory locking",
+      "source_quote": "we want an in‑cache like Redis in front to handle inventory locking",
       "confidence_flag": "confirmed"
     },
     {
       "category": "functional",
-      "requirement": "Implement a Kafka (or equivalent) message queue to buffer orders and decouple checkout flow.",
+      "requirement": "Implement a message queue such as Kafka to buffer orders and decouple checkout flow.",
       "timestamp": "[01:08 - 01:26]",
-      "source_quote": "paired with a message queue like Kafka or an equivalent to buffer order smoothly",
+      "source_quote": "paired with a message queue like Kafka or an equivalent to buffer orders smoothly",
       "confidence_flag": "confirmed"
     },
     {
-      "category": "functional",
-      "requirement": "Migrate approximately 12 TB of product images and banners to object storage.",
+      "category": "constraint",
+      "requirement": "Store approximately 12 terabytes of product images and banners in object storage.",
       "timestamp": "[01:27 - 01:32]",
-      "source_quote": "you've got roughly 12 terabytes of product images and banners",
+      "source_quote": "roughly 12 terabytes of product images and banners",
       "confidence_flag": "confirmed"
     },
     {
       "category": "functional",
-      "requirement": "Serve media assets from object storage behind a CDN for nationwide fast delivery.",
+      "requirement": "Serve media assets via a CDN to provide nationwide fast delivery.",
       "timestamp": "[01:37 - 01:42]",
       "source_quote": "Moving that library to object storage behind a CDN will offload your origin servers and speed",
       "confidence_flag": "confirmed"
     },
     {
       "category": "functional",
-      "requirement": "Place a WAF in front of the load balancer to block price‑scraping bots and SQL injection attacks.",
+      "requirement": "Place a WAF in front of the load balancer to block bots and SQL injection attacks.",
       "timestamp": "[01:42 - 01:51]",
-      "source_quote": "We'll put a WAF directly in front of the load balancer to stop the price-scraping bots and SQL injection attacks",
+      "source_quote": "we'll put a WAF directly in front of the load balancer to stop the price-scraping bots and SQL injection attacks",
       "confidence_flag": "needs_confirmation"
     },
     {
@@ -356,46 +363,39 @@
     },
     {
       "category": "non_functional",
-      "requirement": "Optimize costs on regular 5 K CCU days and scale out aggressively only during campaign windows.",
+      "requirement": "Optimize costs on regular 5K CCU days and scale out aggressively only during campaign windows.",
       "timestamp": "[02:01 - 02:09]",
       "source_quote": "optimize costs on regular 5K CCU days and only scale out aggressively during campaign windows",
       "confidence_flag": "confirmed"
     },
     {
-      "category": "scale_metric",
-      "requirement": "Configure autoscaling policies to keep baseline resources lean while handling peak loads.",
+      "category": "non_functional",
+      "requirement": "Implement proper autoscaling policies to keep baseline resources lean.",
       "timestamp": "[02:09 - 02:14]",
       "source_quote": "Proper autoscaling policies will keep your baseline lean",
       "confidence_flag": "confirmed"
     },
     {
-      "category": "functional",
-      "requirement": "Deploy the database with Multi‑AZ configuration and automatic failover for high availability.",
+      "category": "non_functional",
+      "requirement": "Configure the database with Multi‑AZ for high availability and automatic failover.",
       "timestamp": "[02:26 - 02:32]",
       "source_quote": "let's definitely include Multi-AZ",
       "confidence_flag": "confirmed"
     },
     {
       "category": "scale_metric",
-      "requirement": "Support traffic spikes up to 100 000 concurrent users within 15 minutes during flash sales.",
+      "requirement": "Support traffic spikes up to 80,000‑100,000 concurrent users within 15 minutes at midnight.",
       "timestamp": "[00:20 - 00:30]",
       "source_quote": "traffic spikes to 80,000 or even 100,000 CCU within 15 minutes at midnight",
       "confidence_flag": "confirmed"
     },
     {
-      "category": "functional",
-      "requirement": "Prevent overselling by ensuring inventory cannot become negative during flash sales.",
-      "timestamp": "[01:03 - 01:07]",
-      "source_quote": "Overselling during a flash sale is a huge headache for us",
-      "confidence_flag": "confirmed"
-    },
-    {
-      "category": "functional",
-      "requirement": "Eliminate MySQL write bottlenecks by decoupling checkout flow from the database.",
-      "timestamp": "[01:08 - 01:26]",
-      "source_quote": "Decoupling the checkout flow will take that pressure right off the database",
+      "category": "constraint",
+      "requirement": "Current environment runs the entire application and MySQL on a single bare‑metal server.",
+      "timestamp": "[00:09 - 00:15]",
+      "source_quote": "the entire application and the MySQL database are running on a single bare-metal server",
       "confidence_flag": "confirmed"
     }
   ],
-  "pre_sales_input_notes": "Meeting Transcript Summary - scenario_01_ecommerce_flash_sale.wav\n\n### Scale & Traffic Metrics\n- [02:09 - 02:14] Configure autoscaling policies to keep baseline resources lean while handling peak loads. (Evidence: \"Proper autoscaling policies will keep your baseline lean\")\n- [00:20 - 00:30] Support traffic spikes up to 100 000 concurrent users within 15 minutes during flash sales. (Evidence: \"traffic spikes to 80,000 or even 100,000 CCU within 15 minutes at midnight\")\n\n### Functional Requirements\n- [01:08 - 01:26] Deploy Redis as an in‑cache layer for inventory locking during checkout. (Evidence: \"instead of writing straight to MySQL during concurrent checkouts we want an in‑cache like Redis in front to handle inventory locking\")\n- [01:08 - 01:26] Implement a Kafka (or equivalent) message queue to buffer orders and decouple checkout flow. (Evidence: \"paired with a message queue like Kafka or an equivalent to buffer order smoothly\")\n- [01:27 - 01:32] Migrate approximately 12 TB of product images and banners to object storage. (Evidence: \"you've got roughly 12 terabytes of product images and banners\")\n- [01:37 - 01:42] Serve media assets from object storage behind a CDN for nationwide fast delivery. (Evidence: \"Moving that library to object storage behind a CDN will offload your origin servers and speed\")\n- [01:42 - 01:51] [NEEDS CONFIRMATION] Place a WAF in front of the load balancer to block price‑scraping bots and SQL injection attacks. (Evidence: \"We'll put a WAF directly in front of the load balancer to stop the price-scraping bots and SQL injection attacks\")\n- [02:26 - 02:32] Deploy the database with Multi‑AZ configuration and automatic failover for high availability. (Evidence: \"let's definitely include Multi-AZ\")\n- [01:03 - 01:07] Prevent overselling by ensuring inventory cannot become negative during flash sales. (Evidence: \"Overselling during a flash sale is a huge headache for us\")\n- [01:08 - 01:26] Eliminate MySQL write bottlenecks by decoupling checkout flow from the database. (Evidence: \"Decoupling the checkout flow will take that pressure right off the database\")\n\n### Non-Functional Requirements\n- [00:42 - 00:48] Use a managed Kubernetes service to avoid self-managing the control plane. (Evidence: \"We just really don't want the operational overhead of self-managing the Kubernetes control plane.\")\n- [02:01 - 02:09] Optimize costs on regular 5 K CCU days and scale out aggressively only during campaign windows. (Evidence: \"optimize costs on regular 5K CCU days and only scale out aggressively during campaign windows\")\n\n### Constraints, Budget & Compliance\n- [01:52 - 02:01] Complete migration and go live within six weeks before the Lunar New Year campaign. (Evidence: \"we have six weeks to go live before the Lunar New Year campaign kicks off\")\n\n### Items Requiring Confirmation\n- [01:42 - 01:51] [NEEDS CONFIRMATION] The phrase \"We need up delivery nationwide\" is unclear and cannot be confidently resolved from the glossary or context.\n\n### Verified Meeting Transcript (Cleaned)\n[00:00 - 00:03] Alright, thanks everyone for jumping on.\n[00:03 - 00:08] Before we finalize the architecture blueprint, let's quickly recap what we're solving for.\n[00:09 - 00:15] Right now, the entire application and the MySQL database are running on a single bare-metal server.\n[00:15 - 00:20] It handles normal traffic at around 5,000 CCU without any issues,\n[00:20 - 00:30] but during 11.11 and 12.12 flash sales, traffic spikes to 80,000 or even 100,000 CCU within 15 minutes at midnight.\n[00:30 - 00:32] And checkout completely freezes.\n[00:33 - 00:37] Exactly. That's why we want to migrate to microservices on Kubernetes.\n[00:38 - 00:42] Our Docker files are already good to go, so the containerization side is ready.\n[00:42 - 00:48] We just really don't want the operational overhead of self-managing the Kubernetes control plane.\n[00:48 - 00:52] We need a managed service so our team can focus on shipping code.\n[00:52 - 00:54] Makes total sense.\n[00:54 - 01:02] And Lon, on the checkout and data side, your biggest priority is preventing negative inventory and eliminating those MySQL write bottlenecks, right?\n[01:03 - 01:07] Yes. Overselling during a flash sale is a huge headache for us.\n[01:08 - 01:26] Instead of writing straight to MySQL during concurrent checkouts we want an in‑cache like Redis in front to handle inventory locking paired with a message queue like Kafka or an equivalent to buffer order smoothly. Decoupling the checkout flow will take that pressure right off the database.\n[01:27 - 01:32] Next, for your media assets, you've got roughly 12 terabytes of product images and banners,\n[01:32 - 01:36] and users in the central and northern regions are experiencing slow load times.\n[01:37 - 01:42] Moving that library to object storage behind a CDN will offload your origin servers and speed\n[01:42 - 01:51] We need up delivery nationwide. Plus, we'll put a WAF directly in front of the load balancer to stop the price-scraping bots and SQL injection attacks you've been hit with.\n[01:52 - 02:01] That covers all our pain points. Just keep in mind our timeline is pretty tight. We have six weeks to go live before the Lunar New Year campaign kicks off.\n[02:01 - 02:09] And on the budget side, we need to optimize costs on regular 5K CCU days and only scale out aggressively during campaign windows.\n[02:09 - 02:14] Definitely. Proper autoscaling policies will keep your baseline lean.\n[02:14 - 02:17] One quick thing I want to double-check before we wrap up.\n[02:17 - 02:20] Since you're very worried about losing orders during peak traffic,\n[02:21 - 02:25] do we want to configure the database with Multi-AZ for high availability and automatic failover?\n[02:26 - 02:32] Oh, 100%. Losing an order is not an option for us, so let's definitely include Multi-AZ.\n[02:33 - 02:36] Perfect. I'll factor that into the sizing and cost estimate,\n[02:36 - 02:39] And I'll share the updated architecture diagram with you both tomorrow.\n"
+  "pre_sales_input_notes": "Meeting Transcript Summary - scenario_01_ecommerce_flash_sale.wav\n\n### Scale & Traffic Metrics\n- [00:20 - 00:30] Support traffic spikes up to 80,000‑100,000 concurrent users within 15 minutes at midnight. (Evidence: \"traffic spikes to 80,000 or even 100,000 CCU within 15 minutes at midnight\")\n\n### Functional Requirements\n- [00:33 - 00:37] Migrate the application to microservices on Kubernetes. (Evidence: \"we want to migrate to microservices on Kubernetes.\")\n- [01:08 - 01:26] Deploy Redis as an in‑cache layer for inventory locking during checkout. (Evidence: \"we want an in‑cache like Redis in front to handle inventory locking\")\n- [01:08 - 01:26] Implement a message queue such as Kafka to buffer orders and decouple checkout flow. (Evidence: \"paired with a message queue like Kafka or an equivalent to buffer orders smoothly\")\n- [01:37 - 01:42] Serve media assets via a CDN to provide nationwide fast delivery. (Evidence: \"Moving that library to object storage behind a CDN will offload your origin servers and speed\")\n- [01:42 - 01:51] [NEEDS CONFIRMATION] Place a WAF in front of the load balancer to block bots and SQL injection attacks. (Evidence: \"we'll put a WAF directly in front of the load balancer to stop the price-scraping bots and SQL injection attacks\")\n\n### Non-Functional Requirements\n- [02:01 - 02:09] Optimize costs on regular 5K CCU days and scale out aggressively only during campaign windows. (Evidence: \"optimize costs on regular 5K CCU days and only scale out aggressively during campaign windows\")\n- [02:09 - 02:14] Implement proper autoscaling policies to keep baseline resources lean. (Evidence: \"Proper autoscaling policies will keep your baseline lean\")\n- [02:26 - 02:32] Configure the database with Multi‑AZ for high availability and automatic failover. (Evidence: \"let's definitely include Multi-AZ\")\n\n### Constraints, Budget & Compliance\n- [00:42 - 00:48] Use a managed Kubernetes control plane to avoid operational overhead of self‑managing. (Evidence: \"We just really don't want the operational overhead of self-managing the Kubernetes control plane.\")\n- [01:27 - 01:32] Store approximately 12 terabytes of product images and banners in object storage. (Evidence: \"roughly 12 terabytes of product images and banners\")\n- [01:52 - 02:01] Complete migration and go live within six weeks before the Lunar New Year campaign. (Evidence: \"we have six weeks to go live before the Lunar New Year campaign kicks off\")\n- [00:09 - 00:15] Current environment runs the entire application and MySQL on a single bare‑metal server. (Evidence: \"the entire application and the MySQL database are running on a single bare-metal server\")\n\n### Items Requiring Confirmation\n- [01:42 - 01:51] [NEEDS CONFIRMATION] The phrase 'We need up delivery nationwide' is garbled and cannot be confidently resolved from context.\n\n### Verified Meeting Transcript (Cleaned)\n[00:00 - 00:03] Alright, thanks everyone for jumping on.\n[00:03 - 00:08] Before we finalize the architecture blueprint, let's quickly recap what we're solving for.\n[00:09 - 00:15] Right now, the entire application and the MySQL database are running on a single bare-metal server.\n[00:15 - 00:20] It handles normal traffic at around 5,000 CCU without any issues,\n[00:20 - 00:30] but during 11.11 and 12.12 flash sales, traffic spikes to 80,000 or even 100,000 CCU within 15 minutes at midnight.\n[00:30 - 00:32] And checkout completely freezes.\n[00:33 - 00:37] Exactly. That's why we want to migrate to microservices on Kubernetes.\n[00:38 - 00:42] Our Docker files are already good to go, so the containerization side is ready.\n[00:42 - 00:48] We just really don't want the operational overhead of self-managing the Kubernetes control plane.\n[00:48 - 00:52] We need a managed service so our team can focus on shipping code.\n[00:52 - 00:54] Makes total sense.\n[00:54 - 01:02] And Lon, on the checkout and data side, your biggest priority is preventing negative inventory and eliminating those MySQL write bottlenecks, right?\n[01:03 - 01:07] Yes. Overselling during a flash sale is a huge headache for us.\n[01:08 - 01:26] Instead of writing straight to MySQL during concurrent checkouts we want an in‑cache like Redis in front to handle inventory locking paired with a message queue like Kafka or an equivalent to buffer orders smoothly. Decoupling the checkout flow will take that pressure right off the database.\n[01:27 - 01:32] Next, for your media assets, you've got roughly 12 terabytes of product images and banners,\n[01:32 - 01:36] and users in the central and northern regions are experiencing slow load times.\n[01:37 - 01:42] Moving that library to object storage behind a CDN will offload your origin servers and speed\n[01:42 - 01:51] We need up delivery nationwide. Plus, we'll put a WAF directly in front of the load balancer to stop the price-scraping bots and SQL injection attacks you've been hit with.\n[01:52 - 02:01] That covers all our pain points. Just keep in mind our timeline is pretty tight. We have six weeks to go live before the Lunar New Year campaign kicks off.\n[02:01 - 02:09] And on the budget side, we need to optimize costs on regular 5K CCU days and only scale out aggressively during campaign windows.\n[02:09 - 02:14] Definitely. Proper autoscaling policies will keep your baseline lean.\n[02:14 - 02:17] One quick thing I want to double-check before we wrap up.\n[02:17 - 02:20] Since you're very worried about losing orders during peak traffic,\n[02:21 - 02:25] do we want to configure the database with Multi-AZ for high availability and automatic failover?\n[02:26 - 02:32] Oh, 100%. Losing an order is not an option for us, so let's definitely include Multi-AZ.\n[02:33 - 02:36] Perfect. I'll factor that into the sizing and cost estimate,\n[02:36 - 02:39] And I'll share the updated architecture diagram with you both tomorrow.\n"
 }
